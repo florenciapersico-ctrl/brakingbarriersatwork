@@ -181,6 +181,10 @@
       async latidos() { try { return ok(await sb.from('latidos').select('*')) || []; } catch (e) { return null; } },
       async clasesDe(f) { try { return ok(await sb.from('hoy_flor').select('clave, titulo, inicio, hecho, enviado_en, estado').eq('fecha', f).eq('tipo', 'clase')) || []; } catch (e) { return []; } },
       async hoyHecho(f, clave, hecho) { ok(await sb.from('hoy_flor').update({ hecho, actualizado: new Date().toISOString() }).eq('fecha', f).eq('clave', clave)); },
+      // Llamadas de venta (migración 25): solo Flor. null = la tabla todavía no existe.
+      async llamadasVenta(desde) { try { return ok(await sb.from('llamadas_venta').select('*').gte('fecha', desde).order('fecha').order('inicio')) || []; } catch (e) { return null; } },
+      async llamadasVentaPasadas(antes) { try { return ok(await sb.from('llamadas_venta').select('*').lt('fecha', antes).order('fecha', { ascending: false }).limit(30)) || []; } catch (e) { return []; } },
+      async guardarLlamadaVenta(id, c) { ok(await sb.from('llamadas_venta').update({ ...c, actualizado: new Date().toISOString() }).eq('id', id)); },
       // OK de una clase: la marca como dada. La tarea "🎓 Clases del día" ve el OK, arma el resumen, se lo manda y actualiza su app.
       // Si la base todavía no tiene la columna ok_en (migración 15), guarda solo el "hecho".
       async claseOk(f, clave, on) {
@@ -399,6 +403,9 @@
       async clasesDe() { return []; },
       async hoyFlor(f) { const i = new Date(); i.setHours(15, 0, 0, 0); return [{ fecha: f, clave: 'clase:demo', tipo: 'clase', orden: 1, titulo: 'Ana · 1:1 · Week 5 · Dar un update', detalle: 'Objetivo: contar el avance del proyecto en tres frases.', link: 'https://docs.google.com/document/d/demo/edit', meet: 'https://meet.google.com/demo', inicio: i.toISOString(), invitadas: ['ana@demo.com'] }, { fecha: f, clave: 'reel:demo', tipo: 'grabar', orden: 1, titulo: 'Reel a cámara · Te faltan TUS frases', detalle: '≈40 s, vertical, mirá al lente.', link: 'https://www.canva.com/folder/demo', link2: 'https://app.notion.com/p/demo', texto: 'Caption de ejemplo…', texto2: 'Tu inglés en las reuniones no está mal…\nsolo te faltan tres palabras.' }, demoCarrusel(f)]; },
       async hoyHecho() {},
+      async llamadasVenta(desde) { const i = new Date(); i.setHours(20, 0, 0, 0); return [{ id: 1, fecha: desde, inicio: i.toISOString(), nombre: 'Prospecta de ejemplo', pais: 'Chile', origen: 'Escribió READY por DM', meet: 'https://meet.google.com/demo', carpeta: 'https://drive.google.com/drive/folders/demo', hoja: 'https://drive.google.com/file/d/demo/view', propuesta_pdf: 'https://drive.google.com/file/d/demo/view', propuesta_doc: '', link_pago: 'https://buy.stripe.com/demo', sabes: 'Entró a un trabajo nuevo con mucho inglés\nAntes presentaba en inglés: hoy se siente oxidada', falta: 'Situación concreta, fecha, qué pierde, quién paga', ojo: 'Cuando diga "suena bien": precio y próximo paso\nDespués del precio, silencio', estado: 'agendada', seguimiento: null, notas: '' }]; },
+      async llamadasVentaPasadas() { return []; },
+      async guardarLlamadaVenta() {},
       async guardarCarrusel(fecha, clave, carrusel) { S.carruseles = S.carruseles || {}; S.carruseles[clave + '|' + fecha] = carrusel; save(); },
       async fotosCarrusel() { return []; },
       async editarPieza() { /* demo: los cambios quedan en pantalla */ },

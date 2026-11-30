@@ -100,6 +100,7 @@
     alumnas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>'
   };
+  I.ventas = '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>';
   const svg = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
   const GRUPOS = [
     ['Tu programa', [['semana', 'Mi semana'], ['myday', 'My Day'], ['lab', 'Mi lab'], ['clases', 'Tus clases'], ['camino', 'Mi camino'], ['empieza', 'Empieza acá']]],
@@ -107,10 +108,10 @@
     ['Tu práctica', [['coaches', 'Mis coaches'], ['progreso', 'Mi progreso']]]
   ];
   const VISTAS = GRUPOS.flatMap((g) => g[1]);
-  const TITULOS = Object.fromEntries(VISTAS.concat([['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa'], ['inicio', 'Inicio'], ['labs', 'Labs'], ['atwork', 'AT WORK'], ['contenido', 'Contenido']]));
+  const TITULOS = Object.fromEntries(VISTAS.concat([['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa'], ['inicio', 'Inicio'], ['labs', 'Labs'], ['atwork', 'AT WORK'], ['contenido', 'Contenido'], ['ventas', 'Ventas']]));
   const ADMIN = [['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa']];
   // Menú propio de Flor (administradora): nada de "tu programa" de alumna. Para ver lo de ellas: "Ver la app como alumna".
-  const MENU_FLOR = [['inicio', 'Inicio'], ['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['atwork', 'AT WORK'], ['micamino', 'Mi camino'], ['contenido', 'Contenido'], ['labs', 'Labs'], ['progreso', 'Mis números'], ['wins', 'Wins de alumnas'], ['ajustes', 'Programa']];
+  const MENU_FLOR = [['inicio', 'Inicio'], ['bandeja', 'Bandeja'], ['ventas', 'Ventas'], ['alumnas', 'Alumnas'], ['atwork', 'AT WORK'], ['micamino', 'Mi camino'], ['contenido', 'Contenido'], ['labs', 'Labs'], ['progreso', 'Mis números'], ['wins', 'Wins de alumnas'], ['ajustes', 'Programa']];
   const esFlor = () => st.admin && !DB.demo;
   // "Mi lab" solo aparece en el menú de las alumnas del formato LAB (Flor, 14/11). Las 1:1 van al lab como invitadas.
   const conLab = () => !st.perfil || st.perfil.formato !== '1:1';
@@ -2883,7 +2884,8 @@ ${publicadosHTML(pub.filter((x) => x.fecha >= mesIni && x.fecha <= mesFin).rever
       st._flor = F;
       const hoy = new Date(), hoyI = diaISO(hoy), lun = DB.lunes();
       const desde = new Date(lun + 'T12:00:00'); desde.setDate(desde.getDate() - 56);
-      const [rows, b, hd, rd] = await Promise.all([DB.habitos(diaISO(desde)).catch(() => null), cargarBandeja().catch(() => null), DB.hoyFlor ? DB.hoyFlor(hoyI).catch(() => []) : [], DB.ritualDias ? DB.ritualDias().catch(() => []) : []]);
+      const [rows, b, hd, rd, lv] = await Promise.all([DB.habitos(diaISO(desde)).catch(() => null), cargarBandeja().catch(() => null), DB.hoyFlor ? DB.hoyFlor(hoyI).catch(() => []) : [], DB.ritualDias ? DB.ritualDias().catch(() => []) : [], DB.llamadasVenta ? DB.llamadasVenta(hoyI).catch(() => null) : null]);
+      const ventasHoy = (lv || []).filter((x) => x.fecha === hoyI);
       st._hoyD = hd || [];
       const semaf = await semaforoHTML(st._hoyD).catch(() => '');
       const H = {}; (rows || []).forEach((r) => { H[r.fecha] = r; });
@@ -2951,6 +2953,7 @@ ${pruebaHTML()}
 <section class="card"><div class="row between"><h3>${esDomingo(hoy) ? 'El lunes te esperan' : 'Hoy te necesitan'}</h3><a class="small" href="#alumnas">Alumnas</a></div>
   ${esDomingo(hoy) ? '<p class="muted small">Hoy no se trabaja: esto queda para el lunes.</p>' : tuDia(st._hoyD, hoyI, 'clases') || '<p class="muted small">Hoy no tenés clases cargadas.</p>'}
   <ul class="neg">
+    ${ventasHoy.map((x) => `<li><a href="#ventas">📞 <b>${x.inicio ? hora(x.inicio) : 'Hoy'}</b> · llamada de venta con ${esc(x.nombre)} · todo listo</a></li>`).join('')}
     ${pendW ? `<li><a href="#bandeja/weeklies"><b>${pendW}</b> ${pendW === 1 ? 'weekly espera' : 'weeklies esperan'} tu respuesta</a></li>` : ''}
     ${pendT ? `<li><a href="#bandeja/pedidos"><b>${pendT}</b> ${pendT === 1 ? 'tarea espera' : 'tareas esperan'} tu feedback</a></li>` : ''}
     ${!pendW && !pendT ? '<li>La bandeja está al día ✓</li>' : ''}
@@ -3032,6 +3035,58 @@ ${pruebaHTML()}
     cerrar();
     return paraMail ? `<div style="font-family:'Open Sans',Arial,sans-serif;font-size:14px;color:#222;max-width:680px">${out}</div>` : `<div class="rv-mail">${out}</div>`;
   }
+
+  // ---------- Ventas (Flor, 30/11: "la llamada de venta del día y todas las cosas listas que voy a necesitar") ----------
+  // Lee la tabla llamadas_venta (migración 25). Cada llamada trae sus links de Drive; acá Flor anota cómo le fue.
+  const ESTADOS_VENTA = ['agendada', 'pagó', 'lo piensa', 'no por ahora', 'no se presentó'];
+  V.ventas = {
+    async html() {
+      const hoyI = diaISO(new Date());
+      const [prox, pas] = await Promise.all([DB.llamadasVenta ? DB.llamadasVenta(hoyI) : null, DB.llamadasVentaPasadas ? DB.llamadasVentaPasadas(hoyI) : []]);
+      const head = '<div class="head"><div><span class="eyebrow">Panel de Flor</span><h1>Ventas</h1></div></div>';
+      if (prox === null) return head + '<section class="card"><p class="note small">Falta activar la tabla de llamadas de venta (migración 25 en Supabase).</p></section>';
+      st._ventas = (prox || []).concat(pas || []);
+      const lk = (u, t, cl = 'btn ghost sm') => (url(u) ? `<a class="${cl}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '');
+      const lista = (t) => String(t || '').split('\n').map((l) => l.replace(/^\s*[-•·]\s*/, '').trim()).filter(Boolean);
+      const ul = (t) => (lista(t).length ? '<ul class="small">' + lista(t).map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul>' : '');
+      const cuando = (x) => (x.fecha === hoyI ? 'Hoy' : fecha(x.fecha, { weekday: 'long', day: 'numeric', month: 'numeric' })) + (x.inicio ? ' · ' + hora(x.inicio) : '');
+      const form = (x) => `<form class="grid vt-f" data-vt="${x.id}" style="margin-top:12px">
+        <div class="grid g-2e"><div class="field"><label>Cómo quedó</label><select class="vt-e">${ESTADOS_VENTA.map((e) => `<option${e === x.estado ? ' selected' : ''}>${e}</option>`).join('')}</select></div>
+        <div class="field"><label>Le escribo el</label><input type="date" class="vt-s" value="${esc(x.seguimiento || '')}"></div></div>
+        <div class="field"><label>Lo que pasó (sus palabras, su objeción, qué quedó)</label><textarea class="vt-n" rows="3">${esc(x.notas || '')}</textarea></div>
+        <div class="row"><button class="btn sm" type="submit">Guardar</button></div></form>`;
+      const tarjeta = (x, grande) => `<section class="card${grande ? ' feature' : ''}">
+        <span class="eyebrow">${esc(cuando(x))}${x.estado && x.estado !== 'agendada' ? ' · ' + esc(x.estado) : ''}</span>
+        <h2>${esc(x.nombre)}${x.pais ? ` <span class="muted small">· ${esc(x.pais)}</span>` : ''}</h2>
+        ${x.origen ? `<p class="small muted">${esc(x.origen)}</p>` : ''}
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0">${lk(x.meet, '📞 Entrar a la llamada', 'btn sm')}${lk(x.hoja, '📋 Hoja de llamada')}${lk(x.propuesta_pdf, '📄 Propuesta (PDF)')}${lk(x.propuesta_doc, '✏️ Propuesta (Word)')}${lk(x.carpeta, '📁 Carpeta')}${url(x.link_pago) ? `<button type="button" class="btn ghost sm" data-vpago="${esc(x.link_pago)}">💳 Copiar link de pago</button>` : ''}</div>
+        ${grande ? `${lista(x.sabes).length ? '<p class="hab-sec">Lo que ya sabés (por DM)</p>' + ul(x.sabes) : ''}
+        ${lista(x.falta).length ? '<p class="hab-sec">Lo que falta averiguar</p>' + ul(x.falta) : ''}
+        ${lista(x.ojo).length ? '<div class="note small"><b>Ojo, Flor</b>' + ul(x.ojo) + '</div>' : ''}` : ''}
+        ${form(x)}</section>`;
+      const hoy = (prox || []).filter((x) => x.fecha === hoyI), luego = (prox || []).filter((x) => x.fecha !== hoyI);
+      const seg = (pas || []).filter((x) => x.estado === 'lo piensa' && x.seguimiento && x.seguimiento <= hoyI);
+      return head + `
+${seg.length ? `<section class="card"><h3>Hoy le escribís</h3><ul class="neg">${seg.map((x) => `<li><b>${esc(x.nombre)}</b> · quedó pensándolo el ${fecha(x.fecha)}${x.notas ? ' · ' + esc(lista(x.notas)[0] || '') : ''}</li>`).join('')}</ul></section>` : ''}
+${hoy.length ? hoy.map((x) => tarjeta(x, true)).join('') : '<section class="card"><p class="muted small">Hoy no tenés llamadas de venta.</p></section>'}
+<details class="card"><summary><b>Cómo llevar la llamada</b> <span class="muted small">· las 3 partes</span></summary>
+  <ol class="small"><li><b>Ella habla (~20 min):</b> qué le pasa, para cuándo, qué pierde si sigue igual, qué probó, quién paga. Escuchala en inglés.</li>
+  <li><b>Resumís (2 min):</b> con sus palabras, en ese orden, y cerrás con lo que quiere. "¿Es así?" y silencio hasta el sí.</li>
+  <li><b>Proponés (5 min):</b> qué va a lograr → la semana acompañada → "Son 5 meses, arrancamos el 4 de enero. Si reservás hasta el 18/12, USD 250 por mes. Después, 350." Silencio.</li></ol>
+  <p class="small muted">Si dice "suena bien": precio y próximo paso, no expliques más. Nunca termines sin una fecha.</p></details>
+${luego.length ? '<p class="hab-sec">Próximas</p>' + luego.map((x) => tarjeta(x, true)).join('') : ''}
+${(pas || []).length ? `<p class="hab-sec">Anteriores</p><section class="card"><ul class="td-l">${pas.map((x) => `<li class="td-i"><details><summary><b>${esc(x.nombre)}</b> <span class="muted small">· ${fecha(x.fecha)} · ${esc(x.estado || '')}${x.seguimiento ? ' · le escribís el ' + fecha(x.seguimiento) : ''}</span></summary>${tarjeta(x, false)}</details></li>`).join('')}</ul></section>` : ''}`;
+    },
+    mount() {
+      $$('[data-vpago]').forEach((b) => (b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.vpago); toast('Link de pago copiado'); } catch (e) { toast('No se pudo copiar', true); } }));
+      $$('.vt-f').forEach((f) => (f.onsubmit = async (e) => {
+        e.preventDefault();
+        const c = { estado: $('.vt-e', f).value, seguimiento: $('.vt-s', f).value || null, notas: $('.vt-n', f).value.trim() };
+        await intentar(() => DB.guardarLlamadaVenta(+f.dataset.vt, c), 'Guardado');
+        ruta();
+      }));
+    }
+  };
 
   // ---------- Bandeja ----------
   V.bandeja = {
