@@ -82,6 +82,8 @@
       async marcarTarea(id, hecha) { ok(await sb.rpc('marcar_tarea', { p_id: id, p_hecha: hecha })); },
       async weeklies(a = uid) { return ok(await sb.from('weekly').select('*').eq('alumna_id', a).order('semana', { ascending: false }).limit(30)); },
       async guardarWeekly(semana, respuestas, enviar) {
+        // Nunca se guarda un weekly fechado en una semana futura: va siempre a la semana en curso.
+        if (semana > lunes()) semana = lunes();
         const fila = { alumna_id: uid, semana, respuestas };
         if (enviar) fila.enviado_en = new Date().toISOString();
         const w = ok(await sb.from('weekly').upsert(fila, { onConflict: 'alumna_id,semana' }).select('id').single());

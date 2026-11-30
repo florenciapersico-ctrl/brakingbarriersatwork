@@ -1261,26 +1261,26 @@ ${ritual}${atw}${cierre}${mdLogHTML(dias, hoyI)}`;
       const [ws, peds] = await Promise.all([DB.weeklies(), DB.pedidos().catch(() => [])]); const lun = DB.lunes();
       const fb = peds.find((x) => x.estado === 'respondido');
       const actual = ws.find((x) => x.semana === lun);
-      // Si Flor ya respondió el de esta semana, el formulario es para el weekly nuevo (el del lunes que viene).
+      // El weekly es SIEMPRE el de la semana en curso (30/11). Antes, si Flor ya había respondido el de esta semana, el formulario
+      // saltaba a la semana siguiente y lo que la alumna cargaba quedaba fechado una semana adelante: el lunes siguiente le aparecía
+      // «ya hecho». Ahora, si ya está respondido, se muestra cerrado y el próximo se carga el lunes que viene.
       const prox = (() => { const d = new Date(lun + 'T12:00:00'); d.setDate(d.getDate() + 7); return diaISO(d); })();
-      const sem = actual && actual.respuesta_flor ? prox : lun;
+      const sem = lun; void actual;
       const w = ws.find((x) => x.semana === sem) || { respuestas: {} };
       st._weekly = w; st._wsem = sem;
       const bloqueado = !!w.respuesta_flor;
       const hist = ws.filter((x) => x.semana !== sem && x.enviado_en);
-      return `<div class="head"><div><span class="eyebrow">Todos los lunes · ${sem === lun ? 'semana del' : 'tu nuevo weekly · semana del'} ${fecha(sem, { day: 'numeric', month: 'long' })}</span><h1>Weekly report</h1></div>${w.enviado_en ? '<span class="pill ok">Enviado</span>' : bloqueado ? '' : '<a class="btn" href="#wform" onclick="event.preventDefault();document.getElementById(\'wform\').scrollIntoView({behavior:\'smooth\'});setTimeout(()=>{const t=document.querySelector(\'#wform textarea\');t&&t.focus()},400)">+ Cargar mi weekly report</a>'}</div>
+      return `<div class="head"><div><span class="eyebrow">Todos los lunes · semana del ${fecha(sem, { day: 'numeric', month: 'long' })}</span><h1>Weekly report</h1></div>${w.enviado_en ? '<span class="pill ok">Enviado</span>' : bloqueado ? '' : '<a class="btn" href="#wform" onclick="event.preventDefault();document.getElementById(\'wform\').scrollIntoView({behavior:\'smooth\'});setTimeout(()=>{const t=document.querySelector(\'#wform textarea\');t&&t.focus()},400)">+ Cargar mi weekly report</a>'}</div>
 <p class="muted intro">Es tu canal con Flor. Planificas tu semana, cuentas qué hiciste y qué quieres entrenar. Flor lo lee siempre y te responde con tu próximo paso.</p>
 ${w.respuesta_flor ? `<section class="card"><div class="reply"><span class="eyebrow">Respuesta de Flor</span>${respuestaWeekly(w.respuesta_flor)}</div></section>` : ''}
-${sem !== lun ? `<p class="note small">Flor ya respondió tu weekly de esta semana (lo ves abajo, en «Tus weeklies anteriores»). Este es tu weekly nuevo, para la semana del ${fecha(sem, { day: 'numeric', month: 'long' })}: puedes empezarlo cuando quieras y mandarlo el lunes.</p>` : ''}
+${bloqueado ? `<p class="note small">Flor ya respondió tu weekly de esta semana. El próximo lo cargas el lunes ${fecha(prox, { day: 'numeric', month: 'long' })}.</p>` : ''}
 <form class="card" id="wform" novalidate>
   <p class="eyebrow">Weekly report ${st.perfil.formato === '1:1' ? '1:1' : 'LAB'} · Complete every Monday · 5–10 minutes</p>
   <p class="muted small">${esc(P.weeklyIntro)}</p>
   ${wq(st.perfil).map(([id, l, h]) => `<div class="field"><label for="w-${id}">${l}</label><small>${h}</small><textarea id="w-${id}" data-k="${id}" rows="${/training/.test(id) ? 2 : 3}" ${bloqueado ? 'readonly' : ''}>${esc(w.respuestas[id] || '')}</textarea></div>`).join('')}
   <label class="row small"><input type="checkbox" id="w-compartir" ${w.respuestas.compartir_wins === 'no' ? '' : 'checked'} ${bloqueado ? 'disabled' : ''}> Compartir mi win en «Wins de todas» (solo tu nombre y tu win)</label>
   <p class="eyebrow">${P.weeklyLema}</p>
-  ${bloqueado ? '' : sem > lun && !w.enviado_en
-    ? `<div class="row"><button class="btn" type="submit">Guardar borrador</button><button class="btn ghost" type="button" data-ask="Ayúdame con mi weekly report">Ordenarlo con Flor AI</button><span class="muted small" id="wsave">Tu borrador se guarda solo. Podrás mandárselo a Flor desde el lunes ${fecha(sem, { day: 'numeric', month: 'long' })}.</span></div>`
-    : `<div class="row"><button class="btn" type="submit">${w.enviado_en ? 'Actualizar mi weekly' : 'Enviar a Flor'}</button><button class="btn ghost" type="button" data-ask="Ayúdame con mi weekly report">Ordenarlo con Flor AI</button><span class="muted small" id="wsave">Tu borrador se guarda solo.</span></div>`}
+  ${bloqueado ? '' : `<div class="row"><button class="btn" type="submit">${w.enviado_en ? 'Actualizar mi weekly' : 'Enviar a Flor'}</button><button class="btn ghost" type="button" data-ask="Ayúdame con mi weekly report">Ordenarlo con Flor AI</button><span class="muted small" id="wsave">Tu borrador se guarda solo.</span></div>`}
 </form>
 ${fb ? `<section class="card" id="ultimofb">
   <div class="row between"><div><span class="eyebrow">Último feedback de Flor${fb.respondido_en ? ' · ' + fecha(String(fb.respondido_en).slice(0, 10), { day: 'numeric', month: 'long' }) : ''}</span><h3>${esc(fb.titulo || fb.tipo || 'Tu tarea')}</h3></div><a href="#feedback" class="small">Ver todos tus feedbacks ›</a></div>
@@ -1298,18 +1298,13 @@ ${hist.length ? `<section class="card" id="whist"><h3>Tus weeklies anteriores</h
       f.addEventListener('change', () => f.dispatchEvent(new Event('input')));
       f.addEventListener('input', () => {
         clearTimeout(tm);
-        tm = setTimeout(async () => { try { await DB.guardarWeekly(st._wsem || DB.lunes(), datos(), false); $('#wsave').textContent = 'Borrador guardado.'; } catch (e) { $('#wsave').textContent = 'No se pudo guardar el borrador.'; } }, 900);
+        tm = setTimeout(async () => { try { await DB.guardarWeekly(DB.lunes(), datos(), false); $('#wsave').textContent = 'Borrador guardado.'; } catch (e) { $('#wsave').textContent = 'No se pudo guardar el borrador.'; } }, 900);
       });
       f.onsubmit = async (e) => {
         e.preventDefault(); clearTimeout(tm);
         const d = datos();
-        // El weekly de la semana que viene se guarda como borrador; se manda recién ese lunes.
-        if ((st._wsem || DB.lunes()) > DB.lunes() && !(st._weekly && st._weekly.enviado_en)) {
-          await intentar(() => DB.guardarWeekly(st._wsem, d, false), 'Borrador guardado. El lunes lo encuentras acá, listo para mandárselo a Flor.');
-          return;
-        }
         if (!d.wins && !d.foco) return toast('Completa al menos tus wins y tu foco de esta semana.', true);
-        await intentar(() => DB.guardarWeekly(st._wsem || DB.lunes(), d, true), 'Listo, tu weekly está enviado. Avisa en la comunidad que ya lo completaste.');
+        await intentar(() => DB.guardarWeekly(DB.lunes(), d, true), 'Listo, tu weekly está enviado. Avisa en la comunidad que ya lo completaste.');
         ruta();
       };
     }
@@ -3435,13 +3430,14 @@ ${cuerpo}`;
           const d = gd.find((g) => g.para === mail && (
             (or.startsWith('mail:') && (g.hilo || []).includes(or.slice(5))) ||
             (mas && base(g.asunto) === mas) ||
-            (ddmm && /weekly report/i.test(g.asunto) && g.asunto.includes(ddmm))));
+            (ddmm && /^re:.*weekly report/i.test(g.asunto) && g.asunto.includes(ddmm))));
           if (d) { usados.add(d); marcar(it, d); }
         });
         // Borradores para una alumna que no se pudieron unir a un pedido: aviso suave en sus pendientes.
         $$('[data-mail]').forEach((it) => {
           if ($('.gm', it)) return;
-          const otros = gd.filter((g) => g.para === it.dataset.mail && !usados.has(g));
+          // El recordatorio de los lunes («Your weekly report · semana del …», sin «Re:») no es un feedback: no se avisa (Lourdes, 30/11).
+          const otros = gd.filter((g) => g.para === it.dataset.mail && !usados.has(g) && !/^\s*your weekly report/i.test(String(g.asunto || '')));
           if (otros.length) $('.row.between', it).insertAdjacentHTML('afterend', `<p class="note small gm-otro">Ojo: tenés ${otros.length === 1 ? 'un borrador' : otros.length + ' borradores'} para ella en Gmail (${otros.map((g) => g.link ? `<a href="${esc(gmLink(g.link))}" target="_blank" rel="noopener">«${esc(g.asunto)}»</a>` : `«${esc(g.asunto)}»`).join(', ')}). Fijate que no sea de esto antes de armar otro.</p>`);
         });
       })();
