@@ -3055,7 +3055,8 @@ ${pruebaHTML()}
         <div class="field"><label>Le escribo el</label><input type="date" class="vt-s" value="${esc(x.seguimiento || '')}"></div></div>
         <div class="field"><label>Lo que pasó (sus palabras, su objeción, qué quedó)</label><textarea class="vt-n" rows="3">${esc(x.notas || '')}</textarea></div>
         <div class="row"><button class="btn sm" type="submit">Guardar</button></div></form>`;
-      const tarjeta = (x, grande) => `<section class="card${grande ? ' feature' : ''}">
+      // Sin «feature» (fondo marrón): ahí los subtítulos y el «Ojo, Flor» no se leían (Flor, 30/11).
+      const tarjeta = (x, grande) => `<section class="card"${grande ? ' style="border-left:4px solid #82552E"' : ''}>
         <span class="eyebrow">${esc(cuando(x))}${x.estado && x.estado !== 'agendada' ? ' · ' + esc(x.estado) : ''}</span>
         <h2>${esc(x.nombre)}${x.pais ? ` <span class="muted small">· ${esc(x.pais)}</span>` : ''}</h2>
         ${x.origen ? `<p class="small muted">${esc(x.origen)}</p>` : ''}
