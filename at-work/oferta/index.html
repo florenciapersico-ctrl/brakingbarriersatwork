@@ -94,6 +94,27 @@ blockquote{font-family:"Crimson Pro",serif;font-style:italic;font-size:clamp(22p
 .phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
 .phase{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px}
 .phase .when{display:inline-block;font-size:13px;color:var(--bg);background:var(--ter);border-radius:999px;padding:3px 12px;margin-bottom:10px;font-weight:700}
+.mods{display:grid;gap:12px;margin-top:24px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0}
+.mod summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;min-height:44px}
+.mod summary::-webkit-details-marker{display:none}
+.mod .num{font-family:"Crimson Pro",serif;font-size:40px;color:var(--ter);line-height:1}
+.mod h3{margin:0;font-size:24px}
+.mod .logro{margin:4px 0 0;color:var(--oli);font-size:15px;font-style:italic}
+.mod .plus{font-size:26px;color:var(--ter)}
+.mod[open] .plus{transform:rotate(45deg)}
+.mod ul{margin:0;padding:0 20px 18px 100px;columns:2 260px;column-gap:24px}
+.mod li{break-inside:avoid;margin:0 0 6px;font-size:15px}
+.mod li.soon{color:var(--oli)}
+.mod li.soon::after{content:" · se suma pronto";font-size:12px}
+.coaches{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.coach{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.coach h3{font-size:22px;margin-bottom:6px}
+.coach .ex{display:block;margin-top:10px;background:var(--bg2);border-radius:10px;padding:8px 10px;font-size:14px;color:var(--mar);font-style:italic}
+.app{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px}
+.app div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.app b{display:block;color:var(--mar)}
+@media(max-width:600px){.mod summary{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.mod .num{font-size:30px}.mod ul{padding:0 16px 16px 20px}}
 .testis{columns:3 300px;column-gap:18px}
 .testi{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ter);border-radius:16px;padding:20px;margin:0 0 18px}
 .testi .who{display:flex;gap:12px;align-items:center;margin-bottom:10px}
@@ -165,7 +186,7 @@ footer .brand{color:#FFF8E7}
 
 <nav><div class="wrap">
   <a class="brand" href="#inicio"><b>AT WORK</b> · Breaking Barriers</a>
-  <div class="links"><a href="#metodo">El método</a><a href="#casos">Casos</a><a href="#flor">Sobre Flor</a><a href="#incluye">Qué incluye</a><a href="#inversion">Inversión</a><a href="#preguntas">Preguntas</a></div>
+  <div class="links"><a href="#metodo">El método</a><a href="#programa">El programa</a><a href="#casos">Casos</a><a href="#flor">Sobre Flor</a><a href="#incluye">Qué incluye</a><a href="#inversion">Inversión</a><a href="#preguntas">Preguntas</a></div>
   <a class="btn" href="#inversion">Reservar mi lugar</a>
 </div></nav>
 
@@ -234,10 +255,11 @@ footer .brand{color:#FFF8E7}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>Cinco meses. Cuatro etapas. Un resultado.</h2>
-  <p class="lead">Que cuando tengas algo importante que decir en inglés, lo puedas decir.</p>
-  <div class="phases" id="phases" style="margin-top:24px"></div>
+<section class="band" id="programa"><div class="wrap">
+  <h2>El programa, módulo por módulo.</h2>
+  <p class="lead">Los primeros pasos son iguales para todas. Después, tu diagnóstico decide en qué módulos ponemos el foco: entrenas lo que se rompe en tu caso, no todo. Toca cada módulo para ver sus clases.</p>
+  <div class="mods" id="mods"></div>
+  <p class="muted small" style="margin-top:14px">Al cierre, en la semana 20, grabas tu Starting Point de nuevo y lo comparas con el del inicio: ves con evidencia cuánto avanzaste.</p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -271,9 +293,15 @@ footer .brand{color:#FFF8E7}
 <section class="band" id="incluye"><div class="wrap">
   <h2>Lo técnico, a tu ritmo. La práctica, conmigo.</h2>
   <div class="stack" style="margin-top:22px" id="stack"></div>
+  <h3 style="margin-top:34px">Tus coaches de práctica</h3>
+  <p class="muted">Para entrenar entre sesiones con tu propio material, con mi criterio y mi método.</p>
+  <div class="coaches" id="coaches"></div>
+  <h3 style="margin-top:34px">Todo en tu app</h3>
+  <p class="muted">La instalas en el celular como cualquier app y tienes todo en un lugar.</p>
+  <div class="app" id="app"></div>
   <div class="card" style="margin-top:18px">
     <h3>Cómo se ve una semana</h3>
-    <p class="muted">Tu sesión 1:1 en horario fijo, el Weekly Report el lunes y tres prácticas cortas con tus coaches, con tu propio material.</p>
+    <p class="muted">Tu sesión 1:1 en horario fijo, tu Weekly Report y dos o tres bloques de 30 minutos para practicar con tus coaches y tu propio material.</p>
     <div class="week" id="week"></div>
   </div>
 </div></section>
@@ -297,7 +325,8 @@ footer .brand{color:#FFF8E7}
     <p style="margin:0;opacity:.9">Inscribiéndote hasta el viernes 18/12. Después, USD 350 / mes.</p>
     <ul>
       <li>Sesión 1:1 semanal conmigo, de 60 minutos</li>
-      <li>Programa grabado, Weekly Report con feedback y coaches de IA</li>
+      <li>Los 6 módulos grabados, en tu app</li>
+      <li>Weekly Report con mi feedback y 5 coaches de práctica</li>
       <li>Comunidad de alumnas</li>
       <li>Empezamos el 4 de enero de 2027</li>
     </ul>
@@ -361,27 +390,35 @@ const no=['empiezas desde cero o necesitas las bases del idioma','quieres prepar
 document.getElementById('yes').innerHTML=yes.map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('no').innerHTML=no.map(x=>`<li>${esc(x)}</li>`).join('');
 
-const phases=[
- ['Semana 1','Lead Yourself First','Grabas tu Starting Point, configuras tus coaches y armas tu sistema semanal. Sabes hacia dónde vas y qué hacer cada semana para avanzar.'],
- ['Semanas 2–4','Tu primer diagnóstico','Aprendes el ciclo del Delivery Method™ y detectamos qué se rompe en tu qué, en tu cómo y en tu quién. Activas el inglés que ya sabes con tus situaciones reales.'],
- ['Meses 2–4','Entrenas lo tuyo','Tu diagnóstico decide qué se abre: Communicate in Real Time (tu mensaje), Polish Your English (tu precisión), Understand & Be Understood (tu oído) u Own Your Voice (hablar sin miedo).'],
- ['Semana 20','Cierre y autonomía','Comparas tu producción con tu Starting Point y ves con evidencia cuánto avanzaste. Te llevas tu plan para seguir entrenando sola.']];
-document.getElementById('phases').innerHTML=phases.map(([w,t,d])=>`<div class="phase"><span class="when">${esc(w)}</span><h3>${esc(t)}</h3><p style="margin:0">${esc(d)}</p></div>`).join('');
+const mods=[
+ ['0','Start Here · Onboarding','Sé desde dónde parto, cómo es el recorrido y qué me toca hacer a mí.',[['Bienvenida y cómo funciona tu semana'],['Tu Acuerdo de Trabajo'],['Tu Starting Point: tu punto de partida grabado'],['Tu método · The Delivery Method™'],['Tu primer Producir: una situación real de tu trabajo']]],
+ ['1','Activate Your English','Uso mis situaciones reales para entrenar y tengo las herramientas para hacerlo sola.',[['My Professional Context'],['Your AT WORK Practice System'],['Role Play Method'],['Narrative Flow'],['Color Method']]],
+ ['2','Communicate in Real Time','Armo lo que quiero decir antes de hablar, aunque no lo tenga preparado.',[['Comunicarte cuando no tienes todo preparado'],['Cómo organizar tus ideas de manera simple'],['Paraphrasing: qué hacer cuando no te sale una palabra'],['The Message Map'],['Manage the Interaction'],['Talking About Numbers & Data'],['Presentaciones · partes 1 y 2'],['Small Talk & Networking'],['Tus reuniones · partes 1 y 2',1]]],
+ ['3','Polish Your English','Detecto yo misma dónde se rompe mi inglés y lo corrijo en el segundo intento.',[['The Verb System · 4 partes'],['Verb Patterns: to or ing?'],['Stop translating the pattern!'],['Nouns, Articles & Agreement'],['Relative Clauses: who, which, that'],['Modals: Say How Strong You Mean It'],['Questions & Indirect Questions'],['Conditionals for Real Work Situations'],['Reported Speech & Reporting Information'],['Passive Voice for Processes & Reporting'],['Word Families & Nominalization',1],['Phrasal Verbs at Work',1],['Expresiones e idioms del trabajo',1],['The Accuracy Challenge: tu Error Radar',1]]],
+ ['4','Understand & Be Understood','Entiendo más en reuniones y me entienden a la primera.',[['How English Really Sounds'],['Train Your Ear in Meetings'],['Pronunciation for Intelligibility · partes 1 y 2'],['Your Key Speaker: entrena tu oído con la persona que más te cuesta'],['Shadowing con frases de tu trabajo y la prueba del dictado']]],
+ ['5','Own Your Voice','Hablo aunque no sea perfecto y llevo a mi trabajo lo que antes evitaba.',[['¿No me sale o no me animo?',1],['Cuando me callo o me quedo en blanco',1],['Hablar sin ser perfecta',1]]]];
+document.getElementById('mods').innerHTML=mods.map(([n,t,l,cs],i)=>`<details class="mod"${i===2?' open':''}><summary><span class="num">${n}</span><span><h3>${esc(t)}</h3><p class="logro">«${esc(l)}»</p></span><span class="plus" aria-hidden="true">+</span></summary><ul>${cs.map(([c,soon])=>`<li${soon?' class="soon"':''}>${esc(c)}</li>`).join('')}</ul></details>`).join('');
 
 const stack=[
- ['Una sesión 1:1 por semana conmigo','60 minutos, en horario fijo. Trabajamos sobre la situación real que traes: diagnóstico, role play, feedback y segundo intento.'],
- ['Weekly Report cada lunes','Lo leo antes de tu sesión y te devuelvo feedback concreto: qué corregir y qué practicar.'],
- ['Programa grabado','Gramática, vocabulario y pronunciación aplicados al trabajo, para ver a tu ritmo.'],
- ['Coaches de IA','Role Play, Narrative Flow, Color Method y Flor English Coach, para practicar entre sesiones con tu propio material. Se quedan contigo cuando termina el programa.'],
- ['Comunidad de alumnas','En WhatsApp, de lunes a viernes, en horario laboral.'],
- ['Reprogramación','Si un día no puedes, reprogramamos tu sesión avisando con 24 horas.']];
+ ['Una sesión 1:1 por semana conmigo','60 minutos, en horario fijo. Trabajamos sobre la situación real que traes: diagnóstico, role play, feedback y segundo intento. Si un día no puedes, la reprogramamos avisando con 24 horas.'],
+ ['Weekly Report con mi feedback','Cada semana me cuentas tu win, qué situación quieres entrenar y qué te frena. Lo leo y te devuelvo feedback concreto: qué corregir, qué mejorar y qué hacer.'],
+ ['El programa grabado','Los 6 módulos de AT WORK, con clases cortas, worksheets y playbooks aplicados al trabajo, para ver a tu ritmo.'],
+ ['Comunidad de alumnas','En WhatsApp, de lunes a viernes, en horario laboral, para lo puntual que no puede esperar.']];
 document.getElementById('stack').innerHTML=stack.map(([t,d])=>`<div class="card"><p style="margin:0"><b>${esc(t)}.</b> ${esc(d)}</p></div>`).join('');
-
-const week=[['Lun',['Weekly Report']],['Mar',['Sesión 1:1','me']],['Mié',['Práctica 40′']],['Jue',['Práctica 40′']],['Vie',['Práctica 40′']]];
+const coaches=[
+ ['Flor AI','Empieza aquí. Te dice dónde estás en tu proceso y qué te toca, te da un primer feedback sobre una situación real de tu trabajo y te manda al coach justo.','¿Qué me toca esta semana?'],
+ ['Role Play','Ensaya la reunión, presentación, entrevista o llamada antes de que pase. Hace de la otra persona y no te corrige durante la escena.','Mañana tengo una reunión con mi jefe, quiero practicarla.'],
+ ['Narrative Flow','Te muestra tus errores de gramática en textos reales, como tus mails, y te guía para que los corrijas tú, uno por uno.','Revisa este mail que escribí.'],
+ ['Color Method','Sube el nivel de tu vocabulario: verbos de impacto, expresiones de negocios y vocabulario de tu industria.','Quiero que esto suene más profesional.'],
+ ['Pronunciation','Pronunciación y claridad con frases reales de tu trabajo: acento de oración, shadowing y la prueba del dictado. Para que te entiendan, no para borrar tu acento.','¿Cómo se dice esto?']];
+document.getElementById('coaches').innerHTML=coaches.map(([n,d,e])=>`<div class="coach"><h3>${esc(n)}</h3><p style="margin:0">${esc(d)}</p><span class="ex">«${esc(e)}»</span></div>`).join('');
+const app=[['Mi semana','Tu foco, tus tareas y tu próxima sesión.'],['Mi camino','Tus módulos y clases, en orden.'],['Weekly report','Lo completas desde el celular.'],['Pedir feedback','Me mandas una situación real y te respondo.'],['Mis coaches','Flor AI y los coaches, adentro de la app.'],['Mi progreso','Lo que ya hiciste y cómo vas.']];
+document.getElementById('app').innerHTML=app.map(([t,d])=>`<div><b>${esc(t)}</b>${esc(d)}</div>`).join('');
+const week=[['Lun',['Weekly Report']],['Mar',['Sesión 1:1','me']],['Mié',['Práctica 30′']],['Jue',['—']],['Vie',['Práctica 30′']]];
 document.getElementById('week').innerHTML=week.map(([d,[a,c]])=>`<div class="day"><b>${d}</b><span class="${c||''}">${esc(a)}</span></div>`).join('');
 
 const faq=[
- ['¿Cuánto tiempo le tengo que dedicar?','Tu sesión de 60 minutos y, como referencia, unas tres prácticas de alrededor de 40 minutos por semana con tus coaches, en bloques cortos. Más el Weekly Report de los lunes.'],
+ ['¿Cuánto tiempo le tengo que dedicar?','Tu sesión de 60 minutos y dos o tres bloques de 30 minutos por semana para practicar con tus coaches y tu propio material, más tu Weekly Report.'],
  ['¿Cómo sé si tengo el nivel?','Si entiendes casi todo en tus reuniones pero te cuesta hablar en el momento, probablemente sí. Lo confirmamos antes de que entres.'],
  ['¿Son clases de inglés?','No es inglés general: entrenamos con lo que te pasa en tu trabajo. La teoría está en el programa grabado; la sesión conmigo es para practicar lo tuyo.'],
  ['¿Me sirve si estoy preparando una entrevista en inglés?','Sí. Entrenamos con tu experiencia, tu CV y el puesto al que aplicas.'],
@@ -390,7 +427,7 @@ const faq=[
  ['Ya probé otros cursos y no me funcionaron.','Por eso no te propongo más de lo mismo. Primero detectamos dónde se rompe tu comunicación y entrenamos solo eso, con tus situaciones reales.'],
  ['¿Puede pagarlo mi empresa?','Sí. Emito factura y te preparo una propuesta formal. Se puede pagar mes a mes o en un único pago.'],
  ['¿Y si un día no puedo ir a mi sesión?','La reprogramamos, avisando con al menos 24 horas de anticipación.'],
- ['¿Qué pasa cuando terminan los 5 meses?','Te quedas con tus coaches de IA y con tu propio Delivery Method™ para seguir entrenando sola. Si quieres seguir puliendo, puedes renovar por 5 meses más, como hacen muchas alumnas.']];
+ ['¿Qué pasa cuando terminan los 5 meses?','Comparas tu producción con tu Starting Point y te llevas tu plan y tu propio Delivery Method™ para seguir entrenando sola. Si quieres seguir puliendo, puedes renovar por 5 meses más, como hacen muchas alumnas.']];
 document.getElementById('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 /* countdown to Fri 18 Dec 2026 23:59 Buenos Aires (UTC-3) */
