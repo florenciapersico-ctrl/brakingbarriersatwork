@@ -57,7 +57,15 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 .video svg{position:absolute;inset:0;width:100%;height:100%}
 .video .cap{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 6px 2px;font-size:15px}
 .video .cap b{color:var(--mar)}
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
+.strip{overflow:hidden;padding:6px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:slide 60s linear infinite}
+.strip:hover .track,.strip:focus-within .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mini{flex:0 0 300px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.mini .who{display:flex;gap:10px;align-items:center}
+.mini .who b{font-family:"Crimson Pro",serif;font-size:20px;color:var(--mar)}
+.mini .who small{display:block;color:var(--oli);font-size:13px}
+.mini q{font-family:"Crimson Pro",serif;font-style:italic;font-size:18px;line-height:1.3;color:var(--mar);quotes:"“" "”"}
 .chip{flex:0 0 auto;scroll-snap-align:start;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px 8px 8px}
 .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:"Crimson Pro",serif;font-size:22px;color:#fff;background:var(--ter);flex:none}
 .chip small{display:block;color:var(--oli);font-size:13px}
@@ -150,7 +158,7 @@ footer .brand{color:#FFF8E7}
 @media(max-width:900px){.links{display:none}.grid3,.qcq{grid-template-columns:1fr}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop div:nth-child(2){border-right:0}.loop div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media(max-width:720px){.stats,.career{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/11}.hero,.story,.grid2,.price,.stack{grid-template-columns:1fr}.portrait{aspect-ratio:16/10}.week{grid-template-columns:repeat(5,minmax(64px,1fr));overflow-x:auto}}
 @media(max-width:600px){.change th,.change td{padding:10px;font-size:14px}.phases,.loop{grid-template-columns:1fr}.loop div{border-right:0;border-bottom:1px solid var(--line)}nav .btn{display:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.talk{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.track{animation:none!important}.strip{overflow-x:auto}html{scroll-behavior:auto}.talk{animation:none!important}}
 </style>
 </head>
 <body>
@@ -175,7 +183,7 @@ footer .brand{color:#FFF8E7}
 </div></header>
 
 <section class="band alt" style="padding-block:28px" aria-label="Alumnas">
-  <div class="wrap"><p class="muted small" style="margin-bottom:10px">Algunas de las profesionales que ya lo están haciendo</p><div class="strip" id="strip"></div></div>
+  <div class="wrap"><h2 style="font-size:clamp(26px,3vw,34px)">Ellas ya lo están haciendo.</h2><div class="strip" id="strip" tabindex="0" aria-label="Testimonios de alumnas"></div></div>
 </section>
 
 <section class="band"><div class="wrap">
@@ -350,8 +358,9 @@ const groups=[
 /* the WhatsApp bubbles are fixed text written in this file, so their markup (redactions, line breaks) stays as written */
 const card=p=>`<article class="testi"><div class="who">${av(p.n)}<div><b>${esc(p.n)}</b><small>${esc(p.r)}</small></div></div><p style="margin:0">${esc(p.s)}</p>${p.q?`<q>${esc(p.q)}</q>`:''}${p.wa?`<div class="chat"><div class="bubble"><span class="nm" style="color:${p.wa.c}">${esc(p.n)}</span>${p.wa.h}<span class="tm">${p.wa.t}</span><span class="rc">${p.wa.r}</span></div></div>`:''}</article>`;
 document.getElementById('groups').innerHTML=groups.map(([h,ps])=>`<div class="wgroup"><h3>${esc(h)}</h3><div class="testis">${ps.map(card).join('')}</div></div>`).join('');
-const people=groups.flatMap(g=>g[1]).filter((p,i,a)=>a.findIndex(x=>x.n===p.n)===i);
-document.getElementById('strip').innerHTML=people.map(p=>`<div class="chip">${av(p.n)}<div><b>${esc(p.n)}</b><small>${esc(p.r)}</small></div></div>`).join('');
+const quotes=[['Gaby','Senior Manager de IT','Not perfect, but the message was delivered.'],['Belem','Data y BI','Ha cambiado que ya no me hago como chiquita en las reuniones.'],['Virginia','Líder de un equipo de QA','Ya no pienso tanto al querer transmitir una idea, simplemente confío y la menciono.'],['Brenda','Product Supply e Innovación','My participation wasn’t the best, but it was the first one.'],['Moni','Recursos Humanos','I feel more comfortable and confident when I speak.'],['Lina','Ingeniera aeronáutica, Colombia','Me has ayudado a entender que sí puedo, que solo tengo que arriesgarme más y hacerlo.'],['Sol','Gerenta de logística, México','I’ve been speaking more slowly and clearly, and my confidence in the language has improved.'],['Lauri','Alumna de AT WORK','Mi win fue detectar algo que me estaba condicionando a la hora de hablar en inglés.']];
+const mini=([n,r,q],i,a)=>`<article class="mini"${i>=quotes.length?' aria-hidden="true"':''}><div class="who">${av(n)}<div><b>${esc(n)}</b><small>${esc(r)}</small></div></div><q>${esc(q)}</q></article>`;
+document.getElementById('strip').innerHTML=`<div class="track">${[...quotes,...quotes].map(mini).join('')}</div>`;
 
 const yes=['ya trabajas en inglés o te preparas para tu próximo paso profesional en inglés','entiendes casi todo, pero al hablar traduces, tardas o simplificas lo que querías decir','empezaste un rol nuevo, te viene un ascenso o te toca liderar reuniones','ya probaste academias o conversación y sentiste que fue más de lo mismo','quieres un método y estás dispuesta a practicar con tu propio material'];
 const no=['empiezas desde cero o necesitas las bases del idioma','quieres preparar un examen internacional o buscas inglés general','esperas memorizar respuestas para repetirlas','quieres que alguien haga el proceso por ti','necesitas hablar perfecto antes de animarte a hablar'];
