@@ -258,6 +258,10 @@
     if (st.admin) contarBandeja();
   }
 
+  // Un weekly está hecho cuando la alumna lo envió (o Flor ya lo respondió). Un borrador a medio escribir en la app
+  // no cuenta (Flor, 30/11). Los importados de su Google Doc no traen fecha de envío: cuentan si tienen algo escrito.
+  const wHecho = (w) => !!(w.enviado_en || w.respuesta_flor || (w.src === 'imp' && Object.values(w.respuestas || {}).some((v) => String(v || '').trim())));
+
   // Todo lo de la bandeja junto: alumnas con cuenta + las que siguen en importación (sin repetir).
   async function cargarBandeja() {
     const [ped, ws, al, imp, res] = await Promise.all([DB.todosPedidosAdmin(), DB.todosWeekliesAdmin(), DB.alumnas(), DB.importacionTodas().catch(() => []), DB.todosResumenes ? DB.todosResumenes().catch(() => []) : []]);
@@ -282,7 +286,9 @@
     const claseDespues = (x, cuando) => clasesDe(x).filter((r) => String(r.creado || r.fecha) > String(cuando || '')).sort((a, b) => (a.fecha < b.fecha ? -1 : 1))[0] || null;
     const respDespues = (x, cuando) => W.some((y) => y.respuesta_flor && String(y.email || '').toLowerCase() === mailDe(x) && String(y.respondido_en || y.semana) > String(cuando || ''))
       || T.some((y) => y.estado === 'respondido' && mailDe(y) === mailDe(x) && String(y.respondido_en || '') > String(cuando || ''));
-    const wsPend = W.filter((w) => !w.respuesta_flor && (w.enviado_en || !vacio(w.respuestas)));
+    // Los de la app cuentan recién cuando la alumna toca Enviar: mientras escribe, la app guarda borradores a medio
+    // escribir (Flor, 30/11: el de Laura aparecía «cortado»). Los importados de su Google Doc no tienen fecha de envío.
+    const wsPend = W.filter((w) => !w.respuesta_flor && (w.enviado_en || (w.src === 'imp' && !vacio(w.respuestas))));
     // Un weekly se responde solo si es de esta semana o de la pasada, y si no hay uno más nuevo de ella (respondido o no).
     const hayMasNuevo = (w) => W.some((y) => String(y.email || '').toLowerCase() === String(w.email || '').toLowerCase() && String(y.semana) > String(w.semana) && (y.enviado_en || y.respuesta_flor));
     const sinResp = wsPend.filter((w) => String(w.semana || '') >= desde && !hayMasNuevo(w)).map((w) => {
@@ -1573,7 +1579,7 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
     st._flor = F;
     const lun = DB.lunes();
     const delaSemana = (iso) => iso && lunesDe(iso) === lun;
-    const wEsta = b.W.filter((w) => w.semana === lun && (w.enviado_en || w.respuesta_flor || Object.keys(w.respuestas || {}).length));
+    const wEsta = b.W.filter((w) => w.semana === lun && wHecho(w));
     const wRespEsta = wEsta.filter((w) => w.respuesta_flor);
     const conW = new Set(wEsta.map((w) => String(w.email || '').toLowerCase()));
     const faltan = b.activas.filter((a) => !conW.has(a.email));
@@ -2905,7 +2911,7 @@ ${publicadosHTML(pub.filter((x) => x.fecha >= mesIni && x.fecha <= mesFin).rever
       const fo = F.foco || {};
       const diasFoco = fo.desde ? Math.max(0, 30 - Math.floor((Date.now() - new Date(fo.desde + 'T12:00:00')) / 864e5)) : null;
       const pendW = b ? b.sinResp.length : 0, pendT = b ? b.pend.length : 0;
-      const sinW = b ? b.activas.filter((a) => !b.W.some((w) => w.semana === lun && String(w.email || '').toLowerCase() === a.email && (w.enviado_en || Object.keys(w.respuestas || {}).length))) : [];
+      const sinW = b ? b.activas.filter((a) => !b.W.some((w) => w.semana === lun && String(w.email || '').toLowerCase() === a.email && wHecho(w))) : [];
       const esLunes = hoy.getDay() === 1;
       const G = clasesPorGrabar(b, F), g0 = G[0];
       return `<div class="head"><div><span class="eyebrow">${saludo()}, ${esc((st.perfil.nombre || 'Flor').split(' ')[0])}</span><h1>Inicio</h1></div></div>
@@ -3233,7 +3239,7 @@ ${(pas || []).length ? `<p class="hab-sec">Anteriores</p><section class="card"><
         const gs = porSemana(b.resp, (x) => x.semana);
         if (!gs.some((g) => g.s === DB.lunes())) gs.unshift({ s: DB.lunes(), items: [] });
         cuerpo = gs.map((g) => {
-          const conW = new Set(b.W.filter((w) => w.semana === g.s).map((w) => String(w.email || '').toLowerCase()));
+          const conW = new Set(b.W.filter((w) => w.semana === g.s && wHecho(w)).map((w) => String(w.email || '').toLowerCase()));
           const faltan = g.s >= lunesDe(Date.now() - 14 * 864e5) ? b.activas.filter((a) => !conW.has(a.email)) : [];
           return grupo(nombreSemana(g.s), `<span class="pill ok">${g.items.length} respondido${g.items.length === 1 ? '' : 's'}</span>`,
             (faltan.length ? `<p class="small muted">Todavía no mandaron su weekly: ${faltan.map((a) => esc(String(a.nombre).split(' ')[0])).join(', ')}.</p>` : '') +
