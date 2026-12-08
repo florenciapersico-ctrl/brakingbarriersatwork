@@ -257,6 +257,10 @@ ${personas > 1 ? `Quién habla: ${resumen}.\n` : ""}${lineas.join("\n")}`;
 
 // ---------- método de Flor (va siempre, arriba de lo que dicen los prompts) ----------
 const METODO_BORRADOR = `MÉTODO DE CORRECCIÓN DE FLOR (manda sobre cualquier otra indicación de formato):
+- LO QUE NO ESCRIBIÓ ELLA NO VA (Flor, 8/12). El "Foco de esta semana" y las tareas de su ficha pueden ser de semanas anteriores: son contexto. Solo los nombras si ella los menciona en lo que mandó o si su entrega es justo sobre eso; nunca los traes como tema nuevo ni los mezclas con el foco que eligió ella (ej.: si escribió "conditionals", no lo conviertas en "tu reunión de presupuesto"). El FOCO y las TAREAS que propones salen de lo que mandó ahora.
+- RESPUESTAS AMBIGUAS, A LAS NOTAS (Flor, 8/12). Si algo del weekly se puede leer de dos maneras (ej. "No everything is Ok" = "No, todo bien"), en el mail tomas la lectura más simple y natural (casi siempre "todo bien") y la duda va a NOTAS PARA FLOR. Nunca escribas en el mail algo que suponga un problema que ella no contó.
+- FECHAS DEL WEEKLY: "today", "this afternoon", "tomorrow" se cuentan desde el día en que lo mandó. Si ese momento ya pasó, no lo pongas como tarea de "hoy".
+- Si mandó una entrega en los mismos días que el weekly, el feedback es UNO y usa la entrega como evidencia (ver el material).
 - El feedback va en TRES PARTES, como en clase (Flor, 22/11): 1 · Lo que hiciste bien (tu RESPUESTA), 2 · Narrative Flow (CORRECCIONES + REGLA Y CLASES: primero la tabla para que ELLA corrija, debajo las respuestas), 3 · Color Method (COLOR METHOD y, si es una presentación o reunión, FRASE CLAVE), y al final Tu segundo intento (TAREAS). La app arma las tablas con el branding de Flor. Por eso:
   · En RESPUESTA no escribas las correcciones ni las frases corregidas: presentá las tablas en la última línea antes del cierre.
   · En CORRECCIONES, una por línea, con este formato exacto: frase textual de ella || el error || frase corregida || por qué (corto, en la voz de Flor, la regla en español sin tecnicismos).
@@ -344,6 +348,23 @@ async function pedirPaso2(q: any) {
   });
   if (!r.ok) throw new Error(`no pude pasar al paso 2 (${r.status})`);
 }
+// Si la alumna tiene un weekly sin responder de esos días, se rearma su borrador con la entrega nueva (Flor, 8/12).
+// deno-lint-ignore no-explicit-any
+async function pedirWeekly(admin: any, pedidoId: number) {
+  const { data: p } = await admin.from("pedidos").select("alumna_id,creado").eq("id", pedidoId).maybeSingle();
+  if (!p) return;
+  const t0 = new Date(p.creado || Date.now()).getTime();
+  const { data: ws } = await admin.from("weekly").select("id,respuesta_flor").eq("alumna_id", p.alumna_id).not("enviado_en", "is", null)
+    .gte("enviado_en", new Date(t0 - 3 * 864e5).toISOString()).lte("enviado_en", new Date(t0 + 3 * 864e5).toISOString()).limit(3);
+  // deno-lint-ignore no-explicit-any
+  const w = (ws || []).find((x: any) => !String(x.respuesta_flor || "").trim());
+  if (!w) return;
+  await fetch(`${Deno.env.get("SUPABASE_URL")}/functions/v1/flor-ai`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${SRK()}`, "x-interno": SRK(), "Content-Type": "application/json" },
+    body: JSON.stringify({ modo: "weekly_rearmar", weekly_id: w.id }),
+  });
+}
 const mensajeIA = (m: string) => m === "FALTA_CLAVE" ? "Para los borradores con IA falta cargar ANTHROPIC_API_KEY en Supabase › Edge Functions › Secrets."
   : `No pude armar el borrador (${m.slice(0, 140)}). Tocá «Armar de nuevo con IA»: lo que ya leí quedó guardado.`;
 // deno-lint-ignore no-explicit-any
@@ -409,10 +430,29 @@ async function historialAlumna(admin: any, alumnaId: string, excluir: number[]) 
   } catch (e) { console.error("historial", e); return ""; }
 }
 
+// Frases que Flor no usa (skill filtro-feedback-flor, 23/11 y 8/12) y tarea obligatoria.
+const PROHIBIDAS: [RegExp, string][] = [
+  [/(^|[.!?\n]\s*)(Literal|Tal cual|Perfecto)[.!]/i, "remates sueltos como «Literal.» o «Perfecto.»"],
+  [/eso es (entrenar|lo que buscamos)[.!]/i, "veredictos como «Eso es entrenar.»"],
+  [/(ya es tuy[oa]|vas a ver la diferencia|ese es el circuito|y f[ií]jate esto:)/i, "golpes de efecto («ya es tuyo», «vas a ver la diferencia»)"],
+  [/no esperaste a /i, "frases sentenciosas («No esperaste a…: fuiste a…»)"],
+  [/¿\s*(entend[eé]s|se entiende|vale|ok)\s*\?/i, "preguntas de control como «¿entendés?»"],
+  [/(excelente trabajo|sigue así|segu[ií] as[ií]|no dudes en|es importante destacar)/i, "frases de manual («Excelente trabajo», «Sigue así», «No dudes en»)"],
+];
+function revisarBorrador(texto: string): string[] {
+  const m = /RESPUESTA:[ \t]*([\s\S]*?)(?=\n(?:CORRECCIONES|REGLA Y CLASES|COLOR METHOD|FRASE CLAVE|FOCO|POR QUÉ|TAREAS|NOTAS PARA FLOR):|$)/i.exec(texto);
+  const resp = m ? m[1] : texto;
+  const out = PROHIBIDAS.filter(([re]) => re.test(resp)).map(([, d]) => `usa ${d}`);
+  const t = /TAREAS:[ \t]*([\s\S]*?)(?=\n(?:NOTAS PARA FLOR):|$)/i.exec(texto);
+  if (!t || /^\s*(ninguna?\.?)?\s*$/i.test(t[1])) out.push("no deja una tarea concreta con su coach, su clase o su situación real");
+  return out;
+}
+
 // opts.soloLeer: solo lee y guarda las entregas (paso 1); opts.rapido: segundo intento con menos razonamiento.
 // deno-lint-ignore no-explicit-any
 async function generarBorrador(admin: any, tabla: string, ref: number, imp?: { email: string; semana: string }, quien?: string, grupoPedido?: number[], sinClase?: boolean, opts: { soloLeer?: boolean; tope?: number; rapido?: boolean; tiempoIA?: number } = {}) {
     let alumnaId = "", material = "", transcripcion = "", aviso = "", sinAudio = false, ctxImp = "";
+    const inicioBorrador = Date.now();
     let hermanos: number[] = []; // lo demás que mandó en los mismos días (Flor, 21/11: varias entregas = UN solo feedback de todo)
     // deno-lint-ignore no-explicit-any
     let adjuntos: any[] = [];
@@ -591,7 +631,25 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
       const { data: x } = await admin.from("weekly").select("*").eq("id", ref).single();
       if (!x) throw new Error("No encontré el weekly.");
       alumnaId = x.alumna_id;
-      material = `WEEKLY REPORT de la semana del ${x.semana}:\n${Object.entries(x.respuestas || {}).map(([k, v]) => `${ETIQ[k] || k}: ${v}`).join("\n")}`;
+      const envio = x.enviado_en ? new Date(x.enviado_en) : new Date();
+      const diaSemana = envio.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Argentina/Buenos_Aires" });
+      material = `WEEKLY REPORT de la semana del ${x.semana} (lo mandó el ${diaSemana}: "today", "hoy" o "this afternoon" en el weekly se refieren a ESE día, no a hoy):\n${Object.entries(x.respuestas || {}).map(([k, v]) => `${ETIQ[k] || k}: ${v}`).join("\n")}`;
+      // Lo que mandó en los mismos días (Flor, 8/12: el weekly de Lau salió sin mirar el playbook que mandó esa tarde).
+      try {
+        const t0 = envio.getTime();
+        const { data: ps } = await admin.from("pedidos").select("id,titulo,tipo,texto,creado,estado").eq("alumna_id", x.alumna_id).in("estado", ["pendiente", "respondido"])
+          .gte("creado", new Date(t0 - 3 * 864e5).toISOString()).lte("creado", new Date(t0 + 3 * 864e5).toISOString()).order("creado").limit(5);
+        if ((ps || []).length) {
+          // deno-lint-ignore no-explicit-any
+          const ids = (ps || []).map((p: any) => p.id);
+          const { data: ls } = await admin.from("lecturas").select("pedido_id,material").in("pedido_id", ids);
+          // deno-lint-ignore no-explicit-any
+          const leido = (id: number) => String(((ls || []).find((l: any) => l.pedido_id === id) || {}).material || "");
+          // deno-lint-ignore no-explicit-any
+          const partes = (ps || []).map((p: any) => `=== ${p.estado === "respondido" ? "YA LE RESPONDISTE ESTO (no lo repitas, solo tenelo en cuenta)" : "ENTREGA SIN RESPONDER"} · ${String(p.creado).slice(0, 10)} · ${p.titulo || p.tipo} ===\n${(leido(p.id) || `${p.texto || ""}\n(No pude leer el archivo todavía: no inventes su contenido.)`).slice(0, 12000)}`);
+          material += `\n\nADEMÁS, LO QUE MANDÓ EN ESOS DÍAS (Flor, 8/12: weekly y entregas se responden juntos). Si hay una ENTREGA SIN RESPONDER, este feedback la cubre también: usala como evidencia (su frase textual, lo que hizo bien, una pregunta guiada sobre un error) y decí en NOTAS PARA FLOR que este mail cubre también esa entrega (nombrala por su título). Si la entrega contradice o completa algo del weekly, gana lo que se ve en la entrega.\n\n${partes.join("\n\n")}`;
+        }
+      } catch (e) { console.error("weekly+entregas", e); }
     }
 
     // Si mandó un audio y no lo pude escuchar, no armo un borrador que hable sin haberla escuchado.
@@ -604,7 +662,7 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
 
     if (opts.soloLeer) return { leido: true };
     if (!Deno.env.get("ANTHROPIC_API_KEY")) throw new Error("FALTA_CLAVE");
-    const [sist, prog, ctx0, conApp, hoyClase, hist] = await Promise.all([prompt("borrador.md"), programaVigente(admin), imp ? Promise.resolve(ctxImp) : contexto(admin, admin, alumnaId), alumnasConApp(admin), tabla === "pedidos" && !sinClase ? claseDeHoy(admin, alumnaId) : Promise.resolve(""), tabla === "pedidos" && alumnaId ? historialAlumna(admin, alumnaId, [ref, ...hermanos].map(Number)) : Promise.resolve("")]);
+    const [sist, prog, ctx0, conApp, hoyClase, hist] = await Promise.all([prompt("borrador.md"), programaVigente(admin), imp ? Promise.resolve(ctxImp) : contexto(admin, admin, alumnaId), alumnasConApp(admin), tabla === "pedidos" && !sinClase ? claseDeHoy(admin, alumnaId) : Promise.resolve(""), alumnaId ? historialAlumna(admin, alumnaId, tabla === "pedidos" ? [ref, ...hermanos].map(Number) : []) : Promise.resolve("")]);
     const ctx = hist ? `${ctx0}\n\n${hist}` : ctx0;
     const r = await ia().messages.create({
       model: MODEL,
@@ -617,7 +675,27 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
     } as any, opts.tiempoIA ? { timeout: opts.tiempoIA, maxRetries: 0 } : undefined);
     if (r.stop_reason === "refusal") throw new Error("La IA no pudo armar este borrador. Escríbelo a mano.");
     // deno-lint-ignore no-explicit-any
-    const texto = r.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+    let texto = r.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+    // Control antes de que le llegue a Flor (8/12): remates de IA o sin tarea → se rearma una vez.
+    const fallasTexto = revisarBorrador(texto);
+    // Solo si queda tiempo: Supabase corta cada llamada a los 150 s.
+    if (fallasTexto.length && !opts.rapido && Date.now() - inicioBorrador < 60000) {
+      try {
+        const r2 = await ia().messages.create({
+          model: MODEL, max_tokens: 16000, output_config: { effort: "low" },
+          system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
+          messages: [
+            { role: "user", content: adjuntos.length ? [...adjuntos, { type: "text", text: `${ctx}\n\n${material}` }] : `${ctx}\n\n${material}` },
+            { role: "assistant", content: texto },
+            { role: "user", content: `Flor no mandaría este borrador así: ${fallasTexto.join("; ")}. Reescribilo entero con el mismo formato (RESPUESTA:, FOCO:, POR QUÉ:, TAREAS:, NOTAS PARA FLOR:…), en oraciones completas como en sus ejemplos reales, sin esas frases.` },
+          ],
+        // deno-lint-ignore no-explicit-any
+        } as any, { timeout: Math.max(20000, 135000 - (Date.now() - inicioBorrador)), maxRetries: 0 });
+        // deno-lint-ignore no-explicit-any
+        const t2 = r2.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
+        if (/RESPUESTA:/i.test(t2) && revisarBorrador(t2).length < fallasTexto.length) texto = t2;
+      } catch (e) { console.error("revisar", e); }
+    }
     const parte = (et: string) => {
       const m = new RegExp(`${et}:[ \\t]*([\\s\\S]*?)(?=\\n(?:RESPUESTA|CORRECCIONES|REGLA Y CLASES|COLOR METHOD|FRASE CLAVE|FOCO|POR QUÉ|TAREAS|NOTAS PARA FLOR):|$)`, "i").exec(texto);
       return m ? m[1].trim() : "";
@@ -648,7 +726,7 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
       foco: no(parte("FOCO")) ? "" : parte("FOCO"),
       foco_texto: parte("POR QUÉ"),
       tareas,
-      notas: [aviso, parte("NOTAS PARA FLOR")].filter(Boolean).join("\n"),
+      notas: [aviso, revisarBorrador(texto).length ? `⚠️ Revisalo antes de mandar: el borrador ${revisarBorrador(texto).join("; ")}.` : "", parte("NOTAS PARA FLOR")].filter(Boolean).join("\n"),
       transcripcion,
       ia_en: new Date().toISOString(),
     };
@@ -717,12 +795,21 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ error: "Pedido inválido" }, 400); }
 
   // ---------- paso 2 del borrador (solo lo llama la propia función, con la clave de servicio) ----------
+  if (body.modo === "weekly_rearmar") {
+    if (!SRK() || req.headers.get("x-interno") !== SRK()) return json({ error: "No autorizado" }, 403);
+    const tarea = generarBorrador(admin, "weekly", Number(body.weekly_id), undefined, undefined, undefined, undefined, { tiempoIA: 125000 }).catch((e) => console.error("weekly_rearmar", e));
+    // deno-lint-ignore no-explicit-any
+    (globalThis as any).EdgeRuntime?.waitUntil?.(tarea);
+    return json({ ok: true });
+  }
+
   if (body.modo === "borrador_paso2") {
     if (!SRK() || req.headers.get("x-interno") !== SRK()) return json({ error: "No autorizado" }, 403);
     const q = body, id = Number(q.pedido_id);
     const tarea = (async () => {
       try {
         await generarBorrador(admin, "pedidos", id, undefined, q.quien || undefined, Array.isArray(q.grupo) ? q.grupo : undefined, !!q.sin_clase, { tope: 60000, rapido: !!q.rapido, tiempoIA: 125000 });
+        await pedirWeekly(admin, id).catch((e) => console.error("weekly tras entrega", e));
       } catch (e) {
         const m = String((e as Error).message);
         console.error("paso 2", m);
