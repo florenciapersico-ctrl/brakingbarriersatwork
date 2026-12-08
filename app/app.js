@@ -2399,7 +2399,7 @@ ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
   <span class="eyebrow">Tu bienvenida con Flor AI · 20 a 30 minutos</span>
   <h2>Haz tu onboarding acompañada</h2>
   <p class="muted">Flor AI te explica cómo funciona tu semana, dónde está cada cosa, toma tu punto de partida y hacen juntas tu primera práctica.</p>
-  <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button>${url(lk('curso')) ? `<a class="btn ghost" href="${esc(lk('curso'))}" target="_blank" rel="noopener">Ver los 8 videos</a>` : ''}</div>
+  <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button>${url(lk('curso')) ? `<a class="btn ghost" href="${esc(lk('curso'))}" target="_blank" rel="noopener">Ver los 6 videos</a>` : ''}</div>
 </section>`;
       return `${arriba}
 <div class="grid g-2">

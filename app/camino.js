@@ -259,7 +259,7 @@
       nombre: 'AT WORK Lab',
       nota: 'Si estás en un lab, así se leen los videos: cuando escuches «tu clase», para ti es tu lab semanal; cuando escuches «tu primera clase uno a uno», es tu 1:1 de arranque. Y además tienes un 1:1 con Flor por mes.',
       links: [
-        ['Tu onboarding', 'Onboarding Lab · Start Here (8 videos cortos)', 'curso'],
+        ['Tu onboarding', 'Onboarding Lab · Start Here (6 videos cortos)', 'curso'],
         ['Tu camino', 'Tu camino, módulo a módulo', ROADMAP],
         ['Tu 1:1 de arranque', 'Agendar', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
         ['Tu lab', 'Sábados, 15:30 a 16:30 de Argentina (12:30 México y Costa Rica, 13:30 Colombia)', 'https://meet.google.com/gow-vnpg-xhx'],
@@ -297,7 +297,7 @@
       nombre: 'AT WORK Private',
       nota: '',
       links: [
-        ['Tu onboarding', 'Onboarding Private · Start Here (8 videos cortos)', 'curso'],
+        ['Tu onboarding', 'Onboarding Private · Start Here (6 videos cortos)', 'curso'],
         ['Tu camino', 'Tu camino, módulo a módulo', ROADMAP],
         ['Tu primera clase', 'En tu día y horario fijo (los que definiste con Flor)', ''],
         ['Comunidad', 'Unirme al grupo', COMUNIDAD],
