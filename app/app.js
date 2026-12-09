@@ -199,7 +199,7 @@
     st.admin = st.perfil.rol === 'admin';
     shell();
     // Alumna que todavía no terminó el onboarding: entra a Empieza aquí. Cuando lo termina (y le avisa a Flor), entra a Mi semana (Flor, 09/12).
-    if (!location.hash || /access_token|type=/.test(location.hash)) location.replace('#' + (esFlor() ? 'inicio' : st.admin || onbHecho() ? 'semana' : 'empieza'));
+    if (!location.hash || /access_token|type=/.test(location.hash)) location.replace('#' + (esFlor() ? 'inicio' : (st.admin && !DB.demo) || onbHecho() ? 'semana' : 'empieza'));
     ruta();
     if (!st.admin) avisosNuevos();
   }
@@ -230,12 +230,12 @@
     const it = ([id, l]) => (l = id === 'empieza' && (DB.demo || !st.admin) && onbHecho() ? 'Cómo funciona' : l, '<a href="#' + id + '" data-v="' + id + '">' + svg(id) + '<span>' + l + '</span>' + (id === 'bandeja' ? '<span class="badge"' + (tab ? '' : ' id="bdg"') + ' hidden></span>' : '') + (id === 'feedback' || id === 'weekly' ? '<span class="badge nuevo-' + id + '" hidden>Nuevo</span>' : '') + '</a>');
     // En el celular, lo primero es Mi semana (Flor, 20/11). Flor AI sigue entre las primeras para que se vea.
     // Mientras no terminó el onboarding, Empieza aquí va primero (Flor, 09/12).
-    const ORDEN = !st.admin && st.perfil && !onbHecho() ? ['empieza', 'semana', 'flor', 'feedback', 'weekly', 'camino'] : ['bandeja', 'semana', 'myday', 'flor', 'alumnas', 'feedback', 'weekly', 'camino'];
+    const ORDEN = (DB.demo || !st.admin) && st.perfil && !onbHecho() ? ['empieza', 'semana', 'flor', 'feedback', 'weekly', 'camino'] : ['bandeja', 'semana', 'myday', 'flor', 'alumnas', 'feedback', 'weekly', 'camino'];
     const rank = (id) => { const i = ORDEN.indexOf(id); return i < 0 ? 99 : i; };
     // En el celular, Contenido va tercero y se ven todas las secciones deslizando el menú (Flor, 25/11: «desde el celular no veo Contenido»).
-    if (esFlor()) return (tab ? [...MENU_FLOR.filter(([id]) => ['inicio', 'bandeja', 'contenido'].includes(id)).sort((a, b) => ['inicio', 'bandeja', 'contenido'].indexOf(a[0]) - ['inicio', 'bandeja', 'contenido'].indexOf(b[0])), ...MENU_FLOR.filter(([id]) => !['inicio', 'bandeja', 'contenido'].includes(id))] : MENU_FLOR).map(it).join('') + (tab ? '' : '<div class="sep">Tus alumnas</div><a href="?demo#semana" target="_blank" rel="noopener">' + svg('alumnas') + '<span>Ver la app como alumna</span></a>');
+    if (esFlor()) return (tab ? [...MENU_FLOR.filter(([id]) => ['inicio', 'bandeja', 'contenido'].includes(id)).sort((a, b) => ['inicio', 'bandeja', 'contenido'].indexOf(a[0]) - ['inicio', 'bandeja', 'contenido'].indexOf(b[0])), ...MENU_FLOR.filter(([id]) => !['inicio', 'bandeja', 'contenido'].includes(id))] : MENU_FLOR).map(it).join('') + (tab ? '' : '<div class="sep">Tus alumnas</div><a href="?demo" target="_blank" rel="noopener">' + svg('alumnas') + '<span>Ver la app como alumna</span></a>');
     if (tab) return (st.admin && !DB.demo ? ADMIN.concat(VISTAS) : VISTAS).filter(vistaOk).sort((a, b) => rank(a[0]) - rank(b[0])).map(it).join('');
-    const onbPrimero = !st.admin && st.perfil && !onbHecho();
+    const onbPrimero = (DB.demo || !st.admin) && st.perfil && !onbHecho();
     return GRUPOS.map(([g, vs]) => '<div class="sep">' + g + '</div>' + vs.filter(vistaOk).sort((a, b) => (onbPrimero ? (b[0] === 'empieza') - (a[0] === 'empieza') : 0)).map(it).join('')).join('') + (st.admin ? '<div class="sep">Panel de Flor</div>' + ADMIN.map(it).join('') : '');
   }
   // ¿Ya hizo el onboarding? (checklist completo o la primera tarea del camino tildada)
@@ -720,6 +720,12 @@
       const sinTareas = sig && fmt(p) !== '1:1'
           ? `<h2>${esc(txtT(sig.t))}</h2><p class="muted small">Módulo ${sig.m.n} · ${esc(sig.s.titulo)} · ${esc(sig.t.donde)}</p><div class="row">${accionTarea(sig.t).replace('linkbtn small', 'btn')}<a class="btn ghost" href="#camino">Ver mi camino</a></div>`
           : '<h2>Estás al día</h2><p class="muted small">Usa esta semana para practicar con tu material real y mandárselo a Flor.</p><div class="row"><a class="btn" href="#feedback">Mandar material real</a></div>';
+      // Alumna nueva (Flor, 09/12): mientras no termina el onboarding, Mi semana no muestra clases ni tareas sueltas: solo la manda a Empieza aquí.
+      if (sinOnb && !weeklies.length && (DB.demo || !st.admin)) return `
+<div class="hero"><div><h1>${saludo()}${nombre ? ', ' + esc(nombre) : ''}<span class="punto">.</span></h1>
+  <p class="muted">Bienvenida a AT WORK.</p></div></div>
+${aviso}
+<section class="card feature"><span class="eyebrow">Tu primera semana</span><h2>Tu semana empieza con tu onboarding</h2><p class="muted">Cuando termines tu checklist de onboarding y le avises a Flor, acá vas a ver lo que te toca cada semana: tu próxima clase, tus tareas y tu foco.</p><div class="row"><a class="btn" href="#empieza">Ir a Empieza aquí</a></div></section>`;
       return `
 <div class="hero"><div><h1>${saludo()}${nombre ? ', ' + esc(nombre) : ''}<span class="punto">.</span></h1>
   <p class="muted">${cs ? `Módulo ${cs.mes.n} · ${esc(cs.mes.titulo)}` : 'Tu espacio de AT WORK: todo lo de tu programa, en un solo lugar.'}</p></div></div>
@@ -763,7 +769,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
 <section class="grid">
   <span class="eyebrow">A mano</span>
   <div class="quick">
-    ${fmt(p) === '1:1' ? qa((links().whatsapp_flor || 'https://wa.me/5491144101209'), 'Avisarle a Flor', 'WhatsApp') : qa(enVivo.link, 'Link del lab', 'Sábados') + qa('https://calendar.app.google/kxnVBHB5XJam7JG69', 'Reservar mi 1:1', '30 min, 1 por mes')}
+    ${fmt(p) === '1:1' ? qa((links().whatsapp_flor || 'https://wa.me/5491144101209'), 'Avisarle a Flor', 'WhatsApp') : qa(enVivo.link, 'Link del lab', 'Sábados') + qa('https://calendar.app.google/kxnVBHB5XJam7JG69', 'Reservar mi 1:1', '45 min, 1 por mes')}
     ${qa(st.perfil.drive_url, 'Mi carpeta de Drive', 'Prácticas y material')}${qa(links().comunidad || 'https://chat.whatsapp.com/EKffC7cix6oDfeCCvfKGYv', 'Comunidad', 'Grupo de WhatsApp')}${qa((P.onbLinks[fmt(p)] || {}).curso ? 'https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919' : '', 'Curso AT WORK', 'Ver las clases')}
   </div>
 </section>
@@ -2978,7 +2984,7 @@ ${pruebaHTML()}
   </ul>
   ${esLunes ? '<p class="note small"><b>Hoy 15:30, Lunes CEO:</b> mirá <a href="#progreso">Mis números</a>, tus hábitos de la semana pasada y tu foco. Ajustá una sola cosa.</p>' : ''}
 </section>
-<p class="muted small" style="text-align:center;margin-top:18px"><a href="?demo#semana" target="_blank" rel="noopener">Ver la app como alumna</a> · con datos de ejemplo</p>`;
+<p class="muted small" style="text-align:center;margin-top:18px"><a href="?demo" target="_blank" rel="noopener">Ver la app como alumna</a> · con datos de ejemplo</p>`;
     },
     async mount() {
       const hoyI = diaISO(new Date()), lun = DB.lunes();
