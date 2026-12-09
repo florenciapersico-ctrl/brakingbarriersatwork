@@ -1033,15 +1033,60 @@ Deno.serve(async (req) => {
         const { data: pf } = await admin.from("perfiles").select("drive_url").eq("id", data.user.id).single();
         drive = pf?.drive_url || "";
         const sUrl = Deno.env.get("DRIVE_SCRIPT_URL"), secreto = Deno.env.get("DRIVE_SECRET");
+        // La carpeta se comparte con su Gmail si Flor lo cargó (cuando su mail de trabajo no es de Google).
+        const gmail = String(body.gmail_drive || "").trim().toLowerCase() || email;
         if (!drive && sUrl && secreto) {
           try {
-            const r = await fetch(sUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ secreto, accion: "crear_carpeta", nombre, email }) });
+            const r = await fetch(sUrl, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ secreto, accion: "crear_carpeta", nombre, email: gmail }) });
             const out = await r.json().catch(() => ({}));
             if (out.ok && out.link) { drive = out.link; await admin.from("perfiles").update({ drive_url: drive }).eq("id", data.user.id); }
           } catch (e) { console.error("crear_carpeta", e); }
         }
       }
-      return json({ ok: true, id: data.user?.id, drive });
+      // Alta completa (Flor, 09/12): formato, apodo y horario; acceso a la comunidad en goSkalo; mail de bienvenida.
+      if (!body.completa || !data.user) return json({ ok: true, id: data.user?.id, drive });
+      const formato = body.formato === "LAB" ? "LAB" : "1:1";
+      const apodo = String(body.apodo || "").trim() || nombre.split(" ")[0];
+      const horario = String(body.horario || "").trim();
+      await admin.from("perfiles").update({ formato, apodo: apodo || null, ...(horario ? { horario_clase: horario } : {}) }).eq("id", data.user.id);
+      // 1) goSkalo: el workflow «Alta AT WORK» (Inbound Webhook) le da acceso a la comunidad AT WORK.
+      let goskalo = "sin_configurar";
+      const ghl = Deno.env.get("GHL_ALTA_WEBHOOK");
+      if (ghl) {
+        try {
+          const r = await fetch(ghl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, nombre, apodo, formato: formato === "LAB" ? "Lab" : "Private", origen: "app AT WORK" }) });
+          goskalo = r.ok ? "ok" : "error";
+        } catch (e) { console.error("ghl", e); goskalo = "error"; }
+      }
+      // 2) Mail de bienvenida desde la cuenta de Flor (ella va en copia oculta: lo pone el Apps Script).
+      let mail = "sin_configurar";
+      const sUrl2 = Deno.env.get("DRIVE_SCRIPT_URL"), sec2 = Deno.env.get("DRIVE_SECRET");
+      if (sUrl2 && sec2) {
+        const e = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
+        const app = "https://app.breakingbarriers.site/app/";
+        const btn = (href: string, txt: string) => `<p><a href="${e(href)}" style="background:#82552E;color:#FFF8E7;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold;display:inline-block">${e(txt)}</a></p>`;
+        const cierre = formato === "LAB"
+          ? "Tu lab es los sábados de 15:30 a 16:30 de Argentina (12:30 México y Costa Rica, 13:30 Colombia). El link está en tu app."
+          : (horario ? `Nos vemos en tu primera clase, el ${e(horario)} (hora de Argentina).` : "Nos vemos en tu primera clase, en el día y horario que acordamos.");
+        const html = `<div style="font-family:'Open Sans',Arial,sans-serif;font-size:15px;color:#2C1F0E;line-height:1.55;max-width:560px">
+<p>Hola ${e(apodo)}!</p>
+<p>Qué alegría que empieces AT WORK. Para arrancar son tres pasos:</p>
+<p><b>1. Entra a tu app de AT WORK.</b> Ahí está todo tu programa: lo que te toca cada semana, tus clases, tus tareas y cómo hablar conmigo.</p>
+${btn(app, "Entrar a mi app")}
+<p>Tu usuario: ${e(email)}<br>Tu contraseña provisoria: <b>${e(String(body.password))}</b> (la puedes cambiar adentro)<br>Instálala en tu celular: así la tienes siempre a mano.</p>
+${drive ? `<p><b>Tu carpeta personal de Drive:</b> guárdala en favoritos. Ahí van tu Acuerdo de Trabajo, tu Starting Point, tus prácticas y el material de tus clases. No tienes que organizarla: la app te dice qué subir y en qué carpeta. Y lo que subes ahí me llega a mí.</p>${btn(drive, "Abrir mi carpeta")}` : ""}
+<p><b>2. Activa tu acceso a las clases</b> (una sola vez). Los videos viven en la comunidad AT WORK. Te va a llegar otro mail con tu acceso: entra una vez y listo. No tienes que buscar las clases ahí: cada vez que la app te mande a una clase, se abre sola.</p>
+${btn("https://academy.breakingbarriers.site", "Ir a la comunidad AT WORK")}
+<p><b>3. Empieza por «Empieza aquí», en tu app.</b> Son 6 clases cortas y un checklist. Cuando lo termines, me avisas desde la app y arrancamos.</p>
+<p>${cierre}</p>
+<p>Cualquier duda, me escribes.<br>Flor 🤍</p></div>`;
+        try {
+          const r = await fetch(sUrl2, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ secreto: sec2, accion: "mail", para: email, asunto: `Bienvenida a AT WORK, ${apodo} 🤍`, html }) });
+          const out = await r.json().catch(() => ({}));
+          mail = out.ok ? "ok" : "error";
+        } catch (er) { console.error("mail bienvenida", er); mail = "error"; }
+      }
+      return json({ ok: true, id: data.user.id, drive, goskalo, mail });
     }
     const { error } = await admin.auth.admin.inviteUserByEmail(email, { data: { nombre }, redirectTo: body.redirect || undefined });
     if (error) return json({ error: error.message }, 400);

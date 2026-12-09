@@ -3854,10 +3854,13 @@ ${cuerpo}`;
       return `<div class="head"><div><span class="eyebrow">Panel de Flor</span><h1>Alumnas</h1></div><span class="pill">${al.filter((x) => x.activa !== false && x.rol !== 'admin').length} activas</span></div>
 <div class="grid" style="grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start" id="agrid">
   <div class="grid">
-    <form class="card" id="invform" novalidate><h3>Agregar alumna</h3><p class="muted small">Le creas el usuario con una contraseña provisoria y se la mandas por WhatsApp. Después ella puede cambiarla.</p>
-      <input type="text" id="inv-nombre" placeholder="Nombre y apellido"><input type="email" id="inv-email" placeholder="Mail">
+    <form class="card" id="invform" novalidate><h3>Agregar alumna nueva</h3><p class="muted small">Completas esto y la app hace todo sola: le crea su usuario y su carpeta de Drive (compartida con ella), le da acceso a la comunidad AT WORK en goSkalo y le manda el mail de bienvenida desde tu cuenta, contigo en copia oculta.</p>
+      <input type="text" id="inv-nombre" placeholder="Nombre y apellido"><input type="text" id="inv-apodo" placeholder="Apodo (cómo la llamas: Bren, Lau…)"><input type="email" id="inv-email" placeholder="Mail">
+      <select id="inv-formato"><option value="1:1">Private (clase 1:1 semanal)</option><option value="LAB">Lab (grupal)</option></select>
+      <input type="text" id="inv-horario" placeholder="Día y horario de su clase (solo Private, ej.: martes 10:00)">
+      <input type="email" id="inv-gmail" placeholder="Gmail para su carpeta de Drive (solo si su mail no es de Google)">
       <input type="url" id="inv-drive" placeholder="Link de su carpeta de Drive (si lo dejas vacío, la app se la crea)">
-      <input type="text" id="inv-pw" placeholder="Contraseña provisoria"><button class="btn sm" type="submit">Crear alumna</button>
+      <input type="text" id="inv-pw" placeholder="Contraseña provisoria"><button class="btn sm" type="submit">Crear alumna y mandarle todo</button>
       <div id="inv-ok" hidden class="note small"></div></form>
     ${st._pend && st._pend.length ? `<section class="card" id="pendcard"><h3>Por crear (${st._pend.length})</h3><p class="muted small">Ya están cargadas con su formato, su carpeta, sus weeklies y tu ficha. Toca «Crear» y mándale el mensaje: cuando entre, ve todo lo suyo.</p>
       <div class="alist">${st._pend.map((x) => `<div class="editrow" data-pend="${esc(x.email)}"><span>${esc(x.nombre)}<br><span class="muted small">${esc(x.datos && x.datos.formato === 'LAB' ? 'Lab' : 'Private')} · ${esc(x.email)}</span></span><button type="button" class="btn sm pend-crear">Crear</button></div>`).join('')}</div></section>` : ''}
@@ -3898,17 +3901,26 @@ ${cuerpo}`;
         try {
           const dr = $('#inv-drive').value.trim();
           if (dr && !/drive\.google\.com/.test(dr)) { toast('El link de Drive tiene que ser de drive.google.com', true); btn.disabled = false; return; }
-          const nueva = await intentar(() => DB.invitar(em, nom, pw, dr));
-          toast(nueva && nueva.drive ? 'Alumna creada y conectada a su carpeta de Drive' : 'Alumna creada. No pude crearle la carpeta de Drive: pégala en su ficha.', !(nueva && nueva.drive));
-          $('#inv-drive').value = '';
-          const msg = mensajeAlta(nom, em, pw);
-          mostrarMsg($('#inv-ok'), msg);
+          const formato = $('#inv-formato').value, horario = $('#inv-horario').value.trim();
+          if (formato === '1:1' && !horario && !confirm('No pusiste el día y horario de su clase. ¿Seguimos igual?')) { btn.disabled = false; return; }
+          btn.textContent = 'Creando y mandando todo…';
+          const nueva = await intentar(() => DB.invitar(em, nom, pw, dr, { completa: true, apodo: $('#inv-apodo').value.trim(), formato, horario, gmail_drive: $('#inv-gmail').value.trim() }));
+          // Resumen de lo que hizo la app (Flor, 09/12): qué salió y qué le queda a ella.
+          const est = (v, ok, no, sin) => (v === 'ok' ? '✅ ' + ok : v === 'sin_configurar' ? '⚠️ ' + sin : '❌ ' + no);
+          const ok = $('#inv-ok'); ok.hidden = false;
+          ok.innerHTML = '<b>' + esc(nom || em) + ' ya está dada de alta.</b><ul style="margin:6px 0 0 18px">'
+            + '<li>✅ Usuario en la app (' + (formato === 'LAB' ? 'Lab' : 'Private') + ')</li>'
+            + '<li>' + (nueva && nueva.drive ? '✅ Carpeta de Drive creada y compartida con ella' : '❌ No pude crear su carpeta de Drive: pégala en su ficha') + '</li>'
+            + '<li>' + est(nueva && nueva.goskalo, 'Acceso a la comunidad AT WORK en goSkalo (le llega su mail de acceso)', 'goSkalo no respondió: dale acceso a la comunidad a mano', 'Falta conectar goSkalo: dale acceso a la comunidad a mano') + '</li>'
+            + '<li>' + est(nueva && nueva.mail, 'Mail de bienvenida enviado (tú vas en copia oculta)', 'No se pudo mandar el mail de bienvenida: mándale el mensaje de abajo', 'El mail automático no está conectado: mándale el mensaje de abajo') + '</li></ul>';
+          if (!(nueva && nueva.mail === 'ok')) { const extra = document.createElement('div'); ok.appendChild(extra); mostrarMsg(extra, mensajeAlta(nom, em, pw)); }
+          $('#inv-drive').value = ''; $('#inv-apodo').value = ''; $('#inv-horario').value = ''; $('#inv-gmail').value = '';
           $('#inv-email').value = ''; $('#inv-nombre').value = ''; $('#inv-pw').value = genPw();
           const lista = await DB.alumnas();
           $('#alist').innerHTML = lista.filter((x) => x.rol !== 'admin' || DB.demo).map((x) => `<button type="button" data-a="${x.id}"><span>${esc(x.nombre || x.email)}</span><span class="muted small">${esc(x.formato || '')}</span></button>`).join('');
           $$('[data-a]').forEach((b) => (b.onclick = () => (location.hash = 'alumnas/' + b.dataset.a)));
         } catch (er) { /* ya avisó */ }
-        btn.disabled = false;
+        btn.disabled = false; btn.textContent = 'Crear alumna y mandarle todo';
       };
       const a = st._alumna; if (!a || String(a.id) !== sel) return;
       const aid = a.id;
