@@ -273,7 +273,7 @@
         ['Tu camino', 'Mi camino, en esta app', '#camino'],
         ['Tu 1:1 de arranque', 'Agendar', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
         ['Tu lab', 'Sábados, 15:30 a 16:30 de Argentina (12:30 México y Costa Rica, 13:30 Colombia)', 'https://meet.google.com/gow-vnpg-xhx'],
-        ['Tu 1:1 del mes (30 min)', 'Con el mismo link de agenda', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
+        ['Tu 1:1 del mes (45 min)', 'Con el mismo link de agenda', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
         ['Comunidad de WhatsApp', 'Unirme (y entrar a todos los canales)', COMUNIDAD],
         ['WhatsApp de Flor', 'Temas administrativos o privados', WHATSAPP]
       ],
@@ -281,7 +281,7 @@
         ['Lunes', 'Tu Weekly Report: tu plan de la semana que empieza.'],
         ['Durante la semana', '2 o 3 bloques de 30 minutos para ver la clase que te toca y practicar con tu caso real.'],
         ['Una vez por semana', 'Tu lab en vivo, siempre en el mismo horario y con el mismo grupo.'],
-        ['Una vez por mes', 'Tu 1:1 de 30 minutos con Flor.'],
+        ['Una vez por mes', 'Tu 1:1 de 45 minutos con Flor.'],
         ['Material real', 'Con una reunión o situación por semana alcanza.']
       ],
       arranque: ['Tu 1:1 de arranque', 'En ese encuentro no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
@@ -299,7 +299,7 @@
       ],
       faq: faqComun.concat([
         ['¿Qué pasa si no puedo ir a un lab?', 'Recibes la grabación, haces la práctica con tu propio caso y lo cuentas en tu Weekly Report. El lab no se recupera en otro horario ni en otro grupo.'],
-        ['¿Cómo funciona mi 1:1 del mes?', 'Son 30 minutos por mes, solo con Flor, que agendas con el link. Si avisas con 24 horas, lo reprogramas dentro del mismo mes. Si no lo agendas en el mes, no se acumula. El de diciembre se agenda antes del 19.'],
+        ['¿Cómo funciona mi 1:1 del mes?', 'Son 45 minutos por mes, solo con Flor, que agendas con el link. Si avisas con 24 horas, lo reprogramas dentro del mismo mes. Si no lo agendas en el mes, no se acumula. El de diciembre se agenda antes del 19.'],
         ['¿Puedo compartir cosas de mi trabajo en el lab?', 'Sí, pero cambia antes nombres, cifras y datos internos: en el lab hay otras profesionales. Lo que se comparte en el grupo queda en el grupo.'],
         ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: recibes las grabaciones de los labs y avanzas a tu ritmo. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.']
       ])

@@ -355,7 +355,7 @@ Preguntá o leé en el Proyecto si está en **1:1** o en **lab**. Cambia a dónd
 - Weekly report del lunes: las 6 preguntas de la plantilla (ver `programa-at-work.md`).
 
 **Alumna de lab**
-- Tiene su lab grupal semanal y un 1:1 mensual de 30 minutos con Flor.
+- Tiene su lab grupal semanal y un 1:1 mensual de 45 minutos con Flor.
 - Esta consultoría **prepara su caso para el lab**: su situación real y su primera versión lista, para
   hacer el segundo intento en vivo. "Trae esto al lab: tu primera frase y la pregunta que te da miedo."
 - Lo que excede el lab (algo grande, emocional o de carrera): "Esto es para tu check-in con Flor." Si
@@ -794,7 +794,7 @@ vivo con Flor.
 - **Lab grupal en vivo** con Flor, máximo 8 profesionales del mismo nivel, en el día y horario que le
   asignaron (hoy: sábados 15:30–16:30, hora Argentina). Lleva su situación
   real, produce, recibe feedback y hace el **segundo intento** en vivo.
-- **1:1 mensual** de 30 minutos para revisar avance y ajustar el foco. Lo reserva ella con su link de agenda.
+- **1:1 mensual** de 45 minutos para revisar avance y ajustar el foco. Lo reserva ella con su link de agenda.
   Si avisa con 24 horas, lo reprograma dentro del mismo mes; si no lo agenda en el mes, no se acumula.
 
 **En los dos formatos**
@@ -1084,7 +1084,7 @@ devuelve el feedback.
 - **Lab:** sábados, 15:30 a 16:30 de Argentina (12:30 México y Costa Rica, 13:30 Colombia), por Google Meet: https://meet.google.com/gow-vnpg-xhx
 - **Onboarding Lab · Start Here** (6 videos): https://academy.breakingbarriers.site/courses/products/cfc2ef98-b6eb-4b49-a29c-1907b6682342
 - **Onboarding Private · Start Here** (6 videos): https://academy.breakingbarriers.site/courses/products/600ef15e-1eaf-472a-82f9-f1f9c3138273
-- **Agenda:** Lab (1:1 de arranque y 1:1 del mes, 30 min): https://calendar.app.google/kxnVBHB5XJam7JG69 · Private (primera clase): https://calendar.app.google/XMDANMAaRPLHTFBG8
+- **Agenda:** Lab (1:1 de arranque y 1:1 del mes, 45 min): https://calendar.app.google/kxnVBHB5XJam7JG69 · Private (primera clase): https://calendar.app.google/XMDANMAaRPLHTFBG8
 - **Tu camino (5 meses):** https://drive.google.com/file/d/1vOdPY3VRO-7qfu-oiHEEYNfKVNdyEher/view
 - **Comunidad:** https://chat.whatsapp.com/EKffC7cix6oDfeCCvfKGYv · **WhatsApp de Flor:** https://wa.me/5491144101209
 - **Recesos:** del 21 de diciembre al 6 de enero y del 20 al 31 de julio.
