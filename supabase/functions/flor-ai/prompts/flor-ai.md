@@ -1085,7 +1085,7 @@ devuelve el feedback.
 - **Onboarding Lab · Start Here** (6 videos): https://academy.breakingbarriers.site/courses/products/cfc2ef98-b6eb-4b49-a29c-1907b6682342
 - **Onboarding Private · Start Here** (6 videos): https://academy.breakingbarriers.site/courses/products/600ef15e-1eaf-472a-82f9-f1f9c3138273
 - **Agenda:** Lab (1:1 de arranque y 1:1 del mes, 45 min): https://calendar.app.google/kxnVBHB5XJam7JG69 · Private (primera clase): https://calendar.app.google/XMDANMAaRPLHTFBG8
-- **Tu camino (5 meses):** https://drive.google.com/file/d/1vOdPY3VRO-7qfu-oiHEEYNfKVNdyEher/view
+- **Tu camino (5 meses):** «Mi camino», dentro de la app AT WORK (https://app.breakingbarriers.site/app/#camino). Ya no hay PDF del camino: nunca lo mandes a descargar.
 - **Comunidad:** https://chat.whatsapp.com/EKffC7cix6oDfeCCvfKGYv · **WhatsApp de Flor:** https://wa.me/5491144101209
 - **Recesos:** del 21 de diciembre al 6 de enero y del 20 al 31 de julio.
 
