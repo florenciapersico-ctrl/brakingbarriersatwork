@@ -239,6 +239,7 @@
   // Onboarding · sale de las dos "Guía del Onboarding" (AT WORK Lab y AT WORK Private), versión del 04-11.
   const ROADMAP = 'https://drive.google.com/file/d/1vOdPY3VRO-7qfu-oiHEEYNfKVNdyEher/view';
   const COMUNIDAD = 'https://chat.whatsapp.com/EKffC7cix6oDfeCCvfKGYv';
+  P.comunidad = COMUNIDAD;
   const WHATSAPP = 'https://wa.me/5491144101209';
   const faqComun = [
     ['¿Cómo sé qué tengo que hacer cada semana?', 'Sigues tu camino, con las tareas de cada semana, en orden. Y Flor lo ajusta a ti: si tu trabajo pide otro foco, te lo indica en la respuesta a tu Weekly Report. Nunca vas a tener que adivinar qué te toca. Y si tienes dudas, pregúntale a Flor AI: ella sabe dónde estás y te dice qué te toca esta semana.', '¿Qué me toca hacer esta semana?'],
@@ -258,13 +259,22 @@
     LAB: {
       nombre: 'AT WORK Lab',
       nota: 'Si estás en un lab, así se leen los videos: cuando escuches «tu clase», para ti es tu lab semanal; cuando escuches «tu primera clase uno a uno», es tu 1:1 de arranque. Y además tienes un 1:1 con Flor por mes.',
+      // Tu onboarding paso a paso (Flor, 09/12): cada clase con «Ver la clase» y, si tiene entrega, «Entregar tu material».
+      clases: [
+        ['Start here!', ONB.LAB('0e984e37-c6a0-401d-af56-1e9344c05200')],
+        ['Tu lab semanal y tu Acuerdo de Trabajo', ONB.LAB('dc9208aa-d199-494b-9e72-1ee2dd121264'), true],
+        ['Tu método · The Delivery Method™', ONB.LAB('74dbb8dd-37e5-47e5-91c7-eb4c5d5a9b86')],
+        ['Your AT WORK Starting Point', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3'), true],
+        ['Cómo sostener tu proceso', ONB.LAB('8ec7d3a5-ab46-4303-8e4f-b02f83efb2dd')],
+        ['Checklist final', ONB.LAB('001901f1-134d-45c6-8ad6-13e2002634dd')]
+      ],
       links: [
         ['Tu onboarding', 'Onboarding Lab · Start Here (6 videos cortos)', 'curso'],
-        ['Tu camino', 'Tu camino, módulo a módulo', ROADMAP],
+        ['Tu camino', 'Mi camino, en esta app', '#camino'],
         ['Tu 1:1 de arranque', 'Agendar', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
         ['Tu lab', 'Sábados, 15:30 a 16:30 de Argentina (12:30 México y Costa Rica, 13:30 Colombia)', 'https://meet.google.com/gow-vnpg-xhx'],
         ['Tu 1:1 del mes (30 min)', 'Con el mismo link de agenda', 'https://calendar.app.google/kxnVBHB5XJam7JG69'],
-        ['Comunidad', 'Unirme al grupo', COMUNIDAD],
+        ['Comunidad de WhatsApp', 'Unirme (y entrar a todos los canales)', COMUNIDAD],
         ['WhatsApp de Flor', 'Temas administrativos o privados', WHATSAPP]
       ],
       semana: [
@@ -276,15 +286,16 @@
       ],
       arranque: ['Tu 1:1 de arranque', 'En ese encuentro no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
       checklist: [
-        'Vi todos los videos del onboarding, en orden',
-        'Descargué mi camino y lo tengo a mano',
-        'Me uní a la comunidad y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar',
-        'Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal',
-        'Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido',
-        'Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)',
+        // Cada ítem: [texto, [[etiqueta del link, destino], ...]]. Destinos especiales: 'curso' (su onboarding), 'carpeta' (su Drive), '#vista' (dentro de la app).
+        ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
+        ['Sé usar mi app de AT WORK y sé dónde encontrar mi camino', [['Ir a Mi camino', '#camino']]],
+        ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
+        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1TkYrRUT53t-_R283AKkBEuzbe94fURoK/view'], ['Abrir mi carpeta', 'carpeta']]],
+        ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3')], ['Abrir mi carpeta', 'carpeta']]],
+        ['Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)', [['Abrir mi carpeta', 'carpeta']]],
         'Reservé 2 o 3 bloques de 30 minutos por semana en mi calendario',
-        'Guardé mi lab en el calendario',
-        'Agendé mi 1:1 de arranque y anoté mi situación de trabajo y mis dudas'
+        ['Guardé mi lab en el calendario', [['Link del lab', 'https://meet.google.com/gow-vnpg-xhx']]],
+        ['Agendé mi 1:1 de arranque, anoté mi situación de trabajo y mis dudas, y le avisé a Flor que terminé el onboarding', [['Agendar', 'https://calendar.app.google/kxnVBHB5XJam7JG69'], ['Avisar a Flor', WHATSAPP + '?text=' + encodeURIComponent('¡Hola Flor! Terminé mi onboarding de AT WORK ✅ Ya tengo mi Starting Point hecho, agendé mi 1:1 de arranque y anoté mi situación de trabajo y mis dudas.'), 'boton']]]
       ],
       faq: faqComun.concat([
         ['¿Qué pasa si no puedo ir a un lab?', 'Recibes la grabación, haces la práctica con tu propio caso y lo cuentas en tu Weekly Report. El lab no se recupera en otro horario ni en otro grupo.'],
@@ -296,11 +307,19 @@
     '1:1': {
       nombre: 'AT WORK Private',
       nota: '',
+      clases: [
+        ['Start here!', ONB['1:1']('e096e38e-8550-4c9b-a8b4-ce33e1be5e6c')],
+        ['Cómo vamos a trabajar juntas y tu Acuerdo de Trabajo', ONB['1:1']('3e8f95b9-73e9-44f3-a0fc-bd19fa463e4d'), true],
+        ['Tu método · The Delivery Method™', ONB['1:1']('cf00b0b4-6117-460e-8783-212393c40bf3')],
+        ['Your AT WORK Starting Point', ONB['1:1']('4fafed0c-2ef6-4291-b165-9efe1d46422a'), true],
+        ['Cómo sostener tu proceso', ONB['1:1']('fcca71b7-804b-42fe-97b2-8d22ef93e225')],
+        ['Checklist final', ONB['1:1']('61a3c900-9848-4fe3-b342-ece01ece378b')]
+      ],
       links: [
         ['Tu onboarding', 'Onboarding Private · Start Here (6 videos cortos)', 'curso'],
-        ['Tu camino', 'Tu camino, módulo a módulo', ROADMAP],
+        ['Tu camino', 'Mi camino, en esta app', '#camino'],
         ['Tu primera clase', 'En tu día y horario fijo (los que definiste con Flor)', ''],
-        ['Comunidad', 'Unirme al grupo', COMUNIDAD],
+        ['Comunidad de WhatsApp', 'Unirme (y entrar a todos los canales)', COMUNIDAD],
         ['WhatsApp de Flor', 'Temas administrativos o privados', WHATSAPP]
       ],
       semana: [
@@ -311,14 +330,15 @@
       ],
       arranque: ['Tu primera clase', 'Cuando termines el onboarding, avísale a Flor por WhatsApp y se ven en tu primera clase, en el día y horario que ya definieron juntas. No tienes que agendar nada. En esa clase no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
       checklist: [
-        'Vi todos los videos del onboarding, en orden',
-        'Descargué mi camino y lo tengo a mano',
-        'Me uní a la comunidad y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar',
-        'Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal',
-        'Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido',
-        'Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)',
+        ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
+        ['Sé usar mi app de AT WORK y sé dónde encontrar mi camino', [['Ir a Mi camino', '#camino']]],
+        ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
+        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/12mQ5gy8zzIaLHwkNKqLqC-DFPpswqjSm/view'], ['Abrir mi carpeta', 'carpeta']]],
+        ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB['1:1']('4fafed0c-2ef6-4291-b165-9efe1d46422a')], ['Abrir mi carpeta', 'carpeta']]],
+        ['Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)', [['Abrir mi carpeta', 'carpeta']]],
         'Reservé 2 o 3 bloques de 30 minutos por semana en mi calendario',
-        'Le avisé a Flor que terminé el onboarding, tengo agendado mi día y horario de clase y anoté mi situación de trabajo y mis dudas'
+        // El botón abre WhatsApp con el mensaje ya escrito para Flor (le llega a su WhatsApp).
+        ['Le avisé a Flor que terminé el onboarding, tengo agendado mi día y horario de clase y anoté mi situación de trabajo y mis dudas', [['Avisar a Flor', WHATSAPP + '?text=' + encodeURIComponent('¡Hola Flor! Terminé mi onboarding de AT WORK ✅ Ya tengo mi Starting Point hecho y anoté mi situación de trabajo y mis dudas para nuestra primera clase.'), 'boton']]]
       ],
       faq: faqComun.concat([
         ['¿Qué pasa si tengo que faltar a una clase?', 'Avísale a Flor con al menos 24 horas y la recuperan dentro del mismo mes. Con menos de 24 horas, la clase se considera tomada.'],

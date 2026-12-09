@@ -198,7 +198,8 @@
     st.programa = st.programa || {};
     st.admin = st.perfil.rol === 'admin';
     shell();
-    if (!location.hash || /access_token|type=/.test(location.hash)) location.replace('#' + (esFlor() ? 'inicio' : 'semana'));
+    // Alumna que todavía no terminó el onboarding: entra a Empieza aquí. Cuando lo termina (y le avisa a Flor), entra a Mi semana (Flor, 09/12).
+    if (!location.hash || /access_token|type=/.test(location.hash)) location.replace('#' + (esFlor() ? 'inicio' : st.admin || onbHecho() ? 'semana' : 'empieza'));
     ruta();
     if (!st.admin) avisosNuevos();
   }
@@ -228,12 +229,14 @@
   function navHTML(tab) {
     const it = ([id, l]) => (l = id === 'empieza' && (DB.demo || !st.admin) && onbHecho() ? 'Cómo funciona' : l, '<a href="#' + id + '" data-v="' + id + '">' + svg(id) + '<span>' + l + '</span>' + (id === 'bandeja' ? '<span class="badge"' + (tab ? '' : ' id="bdg"') + ' hidden></span>' : '') + (id === 'feedback' || id === 'weekly' ? '<span class="badge nuevo-' + id + '" hidden>Nuevo</span>' : '') + '</a>');
     // En el celular, lo primero es Mi semana (Flor, 20/11). Flor AI sigue entre las primeras para que se vea.
-    const ORDEN = ['bandeja', 'semana', 'myday', 'flor', 'alumnas', 'feedback', 'weekly', 'camino'];
+    // Mientras no terminó el onboarding, Empieza aquí va primero (Flor, 09/12).
+    const ORDEN = !st.admin && st.perfil && !onbHecho() ? ['empieza', 'semana', 'flor', 'feedback', 'weekly', 'camino'] : ['bandeja', 'semana', 'myday', 'flor', 'alumnas', 'feedback', 'weekly', 'camino'];
     const rank = (id) => { const i = ORDEN.indexOf(id); return i < 0 ? 99 : i; };
     // En el celular, Contenido va tercero y se ven todas las secciones deslizando el menú (Flor, 25/11: «desde el celular no veo Contenido»).
     if (esFlor()) return (tab ? [...MENU_FLOR.filter(([id]) => ['inicio', 'bandeja', 'contenido'].includes(id)).sort((a, b) => ['inicio', 'bandeja', 'contenido'].indexOf(a[0]) - ['inicio', 'bandeja', 'contenido'].indexOf(b[0])), ...MENU_FLOR.filter(([id]) => !['inicio', 'bandeja', 'contenido'].includes(id))] : MENU_FLOR).map(it).join('') + (tab ? '' : '<div class="sep">Tus alumnas</div><a href="?demo#semana" target="_blank" rel="noopener">' + svg('alumnas') + '<span>Ver la app como alumna</span></a>');
     if (tab) return (st.admin && !DB.demo ? ADMIN.concat(VISTAS) : VISTAS).filter(vistaOk).sort((a, b) => rank(a[0]) - rank(b[0])).map(it).join('');
-    return GRUPOS.map(([g, vs]) => '<div class="sep">' + g + '</div>' + vs.filter(vistaOk).map(it).join('')).join('') + (st.admin ? '<div class="sep">Panel de Flor</div>' + ADMIN.map(it).join('') : '');
+    const onbPrimero = !st.admin && st.perfil && !onbHecho();
+    return GRUPOS.map(([g, vs]) => '<div class="sep">' + g + '</div>' + vs.filter(vistaOk).sort((a, b) => (onbPrimero ? (b[0] === 'empieza') - (a[0] === 'empieza') : 0)).map(it).join('')).join('') + (st.admin ? '<div class="sep">Panel de Flor</div>' + ADMIN.map(it).join('') : '');
   }
   // ¿Ya hizo el onboarding? (checklist completo o la primera tarea del camino tildada)
   function onbHecho(p) { p = p || st.perfil || {}; return (p.onboarding || []).length >= onbDe(p).checklist.length || (p.camino_hecho || []).includes('1.1'); }
@@ -2399,28 +2402,31 @@ ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
   <span class="eyebrow">Tu bienvenida con Flor AI · 20 a 30 minutos</span>
   <h2>Haz tu onboarding acompañada</h2>
   <p class="muted">Flor AI te explica cómo funciona tu semana, dónde está cada cosa, toma tu punto de partida y hacen juntas tu primera práctica.</p>
-  <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button>${url(lk('curso')) ? `<a class="btn ghost" href="${esc(lk('curso'))}" target="_blank" rel="noopener">Ver los 6 videos</a>` : ''}</div>
+  <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button></div>
+</section>
+<section class="card feature"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Las 6 clases, en orden</h2>
+  <ul class="dates">${(o.clases || []).map(([t, u, entrega], i) => `<li><b>Clase ${i + 1}</b><span>${esc(t)}<br>${url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ver la clase</a>` : ''}${entrega ? ` · <a href="#feedback">Entregar tu material</a>` : ''}</span></li>`).join('')}</ul>
 </section>`;
       return `${arriba}
 <div class="grid g-2">
-  ${listo ? '' : `<section class="card"><h3>Tu checklist final</h3><p class="muted small">Márcalo completo antes de empezar el Módulo 1.</p>
+  ${listo ? '' : `<section class="card"><h3>Checklist de onboarding</h3><p class="muted small">Márcalo completo antes de empezar el Módulo 1. Al lado de cada paso tienes el link para hacerlo.</p>
     <div class="meter"><i id="onbBar" style="width:0"></i></div>
-    <ul class="tasks" id="onb">${o.checklist.map((t, i) => `<li><label><input type="checkbox" data-i="${i}" ${hechos.includes(i) ? 'checked' : ''}><div><div class="t">${esc(t)}</div></div></label></li>`).join('')}</ul></section>`}
+    <ul class="tasks" id="onb">${o.checklist.map((t, i) => {
+      const [tx, ls] = Array.isArray(t) ? t : [t, []];
+      const dest = (v) => (v === 'carpeta' ? st.perfil.drive_url : lk(v));
+      const as = (ls || []).map(([l, v, estilo]) => { const u = dest(v); if (/^#/.test(u || '')) return `<a href="${esc(u)}">${esc(l)}</a>`; if (!url(u)) return ''; return `<a ${estilo === 'boton' ? `class="btn sm" data-avisar="${i}" ` : ''}href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`; }).filter(Boolean);
+      return `<li><label><input type="checkbox" data-i="${i}" ${hechos.includes(i) ? 'checked' : ''}><div><div class="t">${esc(tx)}</div>${as.length ? `<div class="where">${as.join(' · ')}</div>` : ''}</div></label></li>`;
+    }).join('')}</ul></section>`}
   <div class="grid" style="align-content:start">
     <section class="card"><h3>Tus links</h3><ul class="dates">
-      ${o.links.map(([t, d, v]) => `<li><b>${esc(t)}</b><span>${url(lk(v)) ? `<a href="${esc(lk(v))}" target="_blank" rel="noopener">${esc(d)}</a>` : esc(d)}</span></li>`).join('')}
+      ${o.links.map(([t, d, v]) => `<li><b>${esc(t)}</b><span>${/^#/.test(v || '') ? `<a href="${esc(v)}">${esc(d)}</a>` : url(lk(v)) ? `<a href="${esc(lk(v))}" target="_blank" rel="noopener">${esc(d)}</a>` : esc(d)}</span></li>`).join('')}
       <li><b>Tu carpeta de Drive</b><span>${url(st.perfil.drive_url) ? `<a href="${esc(st.perfil.drive_url)}" target="_blank" rel="noopener">Abrir mi carpeta</a>` : 'Te llegó en el mail de bienvenida'}</span></li>
     </ul></section>
     <section class="card"><h3>Tu semana</h3><ul class="dates">${o.semana.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul></section>
   </div>
 </div>
-${listo ? '' : `<section class="card"><span class="eyebrow">Antes de empezar</span><h3>${esc(o.arranque[0])}</h3><p class="small">${esc(o.arranque[1])}</p>
-  ${url(o.links[2][2]) ? `<div class="row"><a class="btn ghost sm" href="${esc(o.links[2][2])}" target="_blank" rel="noopener">Agendar</a></div>` : ''}</section>`}
-<section class="card"><h3>Dónde está cada cosa</h3><p class="muted small">Las clases están en la comunidad AT WORK, dentro de «Learning», y tu camino con los links está en <a href="#camino">Mi camino</a>. Lo tuyo vive en tu carpeta personal de Drive:</p>
-  <ul class="dates">${P.carpetas.map(([n, t, d]) => `<li><b>${n} · ${esc(t)}</b><span>${esc(d)}</span></li>`).join('')}</ul>
-  <p class="muted small">Desde <a href="#progreso">Mi progreso</a> y <a href="#feedback">Pedir feedback</a> puedes subir tus archivos y quedan guardados en tu carpeta.</p></section>
-<section class="card"><h3>Preguntas frecuentes</h3>${o.faq.map(([q, r, ask]) => `<details class="faq"><summary>${esc(q)}</summary><p class="small">${esc(r)}</p>${ask ? `<button type="button" class="btn ghost sm" data-ask="${esc(ask)}">Preguntarle a Flor AI</button>` : ''}</details>`).join('')}
-  <p class="muted small">¿Dudas, prácticas, wins? En la comunidad. ¿Temas administrativos o privados? Por WhatsApp. Flor responde de lunes a viernes, en su horario de trabajo.</p></section>
+<section class="card"><h3>¿Tienes alguna pregunta?</h3><p class="small">Pregúntale a Flor en la sección <b>Q&amp;A</b> de la comunidad de WhatsApp. Si todavía no entraste, únete a la comunidad y asegúrate de entrar también a <b>todos los canales</b>.</p>
+  ${url(P.comunidad) ? `<div class="row"><a class="btn ghost sm" href="${esc(P.comunidad)}" target="_blank" rel="noopener">Entrar a la comunidad</a></div>` : ''}</section>
 <section class="card"><h3>Checklist antes de continuar</h3><p class="muted small">Antes de continuar, asegúrate de tener claro que…</p>
   <ul class="tasks" id="comp">${P.compromisos.map(([t, d], i) => `<li><label><input type="checkbox" data-i="${i}" ${(st.perfil.compromisos || []).includes(i) ? 'checked' : ''}><div><div class="t">${esc(t)}</div><div class="where">${esc(d)}</div></div></label></li>`).join('')}</ul>
 </section>
@@ -2437,8 +2443,13 @@ ${listo ? '' : `<section class="card"><span class="eyebrow">Antes de empezar</sp
       el.addEventListener('change', () => {
         const hechos = $$('input:checked', el).map((x) => +x.dataset.i);
         st.perfil.onboarding = hechos; c();
-        intentar(() => DB.guardarMiPerfil({ onboarding: hechos })).catch(() => {});
+        const p = intentar(() => DB.guardarMiPerfil({ onboarding: hechos }));
+        // Terminó el onboarding: desde ahora entra a Mi semana (Flor, 09/12).
+        if (hechos.length >= total) Promise.resolve(p).catch(() => {}).then(() => { toast('¡Terminaste tu onboarding! Desde ahora entras a Mi semana.'); setTimeout(() => { location.hash = 'semana'; location.reload(); }, 1200); });
+        else Promise.resolve(p).catch(() => {});
       });
+      // «Avisar a Flor» abre su WhatsApp con el mensaje escrito y tilda ese paso.
+      $$('[data-avisar]', el).forEach((a) => a.addEventListener('click', () => { const x = $(`input[data-i="${a.dataset.avisar}"]`, el); if (x && !x.checked) { x.checked = true; el.dispatchEvent(new Event('change')); } }));
       c();
     }
   };
