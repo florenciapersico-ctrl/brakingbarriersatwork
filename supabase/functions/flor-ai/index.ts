@@ -1009,21 +1009,39 @@ Deno.serve(async (req) => {
     return json({ ok: r !== "no_encontrada", destino: r });
   }
 
-  const { data: u } = await db.auth.getUser(auth.replace("Bearer ", ""));
-  if (!u?.user) return json({ error: "Tienes que iniciar sesión." }, 401);
-  const uid = u.user.id;
+  // ---------- cola de altas (Flor, 09/12): Claude carga una fila en «altas» y un trigger llama acá con un token interno ----------
+  // El token vive solo en el vault de la base (alta_token()); nadie lo ve. Hace exactamente el mismo alta que el botón del panel.
+  let altaInterna = false, altaId = 0;
+  if (body.modo === "alta_interna") {
+    const { data: tok } = await admin.rpc("alta_token");
+    if (!tok || req.headers.get("x-alta-token") !== tok) return json({ error: "No autorizado" }, 403);
+    const { data: a } = await admin.from("altas").select("*").eq("id", Number(body.id)).single();
+    if (!a || a.estado !== "pendiente") return json({ ok: false, motivo: "ya_procesada" });
+    await admin.from("altas").update({ estado: "procesando" }).eq("id", a.id);
+    body = { modo: "invitar", completa: true, email: a.email, nombre: a.nombre, apodo: a.apodo, formato: a.formato, horario: a.horario, gmail_drive: a.gmail_drive, password: "atwork-" + crypto.randomUUID().replace(/-/g, "").slice(0, 8) };
+    altaInterna = true; altaId = a.id;
+  }
+
+  const { data: u } = altaInterna ? { data: null } : await db.auth.getUser(auth.replace("Bearer ", ""));
+  if (!altaInterna && !u?.user) return json({ error: "Tienes que iniciar sesión." }, 401);
+  const uid = u?.user?.id || "";
 
 
-  // ---------- invitar (solo Flor) ----------
+  // ---------- invitar (solo Flor, o la cola de altas con su token interno) ----------
   if (body.modo === "invitar") {
-    if (!(await esAdmin(db, uid))) return json({ error: "Solo Flor puede invitar alumnas." }, 403);
+    if (!altaInterna && !(await esAdmin(db, uid))) return json({ error: "Solo Flor puede invitar alumnas." }, 403);
+    // Si vino de la cola de altas, deja anotado el resultado en su fila.
+    const fin = async (r: Response) => {
+      if (altaInterna) { const j = await r.clone().json().catch(() => ({})); await admin.from("altas").update({ estado: j.ok ? "hecha" : "error", resultado: j }).eq("id", altaId); }
+      return r;
+    };
     const email = String(body.email || "").trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return json({ error: "Ese mail no parece válido." }, 400);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return await fin(json({ error: "Ese mail no parece válido." }, 400));
     const nombre = String(body.nombre || "").trim();
     if (body.password) {
-      if (String(body.password).length < 8) return json({ error: "La contraseña provisoria tiene que tener al menos 8 caracteres." }, 400);
+      if (String(body.password).length < 8) return await fin(json({ error: "La contraseña provisoria tiene que tener al menos 8 caracteres." }, 400));
       const { data, error } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true, user_metadata: { nombre } });
-      if (error) return json({ error: /already/i.test(error.message) ? "Ya existe una alumna con ese mail." : error.message }, 400);
+      if (error) return await fin(json({ error: /already/i.test(error.message) ? "Ya existe una alumna con ese mail." : error.message }, 400));
       if (nombre && data.user) await admin.from("perfiles").update({ nombre }).eq("id", data.user.id);
       // Su carpeta de Drive: la que puso Flor, la que ya tenía cargada o, si no hay, una nueva con 01 a 05.
       let drive = "";
@@ -1044,14 +1062,15 @@ Deno.serve(async (req) => {
         }
       }
       // Alta completa (Flor, 09/12): formato, apodo y horario; acceso a la comunidad en goSkalo; mail de bienvenida.
-      if (!body.completa || !data.user) return json({ ok: true, id: data.user?.id, drive });
+      if (!body.completa || !data.user) return await fin(json({ ok: true, id: data.user?.id, drive }));
       const formato = body.formato === "LAB" ? "LAB" : "1:1";
       const apodo = String(body.apodo || "").trim() || nombre.split(" ")[0];
       const horario = String(body.horario || "").trim();
       await admin.from("perfiles").update({ formato, apodo: apodo || null, ...(horario ? { horario_clase: horario } : {}) }).eq("id", data.user.id);
       // 1) goSkalo: el workflow «Alta AT WORK» (Inbound Webhook) le da acceso a la comunidad AT WORK.
       let goskalo = "sin_configurar";
-      const ghl = Deno.env.get("GHL_ALTA_WEBHOOK");
+      let ghl = Deno.env.get("GHL_ALTA_WEBHOOK") || "";
+      if (!ghl) { const { data: c } = await admin.from("config_tareas").select("valor").eq("clave", "ghl_alta_webhook").maybeSingle(); ghl = String(c?.valor || ""); }
       if (ghl) {
         try {
           const r = await fetch(ghl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, nombre, apodo, formato: formato === "LAB" ? "Lab" : "Private", origen: "app AT WORK" }) });
@@ -1086,7 +1105,7 @@ ${btn("https://academy.breakingbarriers.site", "Ir a la comunidad AT WORK")}
           mail = out.ok ? "ok" : "error";
         } catch (er) { console.error("mail bienvenida", er); mail = "error"; }
       }
-      return json({ ok: true, id: data.user.id, drive, goskalo, mail });
+      return await fin(json({ ok: true, id: data.user.id, drive, goskalo, mail }));
     }
     const { error } = await admin.auth.admin.inviteUserByEmail(email, { data: { nombre }, redirectTo: body.redirect || undefined });
     if (error) return json({ error: error.message }, 400);
