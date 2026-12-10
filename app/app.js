@@ -1452,7 +1452,6 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
   // ---------- Mis coaches (skills para instalar en Claude) ----------
   const SKILLS = [
     ['Flor English Coach', 'Para practicar inglés en general, no solo del trabajo: una lección del día hecha a tu medida, gramática que todavía te falta pulir, vocabulario y frases del Clarity Bank, shadowing y pronunciación, role plays de cualquier tema y un coaching para tus bloqueos con el idioma.', 'flor-english-coach.zip', 'Your Daily Barrier Lesson 🚀 (o «quiero repasar el present perfect»).', 'Inglés general'],
-    ['Onboarding', 'Tu bienvenida a AT WORK: dónde está cada cosa, tu punto de partida y tu primera práctica.', 'onboarding-at-work.zip', 'Hola, soy nueva en AT WORK.', 'Empieza acá'],
     ['Role Play', 'Ensaya tu reunión, presentación o entrevista antes de que pase. Hace de la otra persona y no te corrige durante la escena.', 'at-work-role-play.zip', 'Quiero practicar mi update del lunes con mi jefa.', 'Coach'],
     ['Narrative Flow', 'Corrige la gramática de tu mail, mensaje o transcript. Tú encuentras tus errores, uno por uno.', 'at-work-narrative-flow.zip', 'Pega tu mail o tu reporte.', 'Coach'],
     ['Color Method', 'Haz que lo que dices y escribes suene más profesional, con las expresiones de tu trabajo.', 'at-work-color-method.zip', 'Pega tu texto o el transcript de tu reunión.', 'Coach'],
@@ -1471,7 +1470,7 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
 <section class="card"><span class="eyebrow">Míralo primero · 6 minutos</span><h3>El paso a paso en video</h3><p class="muted small">Te muestro cómo descargar, instalar y usar tus coaches. Puedes pausarlo e ir haciéndolo conmigo.</p>
   <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:var(--surface-2)"><iframe src="https://drive.google.com/file/d/1kvQouR-hqDktK28UFj8RQ9W4hFM5us78/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" title="Video: cómo descargar, instalar y usar tus coaches"></iframe></div>
 </section>
-<section class="card"><h3>1 · Descarga tus skills</h3><p class="muted small">Son 6. Las 5 primeras son para todas; Interview Me, solo si preparas entrevistas. <b>No descomprimas</b> los archivos .zip.</p>
+<section class="card"><h3>1 · Descarga tus skills</h3><p class="muted small">Son 5. Las 4 primeras son para todas; Interview Me, solo si preparas entrevistas. <b>No descomprimas</b> los archivos .zip.</p>
   <div class="skills">${SKILLS.map(([n, d, zip, , tag]) => `<div class="skill"><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><a class="btn ghost sm" href="${COACHES_URL}${zip}" download>↓ Descargar</a></div>`).join('')}</div>
 </section>
 <section class="card"><h3>2 · Instálalos en Claude</h3><ol class="pasos">
@@ -1485,7 +1484,7 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
   <ul class="dates">${SKILLS.map(([n, , , f]) => `<li><b>${n}</b><span>${esc(f)}</span></li>`).join('')}</ul>
   <p class="muted small">Para cambiar de coach no necesitas otro chat: escribe “pasemos a Role Play”, “pasemos a Narrative Flow” o “pasemos a Color Method”.</p></section>
 <section class="card" id="chatgpt"><span class="eyebrow">¿Prefieres ChatGPT?</span><h3>Tus coaches en ChatGPT</h3>
-  <p class="muted small">Si ya usas ChatGPT y no quieres abrir otra cuenta, Role Play, Narrative Flow y Color Method también están para ChatGPT, como plugins. Flor English Coach, Onboarding e Interview Me, por ahora, solo están en Claude. <b>No descomprimas</b> los archivos .zip.</p>
+  <p class="muted small">Si ya usas ChatGPT y no quieres abrir otra cuenta, Role Play, Narrative Flow y Color Method también están para ChatGPT, como plugins. Flor English Coach e Interview Me, por ahora, solo están en Claude. <b>No descomprimas</b> los archivos .zip.</p>
   <div class="skills">${SKILLS_GPT.map(([n, zip]) => `<div class="skill"><span class="tag">ChatGPT</span><b>${esc(n)}</b><a class="btn ghost sm" href="${COACHES_URL}chatgpt/${zip}" download>↓ Descargar</a></div>`).join('')}</div>
   <ol class="pasos">
     <li>Entra a <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> desde la computadora, con tu cuenta.</li>
@@ -1502,8 +1501,15 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
     ? `<h3>Ya instalaste tus coaches ✓</h3><p class="muted small">Flor AI ya lo sabe: cuando te mande a practicar, te dice qué coach abrir y qué pegarle.</p><div class="row"><button type="button" class="linkbtn small" id="coaches-no">Todavía no los tengo</button></div>`
     : `<h3>¿Ya los instalaste?</h3><p class="small">Cuando hayas instalado tus coaches y los veas al escribir <b>/</b> en Claude (o <b>@</b> en ChatGPT), toca este botón. Así Flor AI sabe que los tienes y te guía para practicar con ellos.</p><div class="row"><button type="button" class="btn" id="coaches-si">Ya instalé mis coaches</button></div>`}
 </section>
-<section class="card"><h3>¿Cuál uso hoy?</h3><ul class="dates">${P.situaciones.map(([s, c]) => `<li><b>${c === 'flor' ? 'Flor AI' : (P.coaches.find((x) => x.id === c) || {}).nombre || c}</b><span>${esc(s)}</span></li>`).join('')}</ul>
-  <p class="muted small">Flor AI vive en esta app: te dice qué te toca y te guía. Lo importante, mándaselo a Flor desde <a href="#feedback">Pedir feedback</a>.</p></section>`;
+<section class="card"><h3>¿Cuál uso hoy?</h3><ul class="dates">${[
+    ['Role Play', 'Tengo una reunión, una presentación o una llamada pronto y quiero ensayarla.'],
+    ['Narrative Flow', 'Escribí algo (un mail, un mensaje, un reporte) y no sé si está bien.'],
+    ['Color Method', 'Está correcto, pero suena básico: quiero que suene más profesional.'],
+    ['Interview Me', 'Tengo una entrevista de trabajo o quiero preparar mi CV y mi LinkedIn.'],
+    ['Flor English Coach', 'Quiero practicar inglés en general, no solo del trabajo: gramática, vocabulario, pronunciación o una lección del día.'],
+    ['<a href="#flor">Flor AI</a>', 'Quiero saber dónde estoy en mi proceso, qué me toca ahora, o me siento trabada y no sé cómo avanzar.']
+  ].map(([c, s]) => `<li><b>${c}</b><span>${esc(s)}</span></li>`).join('')}</ul>
+  <p class="muted small">Los coaches se abren en tu Claude escribiendo <b>/</b>. Flor AI vive en esta app. Lo importante, mándaselo a Flor desde <a href="#feedback">Pedir feedback</a>.</p></section>`;
     },
     mount() {
       const marcar = async (si) => {
