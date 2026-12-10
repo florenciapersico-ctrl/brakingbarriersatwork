@@ -2402,6 +2402,7 @@ ${contenidoApp(hoyI, lun)}
   <div class="row"><a class="btn" href="#semana">Ir a Mi semana</a><button class="btn ghost" type="button" data-ask="¿Qué me toca hacer esta semana?">Preguntarle a Flor AI qué me toca</button></div></section>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>` : `<div class="head"><div><span class="eyebrow">Tu primera semana · ${esc(o.nombre)}</span><h1>Empieza acá</h1></div><span class="pill" id="onbCount"></span></div>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>
+<p class="note small"><b>Instálala en tu celular:</b> en iPhone, abre esta página en Safari, toca compartir y elige «Agregar a inicio». En Android, en Chrome, toca los tres puntitos y «Instalar app». En la compu, guárdala en favoritos.</p>
 <p class="muted intro">Todo lo que necesitas para empezar está en esta página. Tómate el onboarding con calma: entender cómo funciona todo lleva unas dos semanas, y es normal.</p>
 ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
 <section class="card feature">
@@ -2436,9 +2437,9 @@ ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
 <section class="card"><h3>Checklist antes de continuar</h3><p class="muted small">Antes de continuar, asegúrate de tener claro que…</p>
   <ul class="tasks" id="comp">${P.compromisos.map(([t, d], i) => `<li><label><input type="checkbox" data-i="${i}" ${(st.perfil.compromisos || []).includes(i) ? 'checked' : ''}><div><div class="t">${esc(t)}</div><div class="where">${esc(d)}</div></div></label></li>`).join('')}</ul>
 </section>
-<section class="card"><h3>Instálala en tu celular</h3>
+${listo ? `<section class="card"><h3>Instálala en tu celular</h3>
   <p class="small"><b>iPhone:</b> abre esta página en Safari, toca compartir y elige “Agregar a inicio”. <b>Android:</b> en Chrome, toca los tres puntitos y “Instalar app”. <b>Compu:</b> guárdala en favoritos.</p>
-</section>`;
+</section>` : ''}`;
     },
     mount() {
       $('#clave2').onclick = () => pantallaClave();

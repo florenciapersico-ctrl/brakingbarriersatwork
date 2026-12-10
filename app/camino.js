@@ -288,7 +288,7 @@
       checklist: [
         // Cada ítem: [texto, [[etiqueta del link, destino], ...]]. Destinos especiales: 'curso' (su onboarding), 'carpeta' (su Drive), '#vista' (dentro de la app).
         ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
-        ['Sé usar mi app de AT WORK y sé dónde encontrar mi camino', [['Ir a Mi camino', '#camino']]],
+        ['Entendí cómo se usa la app de AT WORK y todas sus secciones', [['Ir a Mi camino', '#camino']]],
         ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
         ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1TkYrRUT53t-_R283AKkBEuzbe94fURoK/view'], ['Abrir mi carpeta', 'carpeta']]],
         ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3')], ['Abrir mi carpeta', 'carpeta']]],
@@ -331,7 +331,7 @@
       arranque: ['Tu primera clase', 'Cuando termines el onboarding, avísale a Flor por WhatsApp y se ven en tu primera clase, en el día y horario que ya definieron juntas. No tienes que agendar nada. En esa clase no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
       checklist: [
         ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
-        ['Sé usar mi app de AT WORK y sé dónde encontrar mi camino', [['Ir a Mi camino', '#camino']]],
+        ['Entendí cómo se usa la app de AT WORK y todas sus secciones', [['Ir a Mi camino', '#camino']]],
         ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
         ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/12mQ5gy8zzIaLHwkNKqLqC-DFPpswqjSm/view'], ['Abrir mi carpeta', 'carpeta']]],
         ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB['1:1']('4fafed0c-2ef6-4291-b165-9efe1d46422a')], ['Abrir mi carpeta', 'carpeta']]],
