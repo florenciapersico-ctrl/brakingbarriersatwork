@@ -2403,16 +2403,13 @@ ${contenidoApp(hoyI, lun)}
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>` : `<div class="head"><div><span class="eyebrow">Tu primera semana · ${esc(o.nombre)}</span><h1>Empieza acá</h1></div><span class="pill" id="onbCount"></span></div>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>
 <p class="note small"><b>Instálala en tu celular:</b> en iPhone, abre esta página en Safari, toca compartir y elige «Agregar a inicio». En Android, en Chrome, toca los tres puntitos y «Instalar app». En la compu, guárdala en favoritos.</p>
-<p class="muted intro">Todo lo que necesitas para empezar está en esta página. Tómate el onboarding con calma: entender cómo funciona todo lleva unas dos semanas, y es normal.</p>
-${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
-<section class="card feature">
-  <span class="eyebrow">Tu bienvenida con Flor AI · 20 a 30 minutos</span>
-  <h2>Haz tu onboarding acompañada</h2>
-  <p class="muted">Flor AI te explica cómo funciona tu semana, dónde está cada cosa, toma tu punto de partida y hacen juntas tu primera práctica.</p>
-  <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button></div>
+<section class="card feature"><span class="eyebrow">Bienvenida a AT WORK</span>
+  <h2>Todo lo que necesitas para empezar está en esta página</h2>
+  <p class="muted">Tómate el onboarding con calma: entender cómo funciona todo lleva una o dos semanas, y es normal.</p>
 </section>
-<section class="card"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Las ${(o.clases || []).length} clases, en orden</h2>
-  <ul class="dates">${(o.clases || []).map(([t, u, entrega], i) => `<li><b>Clase ${i + 1}</b><span>${esc(t)}<br>${url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ver la clase</a>` : ''}${entrega ? ` · <a href="#feedback">Entregar tu material</a>` : ''}</span></li>`).join('')}</ul>
+${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
+<section class="card"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Empecemos tu onboarding</h2>
+  <ol class="pasos">${(o.clases || []).map(([t, u, entrega]) => { const ls = [url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ver la clase</a>` : '', entrega ? '<a href="#feedback">Entregar tu material</a>' : ''].filter(Boolean); return `<li><div class="t">${esc(t)}</div>${ls.length ? `<div class="where">${ls.join(' · ')}</div>` : ''}</li>`; }).join('')}</ol>
 </section>`;
       return `${arriba}
 <div class="grid g-2">
