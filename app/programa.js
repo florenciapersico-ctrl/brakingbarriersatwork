@@ -89,13 +89,14 @@ window.PROGRAMA = {
     '16.1': 'https://drive.google.com/drive/folders/1f-cjpbjjp6SgnHJ8S1QfBIAZZ4Khmqlb'
   },
 
+  // Flor AI orienta (Flor, 09/12): dónde estás, qué te toca, tu weekly. El feedback y la práctica, con los coaches en Claude.
   sugerencias: [
-    ['Soy nueva, quiero hacer mi onboarding', 'Tu bienvenida: dónde está todo y tu primera práctica.'],
-    ['¿Qué me toca esta semana?', 'Dónde estás en tu proceso y tu próximo paso.'],
-    ['Delivery Method: ¿dónde estoy trabada?', 'Con el método de Flor vemos qué te frena y qué practicar.'],
-    ['Revisa mi tarea y dame un primer feedback: ', 'Pega tu tarea o tu playbook y recibe un primer feedback.'],
-    ['Me fue mal en una reunión', 'Lo miramos con el criterio de Flor y vemos cómo seguir.'],
-    ['Ayúdame con mi weekly report', 'Lo ordenamos juntas antes del lunes.']
+    ['¿Qué me toca hacer ahora?', 'Tu próximo paso según lo que acordaste con Flor.'],
+    ['¿Dónde estoy en mi proceso?', 'Tu módulo, lo que ya hiciste y lo que viene.'],
+    ['Me siento perdida, ¿por dónde sigo?', 'Te ubico y te doy un solo paso concreto.'],
+    ['Tengo una reunión o un mail y no sé cómo prepararlo', 'Te digo qué clase ver y qué coach usar.'],
+    ['Ayúdame con mi weekly report', 'Lo ordenamos juntas antes del lunes.'],
+    ['¿Dónde encuentro mis clases y mis links?', 'Cada sección de la app y cada material.']
   ]
 };
 // Bancos de consulta por grabar (plan final de Flor, 22/11). Solo los ve Flor en su panel,
