@@ -1111,20 +1111,39 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   // (Work · English · Me), lo de AT WORK de hoy y el cierre del día. Se baja en PDF o se manda por mail.
   // Se guarda en mi_dia (migración 20), una fila por día, privada de cada alumna.
   const MD_DIAS = ['dom', 'lun', 'mar', 'mi[eé]', 'jue', 'vie', 's[aá]b'];
-  const mdVacio = () => ({ energia: 0, quien: '', gracias: ['', '', ''], momento: '', frase: '', prioridades: [{ t: '', h: false }, { t: '', h: false }, { t: '', h: false }], identidad: '', dicha: false, hecho: false, minima: false, win: '', ingles: '', manana: '' });
+  const mdVacio = () => ({ energia: 0, quien: '', gracias: ['', '', ''], momento: '', frase: '', prioridades: [{ t: '', h: false }, { t: '', h: false }, { t: '', h: false }], identidad: '', dicha: false, hecho: false, minima: false, win: '', ingles: '', manana: '', compromisos: '', journal: '' });
   const mdNorm = (d) => { const x = Object.assign(mdVacio(), d || {}); x.gracias = [0, 1, 2].map((i) => (x.gracias || [])[i] || ''); x.prioridades = [0, 1, 2].map((i) => Object.assign({ t: '', h: false }, (x.prioridades || [])[i])); return x; };
   const MD_ID = "I'm a professional who speaks up in English, even when it isn't perfect.";
-  const MD_EJES = [['Work', 'The one work thing that matters most today'], ['English', 'One English action (e.g. 10 min with Role Play, send that email)'], ['Me', 'Something that takes care of you (a walk, a real lunch, rest)']];
+  const MD_EJES = [['Priority 1', 'For your work: the one thing that matters most today'], ['Priority 2', 'For your energy: sleep, movement, a real lunch…'], ['Priority 3', 'For you: something personal that makes you feel good']];
+  // Primer de la mañana (Flor, 09/12): el priming de Tony Robbins, guiado.
+  const MD_PRIMER = 'https://www.tonyrobbins.com/ask-tony/priming';
+  // Prompts de journaling: cazar la narrativa limitante y cambiarla por un pensamiento que empodera. Uno por día.
+  const MD_JOURNAL = [
+    'What story am I telling myself about my English today? Write it down. Now rewrite it as a sentence that helps you act.',
+    'Finish this sentence: "I can\'t speak up in that meeting because…". Then ask: is that 100% true? What would a braver version of you say?',
+    'When was the last time your English was good enough to get the job done? What does that tell you about today?',
+    'What would you do today if you weren\'t afraid of making mistakes in English?',
+    'Write the thought that stops you before you speak. Then write what you would tell a colleague who had that same thought.',
+    '"I sound less smart in English." Where does that belief come from? Write a new belief you want to practice this week.',
+    'What did you avoid this week because of your English? What is one small step to face it today?',
+    'Describe the professional you are becoming. How does she prepare, speak and react in a meeting?',
+    'What mistake are you most afraid of making today? What is the worst that could really happen, and how would you handle it?',
+    'Which comparison is making you feel small (a colleague, a native speaker)? Write what you bring that they don\'t.',
+    'Write one thing you did well in English recently. Why did it work? How can you repeat it today?',
+    'If perfection weren\'t the goal, what would be? Write your goal for today in one sentence.',
+    'What does "being clear" mean for you, beyond grammar? Write how you want people to feel when you speak.',
+    'Which limiting thought showed up yesterday? Catch it, name it, and write its empowering version.'];
+  const mdJournalHoy = (iso) => MD_JOURNAL[Math.floor(new Date(iso + 'T12:00:00').getTime() / 864e5) % MD_JOURNAL.length];
   const mdPaso = (d, k) => ({
     checkin: !!d.energia && !!d.quien.trim(),
     gracias: d.gracias.some((g) => g.trim()),
-    momento: !!d.momento.trim(),
     prioridades: d.prioridades.every((p) => p.t.trim()),
-    identidad: !!d.dicha,
+    compromisos: !!d.compromisos.trim(),
+    journal: !!d.journal.trim(),
   })[k];
-  const MD_PASOS = ['checkin', 'gracias', 'momento', 'prioridades', 'identidad'];
+  const MD_PASOS = ['checkin', 'gracias', 'prioridades', 'compromisos'];
   const mdCompleto = (d) => MD_PASOS.every((k) => mdPaso(d, k));
-  const mdMinimo = (d) => !!d.energia && !!d.momento.trim() && !!d.prioridades[0].t.trim();
+  const mdMinimo = (d) => !!d.energia && !!d.prioridades[0].t.trim();
   // ¿Tiene clase hoy? Lee su horario («mar 19:00», «jue 18:30 o sáb», «Lab B sáb 15:30»).
   function mdClaseHoy(p) {
     const h = String((p && p.horario_clase) || '').toLowerCase(); if (!h) return null;
@@ -1142,6 +1161,8 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
     if (d.frase) L.push('The phrase I\'ll use: "' + d.frase + '"');
     const pr = d.prioridades.map((p, i) => [p, MD_EJES[i][0]]).filter(([p]) => p.t.trim());
     if (pr.length) L.push('', 'My 3 priorities:', ...pr.map(([p, e]) => `[${p.h ? 'x' : ' '}] ${e}: ${p.t}`));
+    if (d.compromisos) L.push('', 'My English commitments this week: ' + d.compromisos);
+    if (d.journal) L.push('', 'Journal: ' + d.journal);
     if (d.dicha) L.push('', d.identidad || MD_ID);
     if (d.win || d.ingles || d.manana) L.push('', 'END OF DAY');
     if (d.win) L.push("Today's win: " + d.win);
@@ -1169,6 +1190,7 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   ${d.gracias.some((g) => g.trim()) ? `<p class="small"><b>Grateful for:</b> ${d.gracias.filter((g) => g.trim()).map(esc).join(' · ')}</p>` : ''}
   ${d.momento ? `<p class="small"><b>English moment:</b> ${esc(d.momento)}${d.frase ? ` · <i>"${esc(d.frase)}"</i>` : ''}</p>` : ''}
   ${pr.length ? `<ul class="small reg-acc">${pr.map(([p, e]) => `<li>${p.h ? '✅' : '⬜'} <b>${e}:</b> ${esc(p.t)}</li>`).join('')}</ul>` : ''}
+  ${d.journal ? `<p class="small"><b>Journal:</b> ${esc(d.journal)}</p>` : ''}
   ${d.win.trim() ? `<p class="small"><b>🏆 Win:</b> ${esc(d.win)}</p>` : ''}
   ${d.ingles.trim() ? `<p class="small"><b>English that worked:</b> ${esc(d.ingles)}</p>` : ''}
 </details>`; };
@@ -1197,6 +1219,7 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
       let hoyD = dias.find((x) => x.fecha === hoyI);
       if (!hoyD) { hoyD = { fecha: hoyI, d: mdVacio() }; dias.push(hoyD); }
       const d = hoyD.d; st._md = { f: hoyI, d };
+      if (!d.compromisos.trim()) { const lun = DB.lunes(new Date(hoyI + 'T12:00:00')); const ant = dias.filter((x) => x.fecha < hoyI && x.fecha >= lun && x.d.compromisos.trim()).sort((a, b) => (a.fecha < b.fecha ? 1 : -1))[0]; if (ant) d.compromisos = ant.d.compromisos; }
       const racha = mdRacha(dias, hoyI), nDias = dias.filter((x) => x.d.hecho).length;
       const nom = apodoDe(p), h = hoy.getHours(), hola = h < 12 ? 'Good morning' : h < 19 ? 'Good afternoon' : 'Good evening';
       const clase = mdClaseHoy(p), pend = (tareas || []).filter((t) => !t.hecha);
@@ -1207,20 +1230,21 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
       const prio = d.prioridades.map((x, i) => `<div class="rit-acc${x.h ? ' on' : ''}"><label class="rit-eje"><input type="checkbox" data-mdph="${i}"${x.h ? ' checked' : ''}> ${MD_EJES[i][0]}</label>${ta(`data-mdp="${i}"`, x.t, MD_EJES[i][1], 1, 'Priority: ' + MD_EJES[i][0])}</div>`).join('');
       const ritual = d.hecho
         ? `<section class="card ritual hecho" id="mdrit"><div class="row between"><h2>☀️ Morning done${d.minima ? ' · quick version' : ''}</h2><span class="muted small">${cuenta}</span></div>
-  <p class="rit-yo">${esc(d.identidad || MD_ID)}</p>
-  ${d.momento ? `<p class="small"><b>My English moment today:</b> ${esc(d.momento)}${d.frase ? ` · <i>"${esc(d.frase)}"</i>` : ''}</p>` : ''}
+  ${d.quien ? `<p class="rit-yo">Today I want to be: ${esc(d.quien)}</p>` : ''}
+  ${d.compromisos ? `<p class="small"><b>My English commitments this week:</b> ${esc(d.compromisos)}</p>` : ''}
   <p class="hab-sec">My 3 priorities</p><div class="rit-accs">${d.prioridades.map((x, i) => (x.t.trim() ? `<button type="button" class="hab${x.h ? ' on' : ''}" data-mdp2="${i}" aria-pressed="${!!x.h}"><span class="hab-box" aria-hidden="true">✓</span><span class="hab-t"><b>${MD_EJES[i][0]}:</b> ${esc(x.t)}</span></button>` : '')).join('')}</div>
   <button type="button" class="linkbtn small md-noprint" id="md-edit">Edit this morning</button>
 </section>`
-        : `<section class="card ritual" id="mdrit"><div class="row between"><h2>☀️ Morning ritual</h2><span class="muted small">${cuenta || '5 minutes'}</span></div>
-  <p class="muted small">Before email and meetings. Five quick steps to start your day on purpose, in English.</p>
-  <div class="rit-p${on('checkin')}" data-paso="checkin"><h3>1 · Check in</h3><p class="muted small">How is your energy today, from 1 to 10? And who do you want to be today?</p>${energia}${ta('id="md-quien"', d.quien, 'Today I want to be calm and clear…', 1, 'Who do you want to be today?')}</div>
+        : `<section class="card ritual" id="mdrit"><div class="row between"><h2>☀️ Your daily routine</h2><span class="muted small">${cuenta || '10 minutes'}</span></div>
+  <p class="note small">A good routine builds good habits, and good habits bring good results. Your mindset is what helps you take action, so start your day with it.</p>
+  <div class="rit-p${on('checkin')}" data-paso="checkin"><h3>1 · Check in</h3><p class="muted small">How is your energy today, from 1 to 10? And who do you want to be today?</p>${energia}${ta('id="md-quien"', d.quien, 'Today I want to be calm and clear…', 1, 'Who do you want to be today?')}
+    <p class="small md-noprint" style="margin-top:8px">⚡ <b>Start with energy:</b> try Tony Robbins' priming, 10 minutes of breathing, gratitude and visualization. <a href="${MD_PRIMER}" target="_blank" rel="noopener">Do the priming</a></p></div>
   <div class="rit-p${on('gracias')}" data-paso="gracias"><h3>2 · Gratitude</h3><p class="muted small">Up to three things you're grateful for today. Small is fine.</p>${d.gracias.map((g, i) => ta(`data-mdg="${i}"`, g, "I'm grateful for…", 1, 'Gratitude ' + (i + 1))).join('')}</div>
-  <div class="rit-p${on('momento')}" data-paso="momento"><h3>3 · My English moment today</h3><p class="muted small">Where will you use English today? A meeting, a call, an email… Then one phrase you want to use there.</p>${ta('id="md-mom"', d.momento, 'The 10:00 call with the US team…', 1, 'Where will you use English today?')}${ta('id="md-frase"', d.frase, 'The phrase I\'ll use: "The short answer is…"', 1, 'The phrase you want to use')}</div>
-  <div class="rit-p${on('prioridades')}" data-paso="prioridades"><h3>4 · My 3 priorities</h3><p class="muted small">One for work, one for your English, one for you. Tick them during the day.</p>${prio}</div>
-  <div class="rit-p${on('identidad')}" data-paso="identidad"><h3>5 · Say it out loud</h3><p class="muted small">Read it out loud, in English. Change it so it sounds like you.</p>${ta('id="md-id"', d.identidad || MD_ID, '', 2, 'Your statement, to say out loud')}<label class="rit-chk"><input type="checkbox" id="md-dicha"${d.dicha ? ' checked' : ''}> I said it out loud</label></div>
+  <div class="rit-p${on('prioridades')}" data-paso="prioridades"><h3>3 · My 3 priorities</h3><p class="muted small">One for your work, one for your energy and one for you. Tick them during the day.</p>${prio}</div>
+  <div class="rit-p${on('compromisos')}" data-paso="compromisos"><h3>4 · My English commitments this week</h3><p class="muted small">What will you do to train your English this week? Write it on Monday and come back to it every day.</p>${ta('id="md-comp"', d.compromisos, 'Two Role Plays before my Thursday meeting, my Weekly report on Monday…', 2, 'My English commitments this week')}</div>
+  <div class="rit-p${on('journal')}" data-paso="journal"><h3>5 · Your journal prompt <span class="muted small">(optional)</span></h3><p class="small"><i>${esc(mdJournalHoy(hoyI))}</i></p>${ta('id="md-jou"', d.journal, 'Write freely, in English or Spanish…', 3, 'Your journal')}</div>
   <div class="row between rit-pie"><span class="muted small" id="md-est"></span><button type="button" class="btn" id="md-ok"${mdCompleto(d) ? '' : ' disabled'}>Ready for my day ✓</button></div>
-  <p class="small rit-min">Busy morning? With your energy, your English moment and your work priority, <button type="button" class="linkbtn small" id="md-min"${mdMinimo(d) ? '' : ' disabled'}>do the 1-minute version (it counts)</button></p>
+  <p class="small rit-min">Busy morning? With your energy and your first priority, <button type="button" class="linkbtn small" id="md-min"${mdMinimo(d) ? '' : ' disabled'}>do the 1-minute version (it counts)</button></p>
 </section>`;
       const atw = `<section class="card"><h2>📌 Today in AT WORK</h2>
   ${clase ? `<div class="td-i"><b>🎥 Class with Flor today${clase.hora ? ' · ' + esc(clase.hora) + ' (Argentina time)' : ''}</b>${clase.link ? `<div class="row md-noprint"><a class="btn sm" href="${esc(clase.link)}" target="_blank" rel="noopener">Join the class</a></div>` : ''}</div>` : ''}
@@ -1228,7 +1252,7 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   ${pend.length ? `<p class="hab-sec">Your tasks from Flor</p><ul class="small reg-acc">${pend.slice(0, 4).map((t) => `<li>⬜ ${tareaLinea(t.texto)}</li>`).join('')}</ul>${pend.length > 4 ? `<p class="muted small">+${pend.length - 4} more in Mi semana.</p>` : ''}<div class="row md-noprint"><a class="btn ghost sm" href="#semana">Open Mi semana</a></div>` : '<p class="muted small">No pending tasks from your last class. 🎉</p>'}
 </section>`;
       const cierre = `<section class="card ritual" id="mdfin"><h2>🌙 End of day</h2><p class="muted small">Two minutes before you close the laptop. It goes to your log and helps you write your Weekly report.</p>
-  <div class="rit-p${d.win.trim() ? ' on' : ''}" data-paso2="win"><h3>Today's win</h3>${ta('id="md-win"', d.win, 'Today I… (even a small one)', 1, "Today's win")}</div>
+  <div class="rit-p${d.win.trim() ? ' on' : ''}" data-paso2="win"><h3>Today's wins</h3><p class="muted small">Take two minutes: what went well today, even something small?</p>${ta('id="md-win"', d.win, 'Today I… (even a small one)', 1, "Today's win")}</div>
   <div class="rit-p${d.ingles.trim() ? ' on' : ''}" data-paso2="ingles"><h3>English that worked</h3><p class="muted small">A phrase you used, or one you want to use next time.</p>${ta('id="md-ing"', d.ingles, '"Let me check and get back to you by Friday."', 1, 'English that worked')}</div>
   <div class="rit-p${d.manana.trim() ? ' on' : ''}" data-paso2="manana"><h3>Tomorrow I will…</h3>${ta('id="md-man"', d.manana, 'Send the summary email before 11.', 1, 'Tomorrow I will')}</div>
   <span class="muted small" id="md-est2"></span>
@@ -1266,6 +1290,8 @@ ${ritual}${atw}${cierre}${mdLogHTML(dias, hoyI)}`;
       on('#md-frase', 'input', (el) => cambio((x) => { x.frase = el.value; }));
       on('[data-mdp]', 'input', (el) => cambio((x) => { x.prioridades[+el.dataset.mdp].t = el.value; }));
       on('[data-mdph]', 'change', (el) => cambio((x) => { x.prioridades[+el.dataset.mdph].h = el.checked; el.closest('.rit-acc').classList.toggle('on', el.checked); }));
+      on('#md-comp', 'input', (el) => cambio((x) => { x.compromisos = el.value; }));
+      on('#md-jou', 'input', (el) => cambio((x) => { x.journal = el.value; }));
       on('#md-id', 'input', (el) => cambio((x) => { x.identidad = el.value; }));
       on('#md-dicha', 'change', (el) => cambio((x) => { x.dicha = el.checked; if (!x.identidad.trim()) x.identidad = ($('#md-id') || {}).value || MD_ID; }));
       on('#md-win', 'input', (el) => cambio((x) => { x.win = el.value; }));
