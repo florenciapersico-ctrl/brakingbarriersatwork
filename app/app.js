@@ -3255,6 +3255,8 @@ ${(pas || []).length ? `<p class="hab-sec">Anteriores</p><section class="card"><
         <div class="field"><label>Correcciones · solo las ves tú así</label><small>Ella primero ve solo su frase, la corrige y dice por qué; recién después ve tu corrección y tu por qué. Toca «Ver cómo lo ve ella».</small><div class="corrs"></div><button type="button" class="linkbtn small addc">+ Agregar corrección</button></div>
         <div class="field colorv" hidden></div>
         <p class="notas small muted" hidden></p>
+        <div class="field asigz"><label>Clase relacionada con este feedback</label><small>Si tu respuesta nombra una clase del programa, aparece elegida sola. Al asignarla, le sale primero en Mi semana y Mi camino como «Te la sugirió Flor».</small>
+          <div class="row" style="gap:8px;flex-wrap:wrap"><select class="asig sm"><option value="">Ninguna</option>${P.modulos.map((m) => `<optgroup label="M${m.n} · ${esc(m.nombre)}">${m.clases.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</optgroup>`).join('')}</select><button type="button" class="btn ghost sm asig-ok" disabled>Asignarle esta clase</button></div></div>
         <div class="row"><button class="btn send-ya" type="button">Enviar ya</button><button class="btn ghost send" type="button">Armar borrador en Gmail</button><button class="btn ghost ia" type="button">Borrador con IA</button><button class="btn ghost ver" type="button">Ver cómo lo ve ella</button><button class="btn ghost borrarp" type="button">🗑️ ${x._grupo && x._grupo.length > 1 ? `Borrar los ${x._grupo.length}` : 'Borrar'}</button></div>
         <div class="vista" hidden><span class="eyebrow">Así lo ve ella en su app</span><div class="reply"></div></div>
         </div>
@@ -3418,11 +3420,30 @@ ${cuerpo}`;
         $('.addc', it).onclick = () => filaCorr(box);
         box.onclick = (e) => { if (e.target.classList.contains('quitar')) e.target.parentElement.remove(); };
         const zona = $('.resp-zona', it);
+        // Clase relacionada (Flor, 09/12): se detecta en la respuesta y Flor decide si se la asigna.
+        const sel = $('.asig', it), bAs = $('.asig-ok', it);
+        if (sel && bAs && it.dataset.aid) {
+          const nrm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+          const todas = P.modulos.flatMap((m) => m.clases);
+          const detectar = () => { if (sel.dataset.tocado) return; const t = nrm($('.r', it).value); const c = todas.filter((x) => nrm(x).length > 4 && t.includes(nrm(x))).sort((a, b) => b.length - a.length)[0]; if (c) { sel.value = c; bAs.disabled = false; } };
+          $('.r', it).addEventListener('input', detectar); it._detectar = detectar;
+          sel.onchange = () => { sel.dataset.tocado = '1'; bAs.disabled = !sel.value; bAs.textContent = 'Asignarle esta clase'; };
+          bAs.onclick = async () => {
+            const c = sel.value; if (!c) return; bAs.disabled = true;
+            try {
+              const al = ((await DB.alumnas()) || []).find((a) => String(a.id) === String(it.dataset.aid)) || {};
+              const ya = (al.clases_asignadas || []).filter((x) => x !== c);
+              await intentar(() => DB.actualizarPerfil(it.dataset.aid, { clases_asignadas: ya.concat(c) }), 'Listo: le aparece primero en su camino');
+              bAs.textContent = 'Asignada ✓';
+            } catch (er) { bAs.disabled = false; }
+          };
+        }
         it._aplicar = (r) => {
           if (zona) zona.hidden = false;
           it._datos = r;
           const pb = $('.prep', it); if (pb) pb.textContent = '🔁 Prepararlo de nuevo';
           $('.r', it).value = r.respuesta || ''; box.innerHTML = ''; (r.correcciones || []).forEach((c) => filaCorr(box, c.mal, c.bien, c.por_que || ''));
+          if (it._detectar) it._detectar();
           // Color Method y tareas: van en el mail debajo de las correcciones; acá se ven para revisarlos (Flor, 23/11).
           const cv = $('.colorv', it);
           if (cv) {
