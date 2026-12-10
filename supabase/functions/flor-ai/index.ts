@@ -1052,10 +1052,13 @@ Deno.serve(async (req) => {
     };
     const email = String(body.email || "").trim().toLowerCase();
     const { data: pf } = await admin.from("perfiles").select("id,nombre,apodo,formato,rol").ilike("email", email).maybeSingle();
-    if (!pf) return await finB(json({ error: "No encontré una alumna con ese mail." }, 404));
-    if (pf.rol === "admin") return await finB(json({ error: "Esa cuenta es de Flor: no se da de baja." }, 400));
-    await admin.from("perfiles").update({ activa: alta }).eq("id", pf.id);
-    const { error: eb } = await admin.auth.admin.updateUserById(pf.id, { ban_duration: alta ? "none" : "876000h" } as any);
+    // Alumnas viejas que nunca tuvieron la app: solo se les quita goSkalo.
+    if (pf?.rol === "admin") return await finB(json({ error: "Esa cuenta es de Flor: no se da de baja." }, 400));
+    let eb: { message: string } | null = null;
+    if (pf) {
+      await admin.from("perfiles").update({ activa: alta }).eq("id", pf.id);
+      ({ error: eb } = await admin.auth.admin.updateUserById(pf.id, { ban_duration: alta ? "none" : "876000h" } as any));
+    }
     // goSkalo: baja → workflow «Baja AT WORK (app)» le quita la comunidad; reactivar → el mismo de altas se la vuelve a dar.
     let goskalo = "sin_configurar";
     const clave = alta ? "ghl_alta_webhook" : "ghl_baja_webhook";
@@ -1063,11 +1066,11 @@ Deno.serve(async (req) => {
     if (!ghl) { const { data: c } = await admin.from("config_tareas").select("valor").eq("clave", clave).maybeSingle(); ghl = String(c?.valor || ""); }
     if (ghl) {
       try {
-        const r = await fetch(ghl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, nombre: pf.nombre || "", apodo: pf.apodo || "", formato: pf.formato === "LAB" ? "Lab" : "Private", origen: "app AT WORK", accion: alta ? "alta" : "baja" }) });
+        const r = await fetch(ghl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, nombre: pf?.nombre || String(body.nombre || ""), apodo: pf?.apodo || "", formato: pf?.formato === "LAB" ? "Lab" : "Private", origen: "app AT WORK", accion: alta ? "alta" : "baja" }) });
         goskalo = r.ok ? "ok" : "error";
       } catch (e) { console.error("ghl baja", e); goskalo = "error"; }
     }
-    return await finB(json({ ok: !eb, nombre: pf.nombre, app: eb ? "error: " + eb.message : (alta ? "reactivada" : "bloqueada"), goskalo }));
+    return await finB(json({ ok: !eb, nombre: pf?.nombre || "", app: !pf ? "no_tenia_app" : eb ? "error: " + eb.message : (alta ? "reactivada" : "bloqueada"), goskalo }));
   }
 
 
