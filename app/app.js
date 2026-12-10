@@ -473,6 +473,7 @@
     const estado = x ? (x.respuesta ? `<span class="pill ok">Entregado ✓</span> <a class="linkbtn small" href="#feedback">Ver el feedback de Flor</a>` : '<span class="pill ok">Entregado ✓</span> <span class="muted small">Esperando a Flor</span>') : '';
     const subir = !ent || x || (st.admin && !DB.demo) ? '' : `<button type="button" class="btn ghost sm" data-subir="${t.id}">${ent.label}</button>
       <form class="entrega" data-ent="${t.id}" hidden><input type="file" class="e-file" accept="audio/*,video/*,.pdf,image/*,.doc,.docx,.ppt,.pptx">
+        <small class="muted">¿Es largo (una reunión grabada, un MP4 o MP3 de más de 50 MB)? Súbelo a tu carpeta de Drive y pega aquí el link.</small>
         <input type="url" class="e-link" placeholder="…o pega un link (Drive, Google Docs)"><textarea class="e-txt" rows="2" placeholder="¿Algo que quieras contarle a Flor? (opcional)"></textarea>
         <div class="row"><button class="btn sm" type="submit">Entregar</button><button type="button" class="linkbtn small e-x">Cancelar</button></div></form>`;
     const sinEnt = !ent && !hecha && !t.ir && !t.reservar && !t.comunidad ? (/clase/.test(t.tipo) ? '<span class="muted small">Esta clase no tiene playbook: márcala cuando la termines.</span>' : '<span class="muted small">Márcala cuando la termines.</span>') : '';
@@ -503,7 +504,7 @@
       const file = $('.e-file', f).files[0], link = $('.e-link', f).value.trim(), texto = $('.e-txt', f).value.trim();
       if (!file && !link) return toast('Sube tu archivo o pega el link.', true);
       if (link && !url(link)) return toast('El link tiene que empezar con https://', true);
-      if (file && file.size > 50 * 1024 * 1024) return toast('El archivo pesa más de 50 MB: pega un link de Drive.', true);
+      if (file && file.size > 50 * 1024 * 1024) { $('.e-file', f).value = ''; $('.e-link', f).focus(); if (url(st.perfil && st.perfil.drive_url)) window.open(st.perfil.drive_url, '_blank', 'noopener'); return toast('Tu archivo es largo (más de 50 MB): súbelo a tu carpeta de Drive y pega aquí el link.', true); }
       const b = $('button[type=submit]', f); b.disabled = true; b.textContent = file ? 'Subiendo…' : 'Enviando…';
       try {
         const archivo = file ? await intentar(() => DB.subirArchivo(file, 'pedidos')) : '';
@@ -919,7 +920,8 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
     <div class="field"><label for="ptit">Título corto</label><input id="ptit" type="text" placeholder="Ej.: Update de capex con mi jefe"></div>
     <div class="field"><label for="ptxt">Tu texto o transcript</label><small>Pega el texto. Si es confidencial, cambia nombres y datos. Si es un audio, cuéntale el contexto.</small><textarea id="ptxt" rows="7"></textarea></div>
     <div class="field"><label for="pfile">Sube tu audio, video o documento</label><small>Hasta 50 MB. Desde el celular puedes elegir una nota de voz o una grabación.</small><input id="pfile" type="file" accept="audio/*,video/*,.pdf,.doc,.docx,.txt,image/*"></div>
-    <div class="field"><label for="plink">O pega un link (opcional)</label><small>Por ejemplo, de tu Drive, con permiso para que Flor lo vea.</small><input id="plink" type="url" placeholder="https://drive.google.com/…"></div>
+    <p class="note small" id="plargo"><b>¿Tu material es largo?</b> Si es una reunión grabada o un MP4 o MP3 largo y no te deja subirlo aquí, súbelo a tu carpeta de Drive, copia el link del archivo y pégalo abajo. Flor ya tiene acceso a tu carpeta.${url(st.perfil && st.perfil.drive_url) ? ` <a href="${esc(st.perfil.drive_url)}" target="_blank" rel="noopener">Abrir mi carpeta de Drive</a>` : ''}</p>
+    <div class="field"><label for="plink">Link de tu archivo en Drive</label><small>Para material largo, o cualquier archivo que ya tengas en tu Drive.</small><input id="plink" type="url" placeholder="https://drive.google.com/…"></div>
     <div class="row"><button class="btn" type="submit">Enviar a Flor</button><button class="btn ghost" type="button" id="pai">Primero, feedback de Flor AI</button></div>
   </form>
   <section class="card">
@@ -961,7 +963,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
         const texto = $('#ptxt').value.trim(), link = $('#plink').value.trim(), file = $('#pfile').files[0];
         if (!texto && !link && !file) return toast('Pega tu texto, sube un archivo o pega un link para que Flor lo vea.', true);
         if (link && !url(link)) return toast('El link tiene que empezar con https://', true);
-        if (file && file.size > 50 * 1024 * 1024) return toast('El archivo pesa más de 50 MB. Prueba con uno más corto o pega un link.', true);
+        if (file && file.size > 50 * 1024 * 1024) { $('#pfile').value = ''; $('#plargo').classList.add('warn'); $('#plargo').scrollIntoView({ block: 'center' }); $('#plink').focus(); return toast('Tu archivo es largo (más de 50 MB): súbelo a tu carpeta de Drive y pega el link abajo.', true); }
         const b = $('button[type=submit]', f); b.disabled = true; b.textContent = file ? 'Subiendo…' : 'Enviando…';
         try {
           const archivo = file ? await intentar(() => DB.subirArchivo(file, 'pedidos')) : '';
