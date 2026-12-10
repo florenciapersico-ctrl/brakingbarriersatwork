@@ -1006,8 +1006,9 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
     const t = String(r.texto || '');
     const links = [...t.matchAll(/https:\/\/[^\s)>\]]+/g)].map((m) => m[0].split(/&(?:amp;)?(?:sa|source|ust|usg)=/)[0].replace(/[.,;]+$/, ''));
     const rotulo = (u) => /meet\.google|\.mp4|grabaci|recording|loom|youtu|vimeo/i.test(u) ? 'Ver la grabación' : /academy\./.test(u) ? 'Ver la clase del programa' : /docs\.google\.com\/(document|presentation)|drive\.google/.test(u) ? 'Abrir el material' : 'Abrir link';
-    const sin = t.replace(/^.*(Material|Worksheet|Playbook|Documento|Grabaci[oó]n|Recording)[^:\n]*:\s*https:\/\/\S+\s*$/gim, '').trim();
-    return { cuerpo: md(sin), links: [...new Set(links)].map((u) => ({ u, t: rotulo(u) })) };
+    // Las grabaciones de las clases no se muestran a las alumnas (Flor, 09/12): solo el material y el resumen.
+    const sin = t.replace(/^.*(Material|Worksheet|Playbook|Documento|Grabaci[oó]n|Recording)[^:\n]*:\s*https:\/\/\S+\s*$/gim, '').replace(/^.*(grabaci[oó]n|recording).*https:\/\/\S+.*$/gim, '').trim();
+    return { cuerpo: md(sin), links: [...new Set(links)].map((u) => ({ u, t: rotulo(u) })).filter((x) => x.t !== 'Ver la grabación') };
   }
   V.clases = {
     async html() {
@@ -1024,7 +1025,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
       const btns = (ls) => ls.length ? `<div class="row" style="gap:8px;flex-wrap:wrap">${ls.map((x, i) => `<a class="btn ${i ? 'ghost ' : ''}sm" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('')}</div>` : '';
       const tit = (r) => esc(r.asunto && !/^resumen de tu clase$/i.test(r.asunto.trim()) ? r.asunto.replace(/^(Re:\s*)?Resumen de tu (clase|lab)\s*[·:\-–]?\s*/i, '') : (esLab ? 'Lab' : 'Clase'));
       return `<div class="head"><div><span class="eyebrow">${esLab ? 'Tus labs' : 'Tus clases en vivo'}</span><h1>Tus clases</h1></div></div>
-<p class="muted intro">Cada ${esLab ? 'lab' : 'clase'} queda guardad${esLab ? 'o' : 'a'} acá: lo que trabajamos, el material, la grabación si la hay y lo que te quedó para hacer.</p>
+<p class="muted intro">Cada ${esLab ? 'lab' : 'clase'} queda guardad${esLab ? 'o' : 'a'} acá: lo que trabajamos, el material y lo que te quedó para hacer.</p>
 <section class="card feature"><span class="eyebrow">${esLab ? 'Tu próximo lab' : 'Tu próxima clase'}</span><h2>${prox.t}</h2><p class="muted">${prox.d}</p>${prox.link ? `<div class="row"><a class="btn" href="${esc(prox.link)}" target="_blank" rel="noopener">${esLab ? 'Entrar al lab' : 'Entrar a tu clase'}</a></div>` : ''}</section>
 ${res.length ? res.map((r, i) => { const x = verResumen(r); return `<section class="card ${i ? '' : 'ultima'}">
   <details ${i ? '' : 'open'}><summary><div class="row between" style="width:100%"><div><span class="eyebrow">${i ? '' : (esLab ? 'Último lab · ' : 'Última clase · ')}${esc(fecha(r.fecha, { weekday: 'long', day: 'numeric', month: 'long' }))}</span><h3>${tit(r)}</h3></div></div></summary>
@@ -1179,20 +1180,31 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   }
   // My log: los días anteriores y, por semana, lo que logró (para usar en su Weekly report).
   function mdLogHTML(dias, hoyI) {
-    const T = dias.filter((x) => x.d.hecho || x.d.win.trim() || x.d.prioridades.some((p) => p.t.trim())).slice().sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
-    if (!T.length) return '';
+    const T = dias.filter((x) => x.d.hecho || x.d.energia || x.d.win.trim() || x.d.journal.trim() || x.d.gracias.some((g) => g.trim()) || x.d.prioridades.some((p) => p.t.trim())).slice().sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
+    // Daily tracker (Flor, 09/12): las últimas 5 semanas de un vistazo, y los totales de todo lo que viene haciendo.
+    const porF = {}; T.forEach((x) => (porF[x.fecha] = x.d));
+    const ini = new Date(DB.lunes(new Date(hoyI + 'T12:00:00')) + 'T12:00:00'); ini.setDate(ini.getDate() - 28);
+    const celdas = []; for (let i = 0; i < 35; i++) { const f = new Date(ini); f.setDate(ini.getDate() + i); const fi = diaISO(f), d = porF[fi]; celdas.push(`<div class="${fi > hoyI ? 'fut' : d && d.hecho ? (d.minima ? 'med' : 'on') : d ? 'algo' : ''}${fi === hoyI ? ' now' : ''}" title="${esc(mdFecha(fi, { weekday: 'short', day: 'numeric', month: 'short' }))}${d && d.energia ? ' · energy ' + d.energia + '/10' : ''}">${f.getDate()}</div>`); }
+    const todasP = T.flatMap((x) => x.d.prioridades.filter((p) => p.t.trim())), enes = T.filter((x) => x.d.energia).map((x) => x.d.energia);
+    const tot = [[T.filter((x) => x.d.hecho).length, 'days done'], [mdRacha(dias, hoyI), 'in a row'], [todasP.filter((p) => p.h).length + ' / ' + todasP.length, 'priorities done'], [T.filter((x) => x.d.win.trim()).length, 'days with a win'], [enes.length ? (enes.reduce((a, b) => a + b, 0) / enes.length).toFixed(1) : '–', 'average energy']];
+    const tracker = `<div class="md-tot">${tot.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+  <div class="md-cal">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((x) => `<span>${x}</span>`).join('')}${celdas.join('')}</div>
+  <p class="muted small md-leg"><i class="on"></i> routine done <i class="med"></i> quick version <i class="algo"></i> started</p>`;
+    if (!T.length) return `<section class="card registro md-noprint" id="mdlog"><h2>📖 My progress</h2>${tracker}<p class="muted small">Every day you fill in My Day is saved here, with its date, so you can see your progress over time.</p></section>`;
     const lunDe = (f) => DB.lunes(new Date(f + 'T12:00:00'));
     const S = {}; T.forEach((x) => { (S[lunDe(x.fecha)] = S[lunDe(x.fecha)] || []).push(x); });
-    const sems = Object.keys(S).sort().reverse().slice(0, 8);
+    const sems = Object.keys(S).sort().reverse().slice(0, 52);
     const dia = (x) => { const d = x.d, pr = d.prioridades.map((p, i) => [p, MD_EJES[i][0]]).filter(([p]) => p.t.trim());
-      return `<details class="reg-dia"><summary><b>${esc(mdFecha(x.fecha, { weekday: 'long', day: 'numeric', month: 'short' }))}</b> ${d.hecho ? (d.minima ? '· ½ quick version' : '· ✓') : '· not finished'}${d.win.trim() ? ' · 🏆' : ''}</summary>
-  ${d.energia ? `<p class="small"><b>Energy:</b> ${d.energia}/10${d.quien ? ' · ' + esc(d.quien) : ''}</p>` : ''}
+      return `<details class="reg-dia"><summary><b>${esc(mdFecha(x.fecha, { weekday: 'long', day: 'numeric', month: 'short' }))}</b> ${d.hecho ? (d.minima ? '· ½ quick version' : '· ✓') : '· not finished'}${d.energia ? ' · ⚡' + d.energia : ''}${d.win.trim() ? ' · 🏆 ' + esc(d.win.trim().slice(0, 60)) + (d.win.trim().length > 60 ? '…' : '') : ''}</summary>
+  ${d.energia || d.quien ? `<p class="small"><b>Energy:</b> ${d.energia || '–'}/10${d.quien ? ' · <b>Who I wanted to be:</b> ' + esc(d.quien) : ''}</p>` : ''}
   ${d.gracias.some((g) => g.trim()) ? `<p class="small"><b>Grateful for:</b> ${d.gracias.filter((g) => g.trim()).map(esc).join(' · ')}</p>` : ''}
   ${d.momento ? `<p class="small"><b>English moment:</b> ${esc(d.momento)}${d.frase ? ` · <i>"${esc(d.frase)}"</i>` : ''}</p>` : ''}
   ${pr.length ? `<ul class="small reg-acc">${pr.map(([p, e]) => `<li>${p.h ? '✅' : '⬜'} <b>${e}:</b> ${esc(p.t)}</li>`).join('')}</ul>` : ''}
   ${d.journal ? `<p class="small"><b>Journal:</b> ${esc(d.journal)}</p>` : ''}
+  ${d.compromisos.trim() ? `<p class="small"><b>English commitments:</b> ${esc(d.compromisos)}</p>` : ''}
   ${d.win.trim() ? `<p class="small"><b>🏆 Win:</b> ${esc(d.win)}</p>` : ''}
   ${d.ingles.trim() ? `<p class="small"><b>English that worked:</b> ${esc(d.ingles)}</p>` : ''}
+  ${d.manana.trim() ? `<p class="small"><b>Tomorrow I will:</b> ${esc(d.manana)}</p>` : ''}
 </details>`; };
     const sem = (l, i) => { const L = S[l], hechos = L.filter((x) => x.d.hecho).length;
       const pr = L.flatMap((x) => x.d.prioridades.filter((p) => p.t.trim())), ok = pr.filter((p) => p.h);
@@ -1203,8 +1215,9 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-mdcopy="${esc(txtW)}">Copy my wins</button><a class="btn ghost sm" href="#weekly">Open my Weekly report</a></div>` : '<p class="muted small">No wins written yet this week.</p>'}
   <p class="hab-sec">Day by day</p>${L.map(dia).join('')}
 </details>`; };
-    return `<section class="card registro md-noprint" id="mdlog"><div class="row between"><h2>📖 My log</h2><span class="muted small">${((n) => n + (n === 1 ? ' day' : ' days'))(T.filter((x) => x.d.hecho).length)}</span></div>
-  <p class="muted small">Your past days and, week by week, what you achieved. Use it for your Weekly report.</p>
+    return `<section class="card registro md-noprint" id="mdlog"><div class="row between"><h2>📖 My progress</h2><span class="muted small">${((n) => n + (n === 1 ? ' day' : ' days'))(T.filter((x) => x.d.hecho).length)}</span></div>
+  ${tracker}
+  <p class="muted small">Every day you filled in, with its date. Open a week or a day to see everything you wrote. Use it for your Weekly report.</p>
   ${sems.map(sem).join('')}
 </section>`;
   }
@@ -1212,7 +1225,7 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   V.myday = {
     async html() {
       const p = st.perfil || {}, hoy = new Date(), hoyI = diaISO(hoy);
-      const desde = new Date(hoy); desde.setDate(desde.getDate() - 70);
+      const desde = new Date(hoy); desde.setDate(desde.getDate() - 366);
       const [rows, tareas] = await Promise.all([DB.miDia ? DB.miDia(diaISO(desde)).catch((e) => { console.error(e); return null; }) : null, DB.tareas().catch(() => [])]);
       if (rows === null) throw new Error('My Day is not ready yet. Try again in a few minutes.');
       const dias = rows.map((r) => ({ fecha: r.fecha, d: mdNorm(r.datos) }));

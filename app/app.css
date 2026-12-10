@@ -637,3 +637,15 @@ main{overflow-wrap:break-word}
 .note.warn{border-left:4px solid var(--warn)}
 .card.preview{background:transparent;border:2px dashed var(--line);box-shadow:none}
 .card.preview h3{margin:4px 0}
+.md-tot{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.md-tot div{background:var(--surface-2);border-radius:10px;padding:8px;text-align:center}
+.md-tot b{display:block;font-family:var(--display);font-size:22px;color:var(--brand)}
+.md-tot span{font-size:11px;color:var(--muted)}
+.md-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;max-width:360px;margin:8px 0 4px}
+.md-cal span{font-size:10px;color:var(--muted);text-align:center}
+.md-cal div{aspect-ratio:1;border-radius:7px;background:var(--surface-2);font-size:11px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.md-cal div.on{background:var(--ok);color:#fff}.md-cal div.med{background:var(--accent);color:#fff}.md-cal div.algo{outline:2px solid var(--accent)}
+.md-cal div.fut{opacity:.35}.md-cal div.now{outline:2px solid var(--brand)}
+.md-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:middle}
+.md-leg i.on{background:var(--ok)}.md-leg i.med{background:var(--accent)}.md-leg i.algo{outline:2px solid var(--accent)}
+@media (max-width:520px){.md-tot{grid-template-columns:repeat(3,1fr)}}
