@@ -1124,7 +1124,7 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   const MD_ID = "I'm a professional who speaks up in English, even when it isn't perfect.";
   const MD_EJES = [['Priority 1', 'For your work: the one thing that matters most today'], ['Priority 2', 'For your energy: sleep, movement, a real lunch…'], ['Priority 3', 'For you: something personal that makes you feel good']];
   // Primer de la mañana (Flor, 09/12): el priming de Tony Robbins, guiado.
-  const MD_PRIMER = 'https://www.tonyrobbins.com/ask-tony/priming';
+  const MD_PRIMER = 'https://www.youtube.com/results?search_query=Tony+Robbins+priming+exercise+guided';
   // Prompts de journaling: cazar la narrativa limitante y cambiarla por un pensamiento que empodera. Uno por día.
   const MD_JOURNAL = [
     'What story am I telling myself about my English today? Write it down. Now rewrite it as a sentence that helps you act.',
