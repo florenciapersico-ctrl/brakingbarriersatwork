@@ -924,7 +924,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
     async html() {
       const ped = await DB.pedidos();
       return `<div class="head"><div><span class="eyebrow">Directo a Flor</span><h1>Pedir feedback</h1></div></div>
-<p class="muted intro">Mándale a Flor tu práctica o tu material real: un audio, una reunión, un mail. Ella lo lee, te responde acá con tus correcciones y te dice qué clase ver. Si quieres un primer feedback rápido antes, pásalo por tu coach en Claude (Narrative Flow para textos, Pronunciation para audios) y mándale a Flor tu segundo intento.</p>
+<p class="muted intro">Mándale a Flor tu práctica o tu material real: un audio, una reunión, un mail. Ella lo lee, te responde acá con tus correcciones y te dice qué clase ver.</p>
 <div class="grid g-2">
   <form class="card" id="pform" novalidate>
     <div class="field"><label for="ptipo">¿Qué le mandas?</label><select id="ptipo">${TIPOS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
@@ -933,7 +933,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
     <div class="field"><label for="pfile">Sube tu audio, video o documento</label><small>Hasta 50 MB. Desde el celular puedes elegir una nota de voz o una grabación.</small><input id="pfile" type="file" accept="audio/*,video/*,.pdf,.doc,.docx,.txt,image/*"></div>
     <p class="note small" id="plargo"><b>¿Tu material es largo?</b> Si es una reunión grabada o un MP4 o MP3 largo y no te deja subirlo aquí, súbelo a tu carpeta de Drive, copia el link del archivo y pégalo abajo. Flor ya tiene acceso a tu carpeta.${url(st.perfil && st.perfil.drive_url) ? ` <a href="${esc(st.perfil.drive_url)}" target="_blank" rel="noopener">Abrir mi carpeta de Drive</a>` : ''}</p>
     <div class="field"><label for="plink">Link de tu archivo en Drive</label><small>Para material largo, o cualquier archivo que ya tengas en tu Drive.</small><input id="plink" type="url" placeholder="https://drive.google.com/…"></div>
-    <div class="row"><button class="btn" type="submit">Enviar a Flor</button><a class="btn ghost" href="#coaches">Primero, pasarlo por mi coach</a></div>
+    <div class="row"><button class="btn" type="submit">Enviar a Flor</button></div>
   </form>
   <section class="card">
     <h3>Cómo pedir un buen feedback</h3>
