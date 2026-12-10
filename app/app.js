@@ -2411,8 +2411,8 @@ ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
   <p class="muted">Flor AI te explica cómo funciona tu semana, dónde está cada cosa, toma tu punto de partida y hacen juntas tu primera práctica.</p>
   <div class="row"><button class="btn" type="button" data-ask="Soy nueva en AT WORK, quiero hacer mi onboarding">Empezar mi onboarding</button></div>
 </section>
-<section class="card"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Las 6 clases, en orden</h2>
-  <ul class="dates">${(o.clases || []).map(([t, u, entrega], i) => `<li><b>Clase ${i + 1}</b><span>${esc(t)}<br>${url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ver la clase</a>` : ''}${entrega ? ` · <a href="#feedback">Entregar tu material</a>` : ''}</span></li>`).join('')}</ul>
+<section class="card"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Las ${(o.clases || []).length} clases, en orden</h2>
+  <ul class="dates">${(o.clases || []).map(([t, u, entrega], i) => `<li><b>Clase ${i + 1}</b><span>${esc(t)}<br>${url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">Ver la clase</a>` : '<span class="muted small">Muy pronto</span>'}${entrega ? ` · <a href="#feedback">Entregar tu material</a>` : ''}</span></li>`).join('')}</ul>
 </section>`;
       return `${arriba}
 <div class="grid g-2">

@@ -264,6 +264,7 @@
         ['Start here!', ONB.LAB('0e984e37-c6a0-401d-af56-1e9344c05200')],
         ['Tu lab semanal y tu Acuerdo de Trabajo', ONB.LAB('dc9208aa-d199-494b-9e72-1ee2dd121264'), true],
         ['Tu método · The Delivery Method™', ONB.LAB('74dbb8dd-37e5-47e5-91c7-eb4c5d5a9b86')],
+        ['Tu espacio en AT WORK: tu camino, tu app y tu Drive', ''], // sin link todavía: se muestra «Muy pronto»
         ['Your AT WORK Starting Point', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3'), true],
         ['Cómo sostener tu proceso', ONB.LAB('8ec7d3a5-ab46-4303-8e4f-b02f83efb2dd')],
         ['Checklist final', ONB.LAB('001901f1-134d-45c6-8ad6-13e2002634dd')]
@@ -311,6 +312,7 @@
         ['Start here!', ONB['1:1']('e096e38e-8550-4c9b-a8b4-ce33e1be5e6c')],
         ['Cómo vamos a trabajar juntas y tu Acuerdo de Trabajo', ONB['1:1']('3e8f95b9-73e9-44f3-a0fc-bd19fa463e4d'), true],
         ['Tu método · The Delivery Method™', ONB['1:1']('cf00b0b4-6117-460e-8783-212393c40bf3')],
+        ['Tu espacio en AT WORK: tu camino, tu app y tu Drive', ''], // sin link todavía: se muestra «Muy pronto»
         ['Your AT WORK Starting Point', ONB['1:1']('4fafed0c-2ef6-4291-b165-9efe1d46422a'), true],
         ['Cómo sostener tu proceso', ONB['1:1']('fcca71b7-804b-42fe-97b2-8d22ef93e225')],
         ['Checklist final', ONB['1:1']('61a3c900-9848-4fe3-b342-ece01ece378b')]
