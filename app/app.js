@@ -2962,6 +2962,60 @@ ${publicadosHTML(pub.filter((x) => x.fecha >= mesIni && x.fecha <= mesFin).rever
     if ($('#rit-abrir')) $('#rit-abrir').onclick = async () => { const r = getR(); r.hecho = false; r.minima = false; setR(r); await guardar(true); ruta(); };
     on('[data-racc2]', 'click', (el) => cambio((r) => { const a = r.acciones[+el.dataset.racc2]; a.h = !a.h; el.classList.toggle('on', a.h); el.setAttribute('aria-pressed', a.h); }));
   }
+  // ---------- Ciclo de alumnas (Flor, 09/12): el SOP de cierre, solo. En qué etapa está cada una y qué te toca. ----------
+  // Semana 16 → mail de wins y testimonio · 30 días antes → conversación de renovación · terminó → renovó o baja.
+  function finDe(a) { if (!a.fecha_inicio) return null; const d = new Date(String(a.fecha_inicio).slice(0, 10) + 'T12:00:00'); d.setMonth(d.getMonth() + (Number(a.programa_meses) || 5)); return d; }
+  function cicloHTML(al) {
+    const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+    const act = (al || []).filter((a) => a.rol !== 'admin' && a.activa !== false);
+    const nom = (a) => esc(apodoDe(a) || a.nombre || a.email);
+    const dias = (d) => Math.round((d - hoy) / 864e5);
+    const fila = (a, txt, btns) => `<li data-cid="${a.id}" data-mail="${esc(a.email || '')}"><div class="fbitem" style="gap:4px"><span><a href="#alumnas/${a.id}"><b>${nom(a)}</b></a> <span class="muted small">· ${txt}</span></span><span class="row" style="gap:6px;flex-wrap:wrap">${btns}</span></div></li>`;
+    const B = (acc, l, gh = true) => `<button type="button" class="btn ${gh ? 'ghost ' : ''}sm" data-ciclo="${acc}">${l}</button>`;
+    const termino = [], renov = [], wins = [], sinFecha = [];
+    act.forEach((a) => {
+      if (Number(a.programa_meses) === 0) return; // continuidad sin fecha de fin (suscripción)
+      const f = finDe(a); if (!f) return sinFecha.push(a);
+      const d = dias(f), sem = Math.floor((hoy - new Date(String(a.fecha_inicio).slice(0, 10) + 'T12:00:00')) / (7 * 864e5)) + 1;
+      const ren = a.renovacion === 'renueva' ? ' · <span class="pill ok">renueva</span>' : a.renovacion === 'no_renueva' ? ' · <span class="pill warn">no renueva</span>' : '';
+      if (d < 0) termino.push([a, fila(a, `terminó el ${fecha(diaISO(f), { day: 'numeric', month: 'short' })}${ren}`, B('renovo', 'Renovó: arranca otro ciclo') + B('baja', 'No sigue: dar de baja', false))]);
+      else if (d <= 30) renov.push([a, fila(a, `termina el ${fecha(diaISO(f), { day: 'numeric', month: 'short' })} (en ${d} días)${ren}`, a.renovacion === 'sin_confirmar' ? B('renueva', 'Renueva') + B('no_renueva', 'No renueva') : B('sin_confirmar', 'Cambiar respuesta'))]);
+      if (sem >= 16 && d >= 0 && a.testimonio !== 'recibido' && a.testimonio !== 'no_aplica') wins.push([a, fila(a, `semana ${sem}${a.testimonio === 'pedido' ? ' · testimonio pedido' : ''}`, a.testimonio === 'pedido' ? B('t_recibido', 'Testimonio recibido') : B('t_pedido', 'Ya le mandé wins y pedí testimonio') + B('t_no', 'No aplica'))]);
+    });
+    const sec = (t, sub, L) => L.length ? `<p class="hab-sec">${t} <span class="muted small">· ${sub}</span></p><ul class="tasks">${L.sort((x, y) => (finDe(x[0]) - finDe(y[0]))).map((x) => x[1]).join('')}</ul>` : '';
+    const total = termino.length + renov.length + wins.length + sinFecha.length;
+    if (!total) return '';
+    return `<section class="card" id="ciclo"><div class="row between"><h2>Ciclo de tus alumnas</h2><span class="pill warn">${total}</span></div>
+  <p class="muted small">Lo que te toca con cada una para cerrar bien su proceso. Se actualiza solo con su fecha de inicio.</p>
+  ${sec('🔴 Ya terminaron', 'decidí: renovó o se da de baja (cierra la app y la comunidad)', termino)}
+  ${sec('🟠 Terminan en menos de 30 días', 'abrí la conversación de renovación', renov)}
+  ${sec('🏆 Semana 16 o más', 'mandale el mail de wins y pedile su testimonio', wins)}
+  ${sinFecha.length ? `<p class="hab-sec">⚪ Sin fecha de inicio <span class="muted small">· cargala en su ficha para que el ciclo funcione</span></p><p class="small">${sinFecha.map((a) => `<a href="#alumnas/${a.id}">${nom(a)}</a>`).join(' · ')}</p>` : ''}
+</section>`;
+  }
+  function montarCiclo() {
+    const c = $('#ciclo'); if (!c) return;
+    c.onclick = async (e) => {
+      const bt = e.target.closest('[data-ciclo]'); if (!bt) return;
+      const li = bt.closest('li'), id = li.dataset.cid, acc = bt.dataset.ciclo;
+      const a = ((await DB.alumnas()) || []).find((x) => String(x.id) === String(id)); if (!a) return;
+      bt.disabled = true;
+      try {
+        if (acc === 'baja') {
+          if (!confirm(`¿Dar de baja a ${apodoDe(a) || a.nombre}? Deja de entrar a la app y pierde la comunidad. Se puede reactivar.`)) { bt.disabled = false; return; }
+          await intentar(() => DB.darDeBaja(a.email, false), 'Dada de baja: app y comunidad cerradas');
+        } else if (acc === 'renovo') {
+          const f = finDe(a);
+          await intentar(() => DB.actualizarPerfil(id, { fecha_inicio: diaISO(f), renovacion: 'sin_confirmar', testimonio: 'pendiente' }), `Listo: su nuevo ciclo empezó el ${fecha(diaISO(f), { day: 'numeric', month: 'short' })}`);
+        } else if (/^t_/.test(acc)) {
+          await intentar(() => DB.actualizarPerfil(id, { testimonio: { t_pedido: 'pedido', t_recibido: 'recibido', t_no: 'no_aplica' }[acc] }), 'Guardado');
+        } else {
+          await intentar(() => DB.actualizarPerfil(id, { renovacion: acc }), acc === 'no_renueva' ? 'Anotado. El día que termine te aparece para darla de baja.' : 'Guardado');
+        }
+        ruta();
+      } catch (er) { bt.disabled = false; }
+    };
+  }
   V.inicio = {
     async html() {
       const F = Object.assign({ foco: {} }, st.programa.flor || {});
@@ -2998,6 +3052,7 @@ ${publicadosHTML(pub.filter((x) => x.fecha >= mesIni && x.fecha <= mesFin).rever
 ${ritualHTML(st._rit, ritN, F.identidad || IDENTIDAD, (F.foco || {}).texto || '')}
 ${registroHTML(rd, hoyI, st._rit, H)}
 ${semaf}
+${b ? cicloHTML(b.al) : ''}
 <section class="card midia">
   <div class="row between"><h2>Mi día</h2><span class="muted small" id="hab-n">${fecha(hoyI, { weekday: 'long', day: 'numeric' })} · ${esDomingo(hoy) ? 'descanso' : `${n} de ${HAB.dia.length}`}</span></div>
   ${esDomingo(hoy) ? '<p class="descanso">Hoy es domingo, tu día de descanso 🌿<br><span class="muted small">No hay hábitos para tildar ni nada que grabar. Si querés, hacé las compras y dejá lista la semana.</span></p>' : ''}
@@ -3048,6 +3103,7 @@ ${pruebaHTML()}
 <p class="muted small" style="text-align:center;margin-top:18px"><a href="?demo" target="_blank" rel="noopener">Ver la app como alumna</a> · con datos de ejemplo</p>`;
     },
     async mount() {
+      montarCiclo();
       const hoyI = diaISO(new Date()), lun = DB.lunes();
       const fila = (f) => (st._hab[f] = st._hab[f] || { fecha: f, hechos: {}, minima: false });
       const guardar = async (f) => { const x = fila(f); try { await DB.marcarHabito(f, x.hechos, x.minima); } catch (e) { toast('No se guardó. Probá de nuevo.', true); } };
