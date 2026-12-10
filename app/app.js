@@ -828,7 +828,7 @@ ${fmt(p) === '1:1' ? '' : caminoSemanaHTML(p)}
 <section class="card feature"><span class="eyebrow">Muy pronto acá</span><h2>Flor AI te va a guiar desde esta app</h2>
   <p class="muted">Te va a decir qué te toca, dónde estás en tu camino y cómo prepararte para tu próxima situación real, y va a hacer tu onboarding contigo.</p>
   <div class="row"><a class="btn" href="#camino">Mientras tanto, mira tu camino</a></div></section>
-<section class="card"><h3>Para practicar, usa tus coaches</h3><p class="muted small">Role Play, Narrative Flow, Color Method y Career Coach se instalan una sola vez en Claude (los tres primeros también en ChatGPT).</p><div class="row"><a class="btn ghost" href="#coaches">Ver mis coaches</a></div></section>`;
+<section class="card"><h3>Para practicar, usa tus coaches</h3><p class="muted small">Role Play, Narrative Flow, Color Method y Career Coach se instalan una sola vez en Claude.</p><div class="row"><a class="btn ghost" href="#coaches">Ver mis coaches</a></div></section>`;
   }
 
   V.flor = {
@@ -1466,7 +1466,7 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
   V.coaches = {
     html() {
       return `<div class="head"><div><span class="eyebrow">Tu práctica entre clases</span><h1>Mis coaches</h1></div></div>
-<p class="muted intro">Adentro de esta app te guía Flor AI. Para practicar sola entre sesiones, con situaciones reales de tu trabajo, instalas los coaches en tu propio Claude (o en ChatGPT, si lo prefieres): una sola vez y unos 10 minutos desde la computadora. Se usan desde el Módulo 1.</p>
+<p class="muted intro">Adentro de esta app te guía Flor AI. Para practicar sola entre sesiones, con situaciones reales de tu trabajo, instalas los coaches en tu propio Claude: una sola vez y unos 10 minutos desde la computadora. Se usan desde el Módulo 1.</p>
 <section class="card"><span class="eyebrow">Míralo primero · 6 minutos</span><h3>El paso a paso en video</h3><p class="muted small">Te muestro cómo descargar, instalar y usar tus coaches. Puedes pausarlo e ir haciéndolo conmigo.</p>
   <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:var(--surface-2)"><iframe src="https://drive.google.com/file/d/1kvQouR-hqDktK28UFj8RQ9W4hFM5us78/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" title="Video: cómo descargar, instalar y usar tus coaches"></iframe></div>
 </section>
@@ -1483,23 +1483,10 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
 <section class="card"><h3>3 · Úsalos</h3><p class="small">Abre un chat nuevo en Claude, escribe <b>/</b> y elige tu coach. Después cuéntale qué traes. Así arranca cada uno:</p>
   <ul class="dates">${SKILLS.map(([n, , , f]) => `<li><b>${n}</b><span>${esc(f)}</span></li>`).join('')}</ul>
   <p class="muted small">Para cambiar de coach no necesitas otro chat: escribe “pasemos a Role Play”, “pasemos a Narrative Flow” o “pasemos a Color Method”.</p></section>
-<section class="card" id="chatgpt"><span class="eyebrow">¿Prefieres ChatGPT?</span><h3>Tus coaches en ChatGPT</h3>
-  <p class="muted small">Si ya usas ChatGPT y no quieres abrir otra cuenta, Role Play, Narrative Flow y Color Method también están para ChatGPT, como plugins. Flor English Coach e Interview Me, por ahora, solo están en Claude. <b>No descomprimas</b> los archivos .zip.</p>
-  <div class="skills">${SKILLS_GPT.map(([n, zip]) => `<div class="skill"><span class="tag">ChatGPT</span><b>${esc(n)}</b><a class="btn ghost sm" href="${COACHES_URL}chatgpt/${zip}" download>↓ Descargar</a></div>`).join('')}</div>
-  <ol class="pasos">
-    <li>Entra a <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> desde la computadora, con tu cuenta.</li>
-    <li>Abajo a la izquierda, toca tu nombre y entra a <b>Configuración</b> (Settings).</li>
-    <li>Ve a <b>Complementos</b> (Plugins) y toca <b>Explorar</b>.</li>
-    <li>Arriba a la derecha toca <b>Añadir</b> y después <b>Cargar archivo de complemento</b>. Arrastra uno de los .zip que descargaste.</li>
-    <li>Toca <b>Agregar complemento</b> y después <b>Instalar complemento</b>. Repite con cada coach.</li>
-    <li>Para usarlo, abre un chat nuevo, escribe <b>@</b> y elige tu coach. La primera vez te pide tu nombre y tu perfil.</li>
-  </ol>
-  <ul class="dates">${SKILLS_GPT.map(([n, , f]) => `<li><b>${n}</b><span>${esc(f)}</span></li>`).join('')}</ul>
-  <p class="note small">Si no encuentras algún paso, avísale a Flor desde <a href="#feedback">Pedir feedback</a> y te ayuda.</p></section>
 <section class="card feature" id="coaches-ok"><span class="eyebrow">4 · Avísale a Flor AI</span>
   ${st.perfil.coaches_instalados
     ? `<h3>Ya instalaste tus coaches ✓</h3><p class="muted small">Flor AI ya lo sabe: cuando te mande a practicar, te dice qué coach abrir y qué pegarle.</p><div class="row"><button type="button" class="linkbtn small" id="coaches-no">Todavía no los tengo</button></div>`
-    : `<h3>¿Ya los instalaste?</h3><p class="small">Cuando hayas instalado tus coaches y los veas al escribir <b>/</b> en Claude (o <b>@</b> en ChatGPT), toca este botón. Así Flor AI sabe que los tienes y te guía para practicar con ellos.</p><div class="row"><button type="button" class="btn" id="coaches-si">Ya instalé mis coaches</button></div>`}
+    : `<h3>¿Ya los instalaste?</h3><p class="small">Cuando hayas instalado tus coaches y los veas al escribir <b>/</b> en Claude, toca este botón. Así Flor AI sabe que los tienes y te guía para practicar con ellos.</p><div class="row"><button type="button" class="btn" id="coaches-si">Ya instalé mis coaches</button></div>`}
 </section>
 <section class="card"><h3>¿Cuál uso hoy?</h3><ul class="dates">${[
     ['Role Play', 'Tengo una reunión, una presentación o una llamada pronto y quiero ensayarla.'],
