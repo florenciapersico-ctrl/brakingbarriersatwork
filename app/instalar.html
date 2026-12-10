@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instala la app de AT WORK en tu celular</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#82552E;--accent:#C68C6C;--crema:#FFF8E7;--olive:#6B6B4C;--fg:#2E2218;--muted:#7A6652;--line:#E8DCC8;--hl:#E2563B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--fg);font-family:"Open Sans",system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-family:"Crimson Pro",Georgia,serif;font-size:32px;line-height:1.15;margin:4px 0 8px;color:var(--brand)}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.intro{color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;margin:0 0 22px}
+.tabs button{flex:1;border:2px solid var(--brand);background:#fff;color:var(--brand);font:600 15px "Open Sans";padding:12px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--crema)}
+.guia[hidden]{display:none}
+.paso{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px;break-inside:avoid}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--crema);font:700 16px "Crimson Pro";align-items:center;justify-content:center;margin-right:8px}
+.paso h2{font-family:"Crimson Pro",serif;font-size:21px;margin:0 0 6px;display:flex;align-items:center}
+.paso p{margin:0;font-size:15px}
+.tip{font-size:13px;color:var(--muted);margin-top:6px!important}
+b.tap{color:var(--hl)}
+/* celular dibujado */
+.cel{width:150px;height:290px;border:6px solid #2E2218;border-radius:26px;background:#fff;position:relative;overflow:hidden;margin:0 auto;box-shadow:0 6px 18px rgba(46,34,24,.18)}
+.cel .bar{position:absolute;left:0;right:0;height:34px;background:#F1ECE4;display:flex;align-items:center;justify-content:space-around;font-size:15px;color:#555}
+.cel .top{top:0}.cel .bot{bottom:0}
+.cel .url{position:absolute;left:10px;right:10px;height:22px;background:#E5DED3;border-radius:8px;font-size:8px;color:#666;display:flex;align-items:center;justify-content:center}
+.cel .pg{position:absolute;left:12px;right:12px;top:58px}
+.cel .pg i{display:block;height:8px;background:#EFE6D8;border-radius:4px;margin:0 0 7px}
+.cel .pg i:first-child{height:18px;width:70%;background:var(--accent);opacity:.6}
+.ring{position:absolute;width:34px;height:34px;border:3px solid var(--hl);border-radius:50%;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.55}}
+.menu{position:absolute;left:8px;right:8px;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);font-size:9.5px;overflow:hidden}
+.menu div{padding:7px 9px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
+.menu div.hl{background:#FDE8E2;color:var(--hl);font-weight:700;outline:2px solid var(--hl);outline-offset:-2px}
+.dlg{position:absolute;left:10px;right:10px;top:95px;background:#fff;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.25);padding:10px;font-size:9.5px;text-align:center}
+.dlg .ico{width:34px;height:34px;border-radius:9px;background:var(--brand);color:var(--crema);font:700 12px "Crimson Pro";display:flex;align-items:center;justify-content:center;margin:0 auto 6px}
+.dlg .bt{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:6px;color:var(--hl);font-weight:700;outline:2px solid var(--hl)}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#C9B49A,#82552E);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 12px;align-content:start}
+.home span{aspect-ratio:1;border-radius:9px;background:rgba(255,255,255,.35)}
+.home span.app{background:var(--crema);color:var(--brand);font:700 9px "Crimson Pro";display:flex;align-items:center;justify-content:center;outline:3px solid var(--hl)}
+.fin{background:var(--brand);color:var(--crema);border-radius:16px;padding:18px;margin-top:20px}
+.fin h3{font-family:"Crimson Pro",serif;font-size:21px;margin:0 0 6px}
+.fin a{color:var(--crema)}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+.acciones a,.acciones button{font:600 14px "Open Sans";padding:10px 18px;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand);text-decoration:none;cursor:pointer}
+@media (max-width:520px){.paso{grid-template-columns:1fr}.cel{margin-top:6px}}
+@media print{.tabs,.acciones{display:none}.guia[hidden]{display:block}.guia{break-before:page}.guia:first-of-type{break-before:auto}.ring{animation:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">AT WORK · Instructivo</span>
+  <h1>Instala la app de AT WORK en tu celular</h1>
+  <p class="intro">Te toma un minuto. Así la app queda en tu pantalla de inicio, como cualquier otra, y la abres con un toque. En cada paso, el círculo rojo te muestra dónde tocar.</p>
+
+  <div class="tabs"><button type="button" data-g="ios">Tengo iPhone</button><button type="button" data-g="android">Tengo Android</button></div>
+
+  <section class="guia" id="ios">
+    <div class="paso"><div><h2><span class="num">1</span>Abre la app en Safari</h2>
+      <p>Entra a <b>app.breakingbarriers.site/app</b> desde <b>Safari</b> (el navegador de la brújula). Inicia sesión con tu mail y tu contraseña.</p>
+      <p class="tip">Tiene que ser Safari: desde Chrome o desde el link de WhatsApp no aparece la opción.</p></div>
+      <div class="cel"><div class="bar top"></div><div class="url" style="top:6px">app.breakingbarriers.site</div><div class="pg"><i></i><i></i><i></i><i></i><i></i></div><div class="bar bot">‹ › <span>⬆︎</span> ▢ ···</div></div></div>
+
+    <div class="paso"><div><h2><span class="num">2</span>Toca el botón compartir</h2>
+      <p>Es el <b class="tap">cuadrado con una flecha hacia arriba ⬆︎</b>, en la barra de abajo.</p>
+      <p class="tip">¿No lo ves? Toca primero los tres puntitos <b>···</b> abajo a la derecha y después <b>Compartir</b>. Si la barra está escondida, toca abajo de la pantalla para que aparezca.</p></div>
+      <div class="cel"><div class="bar top"></div><div class="url" style="top:6px">app.breakingbarriers.site</div><div class="pg"><i></i><i></i><i></i><i></i><i></i></div><div class="bar bot">‹ › <span>⬆︎</span> ▢ ···</div><div class="ring" style="left:50px;bottom:0"></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">3</span>Elige «Agregar a inicio»</h2>
+      <p>Se abre un menú. Desliza hacia abajo hasta ver <b class="tap">Agregar a inicio</b> (con un cuadrado y un +) y tócalo.</p>
+      <p class="tip">En algunos iPhone se llama «Agregar a pantalla de inicio».</p></div>
+      <div class="cel"><div class="bar top"></div><div class="menu" style="bottom:8px"><div>Copiar <span>⧉</span></div><div>Agregar a favoritos <span>☆</span></div><div class="hl">Agregar a inicio <span>⊞</span></div><div>Buscar en la página <span>⌕</span></div></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">4</span>Toca «Agregar»</h2>
+      <p>Verás el ícono de AT WORK. Toca <b class="tap">Agregar</b> arriba a la derecha.</p></div>
+      <div class="cel"><div class="bar top" style="justify-content:space-between;padding:0 10px;font-size:9px"><span>Cancelar</span><span style="color:var(--hl);font-weight:700;outline:2px solid var(--hl);padding:2px 5px;border-radius:5px">Agregar</span></div><div class="dlg"><div class="ico">AT</div>AT WORK<br><span style="color:#999">app.breakingbarriers.site</span></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">5</span>¡Listo! Ábrela desde tu inicio</h2>
+      <p>La app de AT WORK ya está en tu pantalla de inicio. Desde ahora entra siempre por ahí.</p></div>
+      <div class="cel"><div class="home"><span></span><span></span><span></span><span></span><span></span><span class="app">AT WORK</span><span></span><span></span></div></div></div>
+  </section>
+
+  <section class="guia" id="android" hidden>
+    <div class="paso"><div><h2><span class="num">1</span>Abre la app en Chrome</h2>
+      <p>Entra a <b>app.breakingbarriers.site/app</b> desde <b>Chrome</b>. Inicia sesión con tu mail y tu contraseña.</p>
+      <p class="tip">Si abriste el link desde WhatsApp, toca los tres puntitos y elige «Abrir en Chrome».</p></div>
+      <div class="cel"><div class="bar top" style="justify-content:flex-end;padding-right:8px">⋮</div><div class="url" style="top:6px;right:28px">app.breakingbarriers.site</div><div class="pg"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">2</span>Toca los tres puntitos</h2>
+      <p>Están <b class="tap">arriba a la derecha ⋮</b>, al lado de la dirección.</p></div>
+      <div class="cel"><div class="bar top" style="justify-content:flex-end;padding-right:8px">⋮</div><div class="url" style="top:6px;right:28px">app.breakingbarriers.site</div><div class="pg"><i></i><i></i><i></i><i></i><i></i></div><div class="ring" style="right:-4px;top:0"></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">3</span>Elige «Instalar app»</h2>
+      <p>En el menú, toca <b class="tap">Instalar app</b>.</p>
+      <p class="tip">Si no aparece, toca «Agregar a la pantalla principal»: hace lo mismo.</p></div>
+      <div class="cel"><div class="bar top"></div><div class="menu" style="top:30px;left:30px"><div>Nueva pestaña</div><div>Historial</div><div>Descargas</div><div class="hl">Instalar app</div><div>Compartir…</div></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">4</span>Confirma con «Instalar»</h2>
+      <p>Aparece un cuadro con el ícono de AT WORK. Toca <b class="tap">Instalar</b>.</p></div>
+      <div class="cel"><div class="bar top"></div><div class="dlg"><div class="ico">AT</div>¿Instalar app?<br><b>AT WORK</b><br><span class="bt">Instalar</span></div></div></div>
+
+    <div class="paso"><div><h2><span class="num">5</span>¡Listo! Ábrela desde tu inicio</h2>
+      <p>La app de AT WORK ya está con tus otras apps. Desde ahora entra siempre por ahí.</p></div>
+      <div class="cel"><div class="home"><span></span><span></span><span></span><span></span><span></span><span class="app">AT WORK</span><span></span><span></span></div></div></div>
+  </section>
+
+  <div class="fin"><h3>¿En la compu?</h3><p>Abre <a href="https://app.breakingbarriers.site/app">app.breakingbarriers.site/app</a> y guárdala en favoritos (Ctrl + D en Windows, Cmd + D en Mac). Si no te sale la instalación, escríbele a Flor por WhatsApp y te ayuda.</p></div>
+
+  <div class="acciones"><a href="./#empieza">← Volver a la app</a><button type="button" onclick="print()">Descargar en PDF</button></div>
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tabs button');
+  function ver(g) { tabs.forEach((b) => b.classList.toggle('on', b.dataset.g === g)); document.querySelectorAll('.guia').forEach((s) => (s.hidden = s.id !== g)); }
+  tabs.forEach((b) => (b.onclick = () => ver(b.dataset.g)));
+  ver(/android/i.test(navigator.userAgent) ? 'android' : 'ios');
+</script>
+</body>
+</html>

@@ -2404,7 +2404,7 @@ ${contenidoApp(hoyI, lun)}
   <div class="row"><a class="btn" href="#semana">Ir a Mi semana</a><button class="btn ghost" type="button" data-ask="¿Qué me toca hacer esta semana?">Preguntarle a Flor AI qué me toca</button></div></section>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>` : `<div class="head"><div><span class="eyebrow">Tu primera semana · ${esc(o.nombre)}</span><h1>Empieza acá</h1></div><span class="pill" id="onbCount"></span></div>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>
-<p class="note small"><b>Instálala en tu celular:</b> en iPhone, abre esta página en Safari, toca compartir y elige «Agregar a inicio». En Android, en Chrome, toca los tres puntitos y «Instalar app». En la compu, guárdala en favoritos.</p>
+<p class="note small"><b>Instálala en tu celular:</b> en iPhone, abre esta página en Safari, toca compartir y elige «Agregar a inicio». En Android, en Chrome, toca los tres puntitos y «Instalar app». En la compu, guárdala en favoritos. <a href="instalar.html" target="_blank" rel="noopener">Ver el instructivo paso a paso, con imágenes</a></p>
 <section class="card feature"><span class="eyebrow">Bienvenida a AT WORK</span>
   <h2>Todo lo que necesitas para empezar está en esta página</h2>
   <p class="muted">Tómate el onboarding con calma: entender cómo funciona todo lleva una o dos semanas, y es normal.</p>
@@ -2438,6 +2438,7 @@ ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
 </section>
 ${listo ? `<section class="card"><h3>Instálala en tu celular</h3>
   <p class="small"><b>iPhone:</b> abre esta página en Safari, toca compartir y elige “Agregar a inicio”. <b>Android:</b> en Chrome, toca los tres puntitos y “Instalar app”. <b>Compu:</b> guárdala en favoritos.</p>
+  <a class="btn ghost sm" href="instalar.html" target="_blank" rel="noopener">Ver el instructivo paso a paso</a>
 </section>` : ''}`;
     },
     mount() {
