@@ -167,7 +167,7 @@
     f.onsubmit = async (e) => {
       e.preventDefault(); const b = $('button[type=submit]', f); b.disabled = true;
       try { await DB.login($('#em').value.trim(), $('#pw').value); await DB.sesion(); entrar(); }
-      catch (er) { $('#msg').innerHTML = '<span class="err-text">' + (/invalid/i.test(er.message) ? 'Mail o contraseña incorrectos.' : esc(er.message)) + '</span>'; b.disabled = false; }
+      catch (er) { $('#msg').innerHTML = '<span class="err-text">' + (/banned/i.test(er.message) ? 'Tu acceso a AT WORK terminó. Si crees que es un error, escríbele a Flor.' : /invalid/i.test(er.message) ? 'Mail o contraseña incorrectos.' : esc(er.message)) + '</span>'; b.disabled = false; }
     };
   }
 
@@ -197,6 +197,12 @@
     }
     st.programa = st.programa || {};
     st.admin = st.perfil.rol === 'admin';
+    // Dada de baja (Flor, 09/12): aunque tenga la sesión abierta, ya no entra.
+    if (!st.admin && !DB.demo && st.perfil.activa === false) {
+      root.innerHTML = '<div class="auth"><div class="card"><h2>Tu acceso a AT WORK terminó</h2><p class="muted">Gracias por todo el camino que hiciste. Si crees que es un error, escríbele a Flor.</p><button class="btn" id="out">Salir</button></div></div>';
+      $('#out').onclick = () => DB.logout();
+      return;
+    }
     shell();
     // Alumna que todavía no terminó el onboarding: entra a Empieza aquí. Cuando lo termina (y le avisa a Flor), entra a Mi semana (Flor, 09/12).
     if (!location.hash || /access_token|type=/.test(location.hash)) location.replace('#' + (esFlor() ? 'inicio' : (st.admin && !DB.demo) || onbHecho() ? 'semana' : 'empieza'));
@@ -1451,11 +1457,11 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
 
   // ---------- Mis coaches (skills para instalar en Claude) ----------
   const SKILLS = [
-    ['Flor English Coach', 'Para practicar inglés en general, no solo del trabajo: una lección del día hecha a tu medida, gramática que todavía te falta pulir, vocabulario y frases del Clarity Bank, shadowing y pronunciación, role plays de cualquier tema y un coaching para tus bloqueos con el idioma.', 'flor-english-coach.zip', 'Your Daily Barrier Lesson 🚀 (o «quiero repasar el present perfect»).', 'Inglés general'],
-    ['Role Play', 'Ensaya tu reunión, presentación o entrevista antes de que pase. Hace de la otra persona y no te corrige durante la escena.', 'at-work-role-play.zip', 'Quiero practicar mi update del lunes con mi jefa.', 'Coach'],
-    ['Narrative Flow', 'Corrige la gramática de tu mail, mensaje o transcript. Tú encuentras tus errores, uno por uno.', 'at-work-narrative-flow.zip', 'Pega tu mail o tu reporte.', 'Coach'],
-    ['Color Method', 'Haz que lo que dices y escribes suene más profesional, con las expresiones de tu trabajo.', 'at-work-color-method.zip', 'Pega tu texto o el transcript de tu reunión.', 'Coach'],
-    ['Interview Me · Career Coach', 'Si estás preparando entrevistas: analiza el aviso, arma tus respuestas STAR, revisa tu CV y tu LinkedIn.', 'career-coach-pro.zip', 'Pega el aviso del puesto y tu CV.', 'Opcional']
+    ['Flor English Coach', 'Para practicar inglés en general, no solo del trabajo: una lección del día hecha a tu medida, gramática que todavía te falta pulir, vocabulario y frases del Clarity Bank, shadowing y pronunciación, role plays de cualquier tema y un coaching para tus bloqueos con el idioma.', 'flor-english-coach.zip', 'Your Daily Barrier Lesson 🚀 (o «quiero repasar el present perfect»).', 'Inglés general', 'Practica inglés en general, cada día.'],
+    ['Role Play', 'Ensaya tu reunión, presentación o entrevista antes de que pase. Hace de la otra persona y no te corrige durante la escena.', 'at-work-role-play.zip', 'Quiero practicar mi update del lunes con mi jefa.', 'Coach', 'Ensaya tus reuniones y presentaciones.'],
+    ['Narrative Flow', 'Corrige la gramática de tu mail, mensaje o transcript. Tú encuentras tus errores, uno por uno.', 'at-work-narrative-flow.zip', 'Pega tu mail o tu reporte.', 'Coach', 'Revisa la gramática de lo que escribes.'],
+    ['Color Method', 'Haz que lo que dices y escribes suene más profesional, con las expresiones de tu trabajo.', 'at-work-color-method.zip', 'Pega tu texto o el transcript de tu reunión.', 'Coach', 'Que lo que dices suene más profesional.'],
+    ['Interview Me · Career Coach', 'Si estás preparando entrevistas: analiza el aviso, arma tus respuestas STAR, revisa tu CV y tu LinkedIn.', 'career-coach-pro.zip', 'Pega el aviso del puesto y tu CV.', 'Opcional', 'Solo si preparas entrevistas.']
   ];
   // Versión ChatGPT (plugins) de los 3 coaches, para quien prefiere ChatGPT en vez de Claude (Flor, 17/11).
   const SKILLS_GPT = [
@@ -1466,22 +1472,12 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
   V.coaches = {
     html() {
       return `<div class="head"><div><span class="eyebrow">Tu práctica entre clases</span><h1>Mis coaches</h1></div></div>
-<p class="muted intro">Adentro de esta app te guía Flor AI. Para practicar sola entre sesiones, con situaciones reales de tu trabajo, instalas los coaches en tu propio Claude: una sola vez y unos 10 minutos desde la computadora. Se usan desde el Módulo 1.</p>
-<section class="card feature"><span class="eyebrow">Guía paso a paso</span><h2>Te guío para instalar y usar tus coaches</h2><p class="muted">Con imágenes de cada pantalla: cómo descargarlos, cómo instalarlos en Claude, cómo probar que funcionan y para qué sirve cada uno.</p><div class="row"><a class="btn" href="coaches-instructivo.html" target="_blank" rel="noopener">Abrir la guía paso a paso</a></div></section>
-<section class="card"><h3>1 · Descarga tus skills</h3><p class="muted small">Son 5. Las 4 primeras son para todas; Interview Me, solo si preparas entrevistas. <b>No descomprimas</b> los archivos .zip.</p>
-  <div class="skills">${SKILLS.map(([n, d, zip, , tag]) => `<div class="skill"><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><a class="btn ghost sm" href="${COACHES_URL}${zip}" download>↓ Descargar</a></div>`).join('')}</div>
+<p class="muted intro">Tus coaches viven en tu Claude: los instalas una sola vez y practicas con ellos tus situaciones reales del trabajo, entre clase y clase. Son 3 pasos.</p>
+<section class="card feature"><span class="eyebrow">1 · Te guío paso a paso, con imágenes</span><h2>Te guío para instalar y usar tus coaches</h2><p class="muted">Cada pantalla y dónde tocar, en español o en inglés según tengas Claude. Al final pruebas que funcionan y ves para qué sirve cada uno. Unos 10 minutos, desde la computadora.</p><div class="row"><a class="btn" href="coaches-instructivo.html" target="_blank" rel="noopener">Abrir la guía paso a paso</a></div></section>
+<section class="card"><span class="eyebrow">2 · Descárgalos aquí</span><h3>Tus coaches</h3><p class="muted small">Toca «Descargar» en cada uno. <b>No los abras ni los descomprimas</b>: se guardan como .zip en tu carpeta de Descargas y así se suben a Claude.</p>
+  <div class="skills">${SKILLS.map(([n, , zip, , tag, corta]) => `<div class="skill"><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><span class="small muted">${esc(corta)}</span><a class="btn ghost sm" href="${COACHES_URL}${zip}" download>↓ Descargar</a></div>`).join('')}</div>
 </section>
-<section class="card"><h3>2 · Instálalos en Claude</h3><p class="small"><a class="btn ghost sm" href="coaches-instructivo.html" target="_blank" rel="noopener">Guía paso a paso: cómo instalarlos</a></p><ol class="pasos">
-  <li>Entra a <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> con tu cuenta (o créala con tu mail).</li>
-  <li>Ve a <b>Settings › Capabilities</b> y activa <b>Code execution and file creation</b> (en algunas versiones: <b>Create and edit files</b>). Sin esto, los coaches no funcionan.</li>
-  <li>Ve a <b>Customize › Skills</b> (en las versiones nuevas: <b>Plugins</b>).</li>
-  <li>Toca <b>+</b>, luego <b>Create skill</b> y después <b>Upload a skill</b>.</li>
-  <li>Elige uno de los .zip que descargaste. Repite con cada skill.</li>
-</ol><p class="note small">✓ Ya está listo si abres un chat nuevo, escribes <b>/</b> y ves tus coaches en la lista. Desde ahí también funcionan en el celular.</p></section>
-<section class="card"><h3>3 · Úsalos</h3><p class="small">Abre un chat nuevo en Claude, escribe <b>/</b> y elige tu coach. Después cuéntale qué traes. Así arranca cada uno:</p>
-  <ul class="dates">${SKILLS.map(([n, , , f]) => `<li><b>${n}</b><span>${esc(f)}</span></li>`).join('')}</ul>
-  <p class="muted small">Para cambiar de coach no necesitas otro chat: escribe “pasemos a Role Play”, “pasemos a Narrative Flow” o “pasemos a Color Method”.</p></section>
-<section class="card feature" id="coaches-ok"><span class="eyebrow">4 · Avísale a Flor AI</span>
+<section class="card" id="coaches-ok"><span class="eyebrow">3 · Avísale a Flor AI</span>
   ${st.perfil.coaches_instalados
     ? `<h3>Ya instalaste tus coaches ✓</h3><p class="muted small">Flor AI ya lo sabe: cuando te mande a practicar, te dice qué coach abrir y qué pegarle.</p><div class="row"><button type="button" class="linkbtn small" id="coaches-no">Todavía no los tengo</button></div>`
     : `<h3>¿Ya los instalaste?</h3><p class="small">Cuando hayas instalado tus coaches y los veas al escribir <b>/</b> en Claude, toca este botón. Así Flor AI sabe que los tienes y te guía para practicar con ellos.</p><div class="row"><button type="button" class="btn" id="coaches-si">Ya instalé mis coaches</button></div>`}
@@ -3894,7 +3890,10 @@ ${cuerpo}`;
     <div class="field"><label for="f-audio_inicio">Audio de punto de partida</label><input id="f-audio_inicio" type="date" value="${v('audio_inicio')}"></div>
   </div>
   <div class="field"><label for="f-drive_url">Link a su carpeta de Drive</label><input id="f-drive_url" type="url" value="${v('drive_url')}" placeholder="https://drive.google.com/…"></div>
-  <label class="row small"><input type="checkbox" id="f-activa" ${a.activa !== false ? 'checked' : ''}> Alumna activa</label>
+  <input type="checkbox" id="f-activa" hidden ${a.activa !== false ? 'checked' : ''}>
+  <div class="note small" style="margin:6px 0">${a.activa !== false
+    ? `<b>Alumna activa.</b> Si terminó o se dio de baja: <button type="button" class="btn ghost sm" id="f-baja" data-mail="${esc(a.email || '')}">Dar de baja</button> <span class="muted">(deja de entrar a la app y pierde la comunidad de goSkalo; su carpeta de Drive no se toca)</span>`
+    : `<b>Dada de baja:</b> no puede entrar a la app ni a la comunidad. <button type="button" class="btn ghost sm" id="f-reactivar" data-mail="${esc(a.email || '')}">Reactivarla</button>`}</div>
   <div class="row"><button class="btn" type="submit">Guardar cambios</button><span class="muted small">Onboarding: ${(a.onboarding || []).length} de ${onbDe(a).checklist.length}</span></div>
 </form>
 <section class="card">
@@ -4009,6 +4008,13 @@ ${cuerpo}`;
         } catch (er) { btn.disabled = false; btn.textContent = 'Llevar a mi Bandeja'; }
       };
       $$('.cl').forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+      // Baja / reactivar (Flor, 09/12): app bloqueada + comunidad de goSkalo, en un toque.
+      [['#f-baja', false], ['#f-reactivar', true]].forEach(([sel, re]) => { const b = $(sel); if (!b) return; b.onclick = async () => {
+        if (!re && !confirm('¿Dar de baja a esta alumna? Deja de entrar a la app y pierde la comunidad de goSkalo. Se puede reactivar después.')) return;
+        b.disabled = true;
+        try { const r = await intentar(() => DB.darDeBaja(b.dataset.mail, re)); toast(`${re ? 'Reactivada' : 'Dada de baja'} · app: ${r.app || '?'} · goSkalo: ${r.goskalo === 'ok' ? 'ok' : r.goskalo === 'sin_configurar' ? 'falta conectar' : 'error'}`); ruta(); }
+        catch (er) { b.disabled = false; }
+      }; });
       $('#aform').onsubmit = async (e) => {
         e.preventDefault();
         const g = (k) => $('#f-' + k).value.trim();

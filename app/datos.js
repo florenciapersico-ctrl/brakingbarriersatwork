@@ -124,6 +124,12 @@
       // ---- admin (Flor) ----
       async alumnas() { return ok(await sb.from('perfiles').select('*').order('nombre')); },
       async actualizarPerfil(id, c) { ok(await sb.from('perfiles').update(c).eq('id', id)); },
+      // Baja (Flor, 09/12): bloquea la app y le quita la comunidad de goSkalo. «reactivar» lo deshace.
+      async darDeBaja(email, reactivar) {
+        const r = await llamar({ modo: reactivar ? 'reactivar' : 'baja', email });
+        if (!r.ok) throw new Error(await errorDe(r));
+        return r.json().catch(() => ({}));
+      },
       async invitar(email, nombre, password, drive_url, extra) {
         const r = await llamar({ modo: 'invitar', email, nombre, password, drive_url: drive_url || '', redirect: location.origin + location.pathname, ...(extra || {}) });
         if (!r.ok) throw new Error(await errorDe(r));
