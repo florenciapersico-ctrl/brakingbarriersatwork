@@ -1125,35 +1125,37 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   // (Work · English · Me), lo de AT WORK de hoy y el cierre del día. Se baja en PDF o se manda por mail.
   // Se guarda en mi_dia (migración 20), una fila por día, privada de cada alumna.
   const MD_DIAS = ['dom', 'lun', 'mar', 'mi[eé]', 'jue', 'vie', 's[aá]b'];
-  const mdVacio = () => ({ energia: 0, quien: '', gracias: ['', '', ''], momento: '', frase: '', prioridades: [{ t: '', h: false }, { t: '', h: false }, { t: '', h: false }], identidad: '', dicha: false, hecho: false, minima: false, win: '', ingles: '', manana: '', compromisos: '', journal: '' });
+  const mdVacio = () => ({ energia: 0, quien: '', gracias: ['', '', ''], momento: '', frase: '', prioridades: [{ t: '', h: false }, { t: '', h: false }, { t: '', h: false }], identidad: '', dicha: false, hecho: false, minima: false, win: '', ingles: '', manana: '', compromisos: '', journal: '', jReal: '', jNuevo: '' });
   const mdNorm = (d) => { const x = Object.assign(mdVacio(), d || {}); x.gracias = [0, 1, 2].map((i) => (x.gracias || [])[i] || ''); x.prioridades = [0, 1, 2].map((i) => Object.assign({ t: '', h: false }, (x.prioridades || [])[i])); return x; };
   const MD_ID = "I'm a professional who speaks up in English, even when it isn't perfect.";
   const MD_EJES = [['Priority 1', 'For your work: the one thing that matters most today'], ['Priority 2', 'For your energy: sleep, movement, a real lunch…'], ['Priority 3', 'For you: something personal that makes you feel good']];
   // Primer de la mañana (Flor, 09/12): el priming de Tony Robbins, guiado.
   const MD_PRIMER = 'https://www.youtube.com/watch?v=faTGTgid8Uc';
-  // Prompts de journaling: cazar la narrativa limitante y cambiarla por un pensamiento que empodera. Uno por día.
+  // Journaling (Flor, 09/12): el método de «Catch it, check it, change it» de la terapia cognitiva (el registro de pensamientos),
+  // con las preguntas de The Work de Byron Katie y la autocompasión de Kristin Neff. Cada día, además, una pregunta para inspirarse
+  // (Five Minute Journal, mentalidad de crecimiento de Carol Dweck, The Artist's Way…), pensada para mujeres profesionales.
   const MD_JOURNAL = [
-    'What story am I telling myself about my English today? Write it down. Now rewrite it as a sentence that helps you act.',
-    'Finish this sentence: "I can\'t speak up in that meeting because…". Then ask: is that 100% true? What would a braver version of you say?',
-    'When was the last time your English was good enough to get the job done? What does that tell you about today?',
-    'What would you do today if you weren\'t afraid of making mistakes in English?',
-    'Write the thought that stops you before you speak. Then write what you would tell a colleague who had that same thought.',
-    '"I sound less smart in English." Where does that belief come from? Write a new belief you want to practice this week.',
-    'What did you avoid this week because of your English? What is one small step to face it today?',
-    'Describe the professional you are becoming. How does she prepare, speak and react in a meeting?',
-    'What mistake are you most afraid of making today? What is the worst that could really happen, and how would you handle it?',
-    'Which comparison is making you feel small (a colleague, a native speaker)? Write what you bring that they don\'t.',
-    'Write one thing you did well in English recently. Why did it work? How can you repeat it today?',
-    'If perfection weren\'t the goal, what would be? Write your goal for today in one sentence.',
-    'What does "being clear" mean for you, beyond grammar? Write how you want people to feel when you speak.',
-    'Which limiting thought showed up yesterday? Catch it, name it, and write its empowering version.'];
+    'What is the story I keep telling myself about my English at work?',
+    'What would I do today if I trusted myself a little more?',
+    'Which situation this week am I dreading? What exactly am I afraid people will think?',
+    'Where am I holding back my ideas, and what is it costing me?',
+    'What would I tell a friend who felt exactly like I feel today?',
+    'What am I proud of that nobody noticed this week?',
+    'Which "I can\'t" can I change into "I can\'t yet"?',
+    'Who do I compare myself to at work? What do I bring that she doesn\'t?',
+    'What would "good enough" look like today, instead of perfect?',
+    'What did I learn from the last time something went wrong in English?',
+    'How do I want to feel when I close my laptop today? What will help me get there?',
+    'What belief about myself would I like to leave behind this year?',
+    'When did I last feel confident speaking up? What was different that day?',
+    'What is one boundary I need to set at work, and how would I say it?'];
   const mdJournalHoy = (iso) => MD_JOURNAL[Math.floor(new Date(iso + 'T12:00:00').getTime() / 864e5) % MD_JOURNAL.length];
   const mdPaso = (d, k) => ({
     checkin: !!d.energia && !!d.quien.trim(),
     gracias: d.gracias.some((g) => g.trim()),
     prioridades: d.prioridades.every((p) => p.t.trim()),
     compromisos: !!d.compromisos.trim(),
-    journal: !!d.journal.trim(),
+    journal: !!(d.journal.trim() || d.jNuevo.trim()),
   })[k];
   const MD_PASOS = ['checkin', 'gracias', 'prioridades', 'compromisos'];
   const mdCompleto = (d) => MD_PASOS.every((k) => mdPaso(d, k));
@@ -1176,7 +1178,9 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
     const pr = d.prioridades.map((p, i) => [p, MD_EJES[i][0]]).filter(([p]) => p.t.trim());
     if (pr.length) L.push('', 'My 3 priorities:', ...pr.map(([p, e]) => `[${p.h ? 'x' : ' '}] ${e}: ${p.t}`));
     if (d.compromisos) L.push('', 'My English commitments this week: ' + d.compromisos);
-    if (d.journal) L.push('', 'Journal: ' + d.journal);
+    if (d.journal) L.push('', 'The thought I caught: ' + d.journal);
+    if (d.jReal) L.push('Checking it: ' + d.jReal);
+    if (d.jNuevo) L.push('My new thought: ' + d.jNuevo);
     if (d.dicha) L.push('', d.identidad || MD_ID);
     if (d.win || d.ingles || d.manana) L.push('', 'END OF DAY');
     if (d.win) L.push("Today's win: " + d.win);
@@ -1213,7 +1217,9 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   ${d.gracias.some((g) => g.trim()) ? `<p class="small"><b>Grateful for:</b> ${d.gracias.filter((g) => g.trim()).map(esc).join(' · ')}</p>` : ''}
   ${d.momento ? `<p class="small"><b>English moment:</b> ${esc(d.momento)}${d.frase ? ` · <i>"${esc(d.frase)}"</i>` : ''}</p>` : ''}
   ${pr.length ? `<ul class="small reg-acc">${pr.map(([p, e]) => `<li>${p.h ? '✅' : '⬜'} <b>${e}:</b> ${esc(p.t)}</li>`).join('')}</ul>` : ''}
-  ${d.journal ? `<p class="small"><b>Journal:</b> ${esc(d.journal)}</p>` : ''}
+  ${d.journal ? `<p class="small"><b>The thought I caught:</b> ${esc(d.journal)}</p>` : ''}
+  ${d.jReal ? `<p class="small"><b>Checking it:</b> ${esc(d.jReal)}</p>` : ''}
+  ${d.jNuevo ? `<p class="small"><b>✨ My new thought:</b> ${esc(d.jNuevo)}</p>` : ''}
   ${d.compromisos.trim() ? `<p class="small"><b>English commitments:</b> ${esc(d.compromisos)}</p>` : ''}
   ${d.win.trim() ? `<p class="small"><b>🏆 Win:</b> ${esc(d.win)}</p>` : ''}
   ${d.ingles.trim() ? `<p class="small"><b>English that worked:</b> ${esc(d.ingles)}</p>` : ''}
@@ -1268,7 +1274,15 @@ ${pasados.length ? pasados.map((f) => { const x = G[f], gg = x.g || {}, rr = x.r
   <div class="rit-p${on('gracias')}" data-paso="gracias"><h3>2 · Gratitude</h3><p class="muted small">Up to three things you're grateful for today. Small is fine.</p>${d.gracias.map((g, i) => ta(`data-mdg="${i}"`, g, "I'm grateful for…", 1, 'Gratitude ' + (i + 1))).join('')}</div>
   <div class="rit-p${on('prioridades')}" data-paso="prioridades"><h3>3 · My 3 priorities</h3><p class="muted small">One for your work, one for your energy and one for you. Tick them during the day.</p>${prio}</div>
   <div class="rit-p${on('compromisos')}" data-paso="compromisos"><h3>4 · My English commitments this week</h3><p class="muted small">What will you do to train your English this week? Write it on Monday and come back to it every day.</p>${ta('id="md-comp"', d.compromisos, 'Two Role Plays before my Thursday meeting, my Weekly report on Monday…', 2, 'My English commitments this week')}</div>
-  <div class="rit-p${on('journal')}" data-paso="journal"><h3>5 · Your journal prompt <span class="muted small">(optional)</span></h3><p class="small"><i>${esc(mdJournalHoy(hoyI))}</i></p>${ta('id="md-jou"', d.journal, 'Write freely, in English or Spanish…', 3, 'Your journal')}</div>
+  <div class="rit-p${on('journal')}" data-paso="journal"><h3>5 · Your mindset journal <span class="muted small">(optional · 3 minutes)</span></h3>
+    <p class="muted small">Catch the thought that holds you back, check it, and change it. Write in English or Spanish.</p>
+    <p class="small"><b>1 · Catch it.</b> What are you thinking about yourself and your work today?</p>
+    <p class="small muted" style="margin-top:-4px">💭 Not sure? Today's question: <i>${esc(mdJournalHoy(hoyI))}</i></p>
+    ${ta('id="md-jou"', d.journal, 'Today I feel that my English is not good enough to…', 2, 'What are you thinking about yourself today?')}
+    <p class="small"><b>2 · Check it.</b> Is it 100% true? What evidence do you have against it? What would you tell a friend who thought this?</p>
+    ${ta('id="md-jre"', d.jReal, 'Not really. Last week I explained the delay and my manager understood me…', 2, 'Is it 100% true?')}
+    <p class="small"><b>3 · Change it.</b> Rewrite it as a thought that is true and helps you act today.</p>
+    ${ta('id="md-jnu"', d.jNuevo, 'My English is good enough to share my ideas, and every meeting makes it better.', 2, 'Your new thought')}</div>
   <div class="row between rit-pie"><span class="muted small" id="md-est"></span><button type="button" class="btn" id="md-ok"${mdCompleto(d) ? '' : ' disabled'}>Ready for my day ✓</button></div>
   <p class="small rit-min">Busy morning? With your energy and your first priority, <button type="button" class="linkbtn small" id="md-min"${mdMinimo(d) ? '' : ' disabled'}>do the 1-minute version (it counts)</button></p>
 </section>`;
@@ -1318,6 +1332,8 @@ ${ritual}${atw}${cierre}${mdLogHTML(dias, hoyI)}`;
       on('[data-mdph]', 'change', (el) => cambio((x) => { x.prioridades[+el.dataset.mdph].h = el.checked; el.closest('.rit-acc').classList.toggle('on', el.checked); }));
       on('#md-comp', 'input', (el) => cambio((x) => { x.compromisos = el.value; }));
       on('#md-jou', 'input', (el) => cambio((x) => { x.journal = el.value; }));
+      on('#md-jre', 'input', (el) => cambio((x) => { x.jReal = el.value; }));
+      on('#md-jnu', 'input', (el) => cambio((x) => { x.jNuevo = el.value; }));
       on('#md-id', 'input', (el) => cambio((x) => { x.identidad = el.value; }));
       on('#md-dicha', 'change', (el) => cambio((x) => { x.dicha = el.checked; if (!x.identidad.trim()) x.identidad = ($('#md-id') || {}).value || MD_ID; }));
       on('#md-win', 'input', (el) => cambio((x) => { x.win = el.value; }));
