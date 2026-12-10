@@ -1473,7 +1473,7 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
 <section class="card"><h3>1 · Descarga tus skills</h3><p class="muted small">Son 5. Las 4 primeras son para todas; Interview Me, solo si preparas entrevistas. <b>No descomprimas</b> los archivos .zip.</p>
   <div class="skills">${SKILLS.map(([n, d, zip, , tag]) => `<div class="skill"><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><a class="btn ghost sm" href="${COACHES_URL}${zip}" download>↓ Descargar</a></div>`).join('')}</div>
 </section>
-<section class="card"><h3>2 · Instálalos en Claude</h3><ol class="pasos">
+<section class="card"><h3>2 · Instálalos en Claude</h3><p class="small"><a class="btn ghost sm" href="coaches-instructivo.html" target="_blank" rel="noopener">Ver el instructivo paso a paso, con imágenes</a></p><ol class="pasos">
   <li>Entra a <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> con tu cuenta (o créala con tu mail).</li>
   <li>Ve a <b>Settings › Capabilities</b> y activa <b>Code execution and file creation</b> (en algunas versiones: <b>Create and edit files</b>). Sin esto, los coaches no funcionan.</li>
   <li>Ve a <b>Customize › Skills</b> (en las versiones nuevas: <b>Plugins</b>).</li>
