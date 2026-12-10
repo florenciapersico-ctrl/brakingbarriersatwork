@@ -43,6 +43,10 @@ code{background:#F3EBDD;padding:1px 6px;border-radius:5px;font-size:14px}
 .bub{background:#fff;border:1px solid #E6DED0;border-radius:8px;padding:6px 8px;margin-bottom:6px;max-width:85%}
 .bub.yo{margin-left:auto;background:#F3EBDD}
 .ok{background:#EEF3E8;border:1px solid #CFE0BF;border-radius:12px;padding:12px 16px;font-size:14px}
+.idioma{background:#fff;border:2px solid var(--accent);border-radius:16px;padding:14px 16px;margin:0 0 10px}
+.tabs{display:flex;gap:8px;margin:8px 0 4px}
+.tabs button{flex:1;border:2px solid var(--brand);background:#fff;color:var(--brand);font:600 15px "Open Sans";padding:11px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:var(--brand);color:var(--crema)}
 .acciones{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
 .acciones a,.acciones button{font:600 14px "Open Sans";padding:10px 18px;border-radius:999px;border:2px solid var(--brand);background:#fff;color:var(--brand);text-decoration:none;cursor:pointer}
 @media (max-width:640px){.paso{grid-template-columns:1fr}.pc{margin:6px auto 0}}
@@ -54,6 +58,9 @@ code{background:#F3EBDD;padding:1px 6px;border-radius:5px;font-size:14px}
   <span class="eyebrow">AT WORK · Instructivo</span>
   <h1>Instala y usa tus coaches en Claude</h1>
   <p class="intro">Lo haces una sola vez, desde la computadora, en unos 10 minutos. Después tus coaches quedan en tu Claude para siempre, también en el celular. En cada paso, lo rojo te muestra dónde tocar.</p>
+
+  <div class="idioma"><b>¿En qué idioma tienes Claude?</b><div class="tabs"><button type="button" data-l="es">Tengo Claude en español</button><button type="button" data-l="en">Tengo Claude en inglés</button></div>
+    <p class="tip">Elige el tuyo y los pasos te muestran los nombres tal cual los vas a ver en tu pantalla.</p></div>
 
   <div class="parte">Parte 1 · Descarga</div>
 
@@ -71,20 +78,20 @@ code{background:#F3EBDD;padding:1px 6px;border-radius:5px;font-size:14px}
     <p>Mira la columna de la izquierda. Bien abajo, en la esquina, está <b class="tap">tu nombre</b> con un circulito. Tócalo.</p><p class="tip">Si no ves la columna de la izquierda, toca el ícono de cuadradito ▢ arriba a la izquierda para abrirla.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>+ Nuevo</div><div>Buscar</div><div>Proyectos</div><div>Artefactos</div><div>Plugins</div><div style="position:absolute;bottom:6px;left:5px" class="hl">● Tu nombre</div></div><div class="main"><div style="text-align:center;margin-top:30px;font-size:12px">✳︎ Buenas noches</div><div class="chatin" style="bottom:60px">Escribe / para ver las Skills</div></div><div class="ring" style="left:0;bottom:-6px"></div></div></div>
   <div class="paso"><div><h2><span class="num">4</span>Toca «Ajustes»</h2>
-    <p>Se abre un menú hacia arriba. Toca <b class="tap">Ajustes</b>, que tiene el dibujo de una tuerca ⚙️.</p><p class="tip">Si tu Claude está en inglés, dice <b>Settings</b>.</p></div>
+    <p>Se abre un menú hacia arriba. Toca <b class="tap">Ajustes</b>, que tiene el dibujo de una tuerca ⚙️.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>+ Nuevo</div><div>Buscar</div><div>Proyectos</div><div>Artefactos</div><div>Plugins</div><div style="position:absolute;bottom:6px;left:5px">● Tu nombre</div></div><div class="menu" style="left:4px;bottom:22px"><div style="color:#999">tu@mail.com</div><div class="hl">⚙️ Ajustes</div><div>Uso</div><div>Idioma</div><div>Ayuda</div><div>Cerrar sesión</div></div><div class="main"><div style="text-align:center;margin-top:30px;font-size:12px">✳︎ Buenas noches</div><div class="chatin" style="bottom:60px">Escribe / para ver las Skills</div></div></div></div>
   <div class="paso"><div><h2><span class="num">5</span>Toca «Capacidades»</h2>
-    <p>Se abre la página de Ajustes. En la lista de la izquierda, toca <b class="tap">Capacidades</b>.</p><p class="tip">En inglés: <b>Capabilities</b>.</p></div>
+    <p>Se abre la página de Ajustes. En la lista de la izquierda, toca <b class="tap">Capacidades</b>.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>General</div><div>Cuenta</div><div class="hl">Capacidades</div><div>Conectores</div></div><div class="main"><h4>Capacidades</h4></div></div></div>
   <div class="paso"><div><h2><span class="num">6</span>Enciende la creación de archivos</h2>
-    <p>Busca la opción <b class="tap">Ejecución de código y creación de archivos</b>. Si el interruptor de la derecha está gris, tócalo para que quede <b>verde</b>. Si ya está verde, no toques nada.</p><p class="tip">En inglés: <b>Code execution and file creation</b>. Sin esto, los coaches no funcionan.</p></div>
+    <p>Busca la opción <b class="tap">Ejecución de código y creación de archivos</b>. Si el interruptor de la derecha está gris, tócalo para que quede <b>verde</b>. Si ya está verde, no toques nada.</p><p class="tip">Sin esto, los coaches no funcionan.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>General</div><div>Cuenta</div><div class="hl">Capacidades</div></div><div class="main"><h4>Capacidades</h4><div class="row2"><span>Búsqueda web</span><span class="tog"></span></div><div class="row2 hl"><span>Ejecución de código y creación de archivos</span><span class="tog"></span></div></div></div></div>
   <div class="parte">Parte 3 · Sube tus coaches</div>
   <div class="paso"><div><h2><span class="num">7</span>Toca «Plugins» en la columna de la izquierda</h2>
     <p>Cierra Ajustes (la ✕ de arriba a la derecha). En la columna de la izquierda, toca <b class="tap">Plugins</b>.</p><p class="tip">En algunas cuentas dice <b>Skills</b> o <b>Personalizar › Skills</b>: es el mismo lugar.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>+ Nuevo</div><div>Buscar</div><div>Proyectos</div><div>Artefactos</div><div class="hl">Plugins</div><div style="position:absolute;bottom:6px;left:5px">● Tu nombre</div></div><div class="main"><div style="text-align:center;margin-top:30px;font-size:12px">✳︎ Buenas noches</div><div class="chatin" style="bottom:60px">Escribe / para ver las Skills</div></div><div class="ring" style="left:4px;top:76px"></div></div></div>
   <div class="paso"><div><h2><span class="num">8</span>Toca «+» y elige subir un archivo</h2>
-    <p>Arriba a la derecha toca el <b class="tap">+</b>. En el menú, elige <b class="tap">Subir</b> (en inglés: <b>Upload</b>).</p></div>
+    <p>Arriba a la derecha toca el <b class="tap">+</b>. En el menú, elige <b class="tap">Subir</b>.</p></div>
     <div class="pc"><div class="top"><i></i><i></i><i></i><span>claude.ai</span></div><div class="side"><div>+ Nuevo</div><div>Buscar</div><div>Proyectos</div><div>Artefactos</div><div class="hl">Plugins</div><div style="position:absolute;bottom:6px;left:5px">● Tu nombre</div></div><div class="main"><h4 style="display:flex;justify-content:space-between">Plugins <span class="hl" style="padding:0 5px">+</span></h4><div class="menu" style="right:12px;top:30px"><div>Crear</div><div class="hl">Subir</div></div></div></div></div>
   <div class="paso"><div><h2><span class="num">9</span>Elige el archivo de tu coach</h2>
     <p>Se abre la ventana de tu computadora. Toca <b class="tap">Descargas</b> a la izquierda y elige el archivo del coach, por ejemplo <code>at-work-role-play.zip</code>. Toca <b>Abrir</b>.</p><p class="tip">No lo abras ni lo descomprimas antes: se sube así, como .zip.</p></div>
@@ -141,5 +148,28 @@ code{background:#F3EBDD;padding:1px 6px;border-radius:5px;font-size:14px}
 
   <div class="acciones"><a href="./#coaches">← Volver a Mis coaches</a><button type="button" onclick="print()">Descargar en PDF</button></div>
 </div>
+<script>
+// Nombres de la pantalla de Claude: español → inglés (Flor, 09/12: no sabemos en qué idioma lo tienen).
+const EN = [
+  ['Ejecución de código y creación de archivos', 'Code execution and file creation'],
+  ['Escribe / para ver las Skills', 'Type / to see Skills'],
+  ['Continuar con tu mail', 'Continue with email'],
+  ['Cerrar sesión', 'Log out'], ['Búsqueda web', 'Web search'], ['Buenas noches', 'Good evening'],
+  ['Capacidades', 'Capabilities'], ['Conectores', 'Connectors'], ['Artefactos', 'Artifacts'], ['Proyectos', 'Projects'],
+  ['Ajustes', 'Settings'], ['Cuenta', 'Account'], ['Idioma', 'Language'], ['Ayuda', 'Help'], ['Buscar', 'Search'],
+  ['Descargas', 'Downloads'], ['+ Nuevo', '+ New chat'], ['Uso', 'Usage'], ['Subir', 'Upload'], ['Crear', 'Create'], ['Abrir', 'Open']
+];
+const nodos = [];
+document.querySelectorAll('.paso').forEach((el) => { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (n.nodeValue.trim()) nodos.push([n, n.nodeValue]); });
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function idioma(l) {
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.l === l));
+  nodos.forEach(([n, o]) => { let t = o; if (l === 'en') EN.forEach(([es, en]) => { t = t.replace(new RegExp('(^|[^\\p{L}])' + esc(es) + '(?![\\p{L}])', 'gu'), '$1' + en); }); n.nodeValue = t; });
+  try { localStorage.setItem('claude-idioma', l); } catch (e) {}
+}
+document.querySelectorAll('.tabs button').forEach((b) => (b.onclick = () => idioma(b.dataset.l)));
+let ini = 'es'; try { ini = localStorage.getItem('claude-idioma') || 'es'; } catch (e) {}
+idioma(ini);
+</script>
 </body>
 </html>
