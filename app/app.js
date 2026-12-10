@@ -726,7 +726,18 @@
 <div class="hero"><div><h1>${saludo()}${nombre ? ', ' + esc(nombre) : ''}<span class="punto">.</span></h1>
   <p class="muted">Bienvenida a AT WORK.</p></div></div>
 ${aviso}
-<section class="card feature"><span class="eyebrow">Tu primera semana</span><h2>Tu semana empieza con tu onboarding</h2><p class="muted">Cuando termines tu checklist de onboarding y le avises a Flor, acá vas a ver lo que te toca cada semana: tu próxima clase, tus tareas y tu foco.</p><div class="row"><a class="btn" href="#empieza">Ir a Empieza aquí</a></div></section>`;
+<section class="card feature"><span class="eyebrow">Tu primera semana · vista previa</span><h2>Así se va a ver tu semana</h2><p class="muted">Esta es tu página de todas las semanas. Mientras haces tu onboarding, aquí te mostramos qué va a aparecer en cada lugar y para qué sirve. Se completa cuando termines tu checklist y le avises a Flor.</p><div class="row"><a class="btn" href="#empieza">Seguir con mi onboarding</a></div></section>
+<div class="grid g-2">
+  <section class="card preview"><span class="eyebrow">1 · Lo que sigue</span><h3>${fmt(p) === '1:1' ? 'Las tareas de tu última clase' : 'Tu próxima clase y tus tareas'}</h3><p class="muted small">${fmt(p) === '1:1' ? 'Después de cada clase, Flor te deja aquí tus tareas. Las vas marcando a medida que las haces.' : 'Aquí aparece la clase que te toca ver de tu camino y lo que tienes que hacer con ella. La marcas cuando la terminas.'}</p></section>
+  <section class="card preview"><span class="eyebrow">2 · Tu foco de esta semana</span><h3>Lo que vas a entrenar</h3><p class="muted small">Flor lo elige leyendo tu material real y tu weekly report. Te dice qué practicar y con qué coach.</p></section>
+</div>
+<section class="card preview"><span class="eyebrow">3 · Tus botones de todas las semanas</span>
+  <ul class="dates"><li><b>Weekly report</b><span>Todos los lunes, 5 a 10 minutos: le cuentas a Flor cómo te fue y ella te responde.</span></li><li><b>Pedir feedback</b><span>Le mandas a Flor tu práctica o tu material real (un mail, un audio, una reunión) y te devuelve tus correcciones.</span></li><li><b>Mis weeklies</b><span>Todos tus reports y las respuestas de Flor, para ver cómo vas avanzando.</span></li></ul></section>
+<div class="grid g-2">
+  <section class="card preview"><span class="eyebrow">4 · ${fmt(p) === '1:1' ? 'En vivo con Flor' : 'Tu próximo lab'}</span><h3>${enVivo.t}</h3><p class="muted small">${enVivo.d} · Aquí tienes siempre el link para entrar${fmt(p) === '1:1' ? '' : ' y tus labs anteriores'}.</p></section>
+  <section class="card preview"><span class="eyebrow">5 · Dónde estás</span><h3>Tu módulo y tu constancia</h3><p class="muted small">En qué módulo del programa estás y cuántos lunes seguidos mandaste tu weekly.</p></section>
+</div>
+<section class="card preview"><span class="eyebrow">6 · A mano</span><p class="muted small">Tus accesos rápidos: tu carpeta de Drive, la comunidad de WhatsApp${fmt(p) === '1:1' ? ' y el WhatsApp de Flor' : ', el link del lab y la reserva de tu 1:1 mensual'}.</p></section>`;
       return `
 <div class="hero"><div><h1>${saludo()}${nombre ? ', ' + esc(nombre) : ''}<span class="punto">.</span></h1>
   <p class="muted">${cs ? `Módulo ${cs.mes.n} · ${esc(cs.mes.titulo)}` : 'Tu espacio de AT WORK: todo lo de tu programa, en un solo lugar.'}</p></div></div>
