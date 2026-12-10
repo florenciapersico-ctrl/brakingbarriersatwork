@@ -688,8 +688,14 @@
     const m = P.camino.find((x) => x.n === m0), ss = m ? m.semanas.filter((s) => s.tareas.length) : [];
     return ss.length ? { mes: m, sem: ss[ss.length - 1] } : null;
   }
+  // Regla de Flor (09/12): por defecto se avanza en orden; si Flor le asignó una clase (algo puntual), esa va primero.
   function loQueSigue(p) {
     const h = new Set(p.camino_hecho || []), m0 = moduloDe(p);
+    const norm = (x) => String(x || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    for (const a of (p.clases_asignadas || []).slice().reverse()) {
+      const na = norm(a); if (!na) continue;
+      for (const m of P.camino) for (const s of m.semanas) for (const t of s.tareas) { const nt = norm(t.texto + ' ' + (t.privada || '')); if (!h.has(t.id) && !t.pronto && nt.includes(na)) return { t, s, m, asignada: true }; }
+    }
     for (const m of P.camino) { if (m.n < m0) continue; for (const s of m.semanas) for (const t of s.tareas) if (!h.has(t.id) && !t.pronto) return { t, s, m }; }
     return null;
   }
@@ -718,8 +724,9 @@
         ? { t: 'Tu clase 1:1', d: p.horario_clase ? esc(p.horario_clase) : 'En tu horario fijo con Flor.', link: url(p.link_clase) || '' }
         : { t: l.fecha ? esc(l.fecha) : 'Lab de los sábados', d: l.fecha ? esc(l.horario || '') + (l.tema ? ' · ' + esc(l.tema) : '') : '15:30 a 16:30 de Argentina (12:30 MX y CR, 13:30 CO)', link: url(l.link) || 'https://meet.google.com/gow-vnpg-xhx' };
       // Mi semana (Flor, 13/11): arriba solo lo que sigue, sus tareas y su foco. Lo demás, abajo y plegado.
-      const sinTareas = sig && fmt(p) !== '1:1'
-          ? `<h2>${esc(txtT(sig.t))}</h2><p class="muted small">Módulo ${sig.m.n} · ${esc(sig.s.titulo)} · ${esc(sig.t.donde)}</p><div class="row">${accionTarea(sig.t).replace('linkbtn small', 'btn')}<a class="btn ghost" href="#camino">Ver mi camino</a></div>`
+      // Los dos formatos avanzan en orden; si Flor le asignó una clase, esa aparece primero (Flor, 09/12).
+      const sinTareas = sig
+          ? `${sig.asignada ? '<span class="pill ok">Te la asignó Flor</span>' : ''}<h2>${esc(txtT(sig.t))}</h2><p class="muted small">Módulo ${sig.m.n} · ${esc(sig.s.titulo)} · ${esc(sig.t.donde)}</p><div class="row">${accionTarea(sig.t).replace('linkbtn small', 'btn')}<a class="btn ghost" href="#camino">Ver mi camino</a></div>`
           : '<h2>Estás al día</h2><p class="muted small">Usa esta semana para practicar con tu material real y mandárselo a Flor.</p><div class="row"><a class="btn" href="#feedback">Mandar material real</a></div>';
       // Alumna nueva (Flor, 09/12): mientras no termina el onboarding, Mi semana no muestra clases ni tareas sueltas: solo la manda a Empieza aquí.
       if (sinOnb && !weeklies.length && (DB.demo || !st.admin)) return `
@@ -747,7 +754,7 @@ ${sinOnb && !weeklies.length ? `<section class="card feature"><span class="eyebr
 <div class="grid g-2">
   <section class="card next">
     <div class="row between"><span class="eyebrow">${tareas.length ? 'Lo que sigue · tus tareas de la última clase' : 'Lo que sigue'}</span>${tareas.length ? '<span class="pill" id="taskCount"></span>' : ''}</div>
-    ${tareas.length ? '<ul class="tasks" id="tasks">' + tareas.map((t) => `<li${t === acordado ? ' class="sigue"' : ''}><label><input type="checkbox" data-id="${t.id}" ${t.hecha ? 'checked' : ''}><div>${(() => { const r = tareaHTML(t.texto); return `<div class="t">${r.txt}</div>${r.links}`; })()}${t.donde ? '<div class="where">' + linkear(t.donde) + '</div>' : ''}</div></label></li>`).join('') + '</ul><p class="muted small">Te las deja Flor y se actualizan después de cada clase.</p>'
+    ${tareas.length ? '<ul class="tasks" id="tasks">' + tareas.map((t) => `<li${t === acordado ? ' class="sigue"' : ''}><label><input type="checkbox" data-id="${t.id}" ${t.hecha ? 'checked' : ''}><div>${(() => { const r = tareaHTML(t.texto); return `<div class="t">${r.txt}</div>${r.links}`; })()}${t.donde ? '<div class="where">' + linkear(t.donde) + '</div>' : ''}</div></label></li>`).join('') + '</ul><p class="muted small">Te las deja Flor y se actualizan después de cada clase.</p>' + (sig ? `<p class="small" style="margin-top:10px"><b>${sig.asignada ? 'La clase que te asignó Flor' : 'Tu próxima clase del programa'}:</b> ${esc(txtT(sig.t))} ${accionTarea(sig.t)}</p>` : '')
       : sinTareas}
   </section>
   ${p.foco_titulo ? `<section class="card feature"><span class="eyebrow">Tu foco de esta semana · lo eligió Flor</span><h2>${esc(p.foco_titulo)}</h2>${p.foco_texto ? '<p class="muted">' + esc(p.foco_texto) + '</p>' : ''}
