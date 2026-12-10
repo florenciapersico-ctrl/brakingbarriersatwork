@@ -1468,9 +1468,6 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
       return `<div class="head"><div><span class="eyebrow">Tu práctica entre clases</span><h1>Mis coaches</h1></div></div>
 <p class="muted intro">Adentro de esta app te guía Flor AI. Para practicar sola entre sesiones, con situaciones reales de tu trabajo, instalas los coaches en tu propio Claude: una sola vez y unos 10 minutos desde la computadora. Se usan desde el Módulo 1.</p>
 <section class="card feature"><span class="eyebrow">Guía paso a paso</span><h2>Te guío para instalar y usar tus coaches</h2><p class="muted">Con imágenes de cada pantalla: cómo descargarlos, cómo instalarlos en Claude, cómo probar que funcionan y para qué sirve cada uno.</p><div class="row"><a class="btn" href="coaches-instructivo.html" target="_blank" rel="noopener">Abrir la guía paso a paso</a></div></section>
-<section class="card"><span class="eyebrow">Míralo primero · 6 minutos</span><h3>El paso a paso en video</h3><p class="muted small">Te muestro cómo descargar, instalar y usar tus coaches. Puedes pausarlo e ir haciéndolo conmigo.</p>
-  <div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:var(--surface-2)"><iframe src="https://drive.google.com/file/d/1kvQouR-hqDktK28UFj8RQ9W4hFM5us78/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" title="Video: cómo descargar, instalar y usar tus coaches"></iframe></div>
-</section>
 <section class="card"><h3>1 · Descarga tus skills</h3><p class="muted small">Son 5. Las 4 primeras son para todas; Interview Me, solo si preparas entrevistas. <b>No descomprimas</b> los archivos .zip.</p>
   <div class="skills">${SKILLS.map(([n, d, zip, , tag]) => `<div class="skill"><span class="tag">${esc(tag)}</span><b>${esc(n)}</b><span class="small muted">${esc(d)}</span><a class="btn ghost sm" href="${COACHES_URL}${zip}" download>↓ Descargar</a></div>`).join('')}</div>
 </section>
@@ -2399,47 +2396,46 @@ ${contenidoApp(hoyI, lun)}
     async html() {
       if (st.admin && !DB.demo) { st._progFlor = true; return progresoFlor(); }
       st._progFlor = false;
-      let [pat, ped, ws, docs] = await Promise.all([DB.patrones(), DB.pedidos(), DB.weeklies(), DB.documentos().catch(() => [])]);
-      // Las grabaciones de las clases NUNCA se muestran a las alumnas (Flor, 20/11). El Starting Point es solo su audio.
+      // Mi progreso (Flor, 09/12): se arma solo con lo que ella ya hace. Antes y ahora, evidencia, correcciones y sus wins.
+      const desdeMD = new Date(Date.now() - 366 * 864e5).toISOString().slice(0, 10);
+      let [pat, ped, ws, docs, md] = await Promise.all([DB.patrones().catch(() => []), DB.pedidos(), DB.weeklies(), DB.documentos().catch(() => []), DB.miDia ? DB.miDia(desdeMD).catch(() => []) : []]);
       const esGrab = (d) => /recording|grabaci[oó]n de (tu|la|su) (primera )?clase|class .*recording/i.test(String(d.nombre || '') + ' ' + String(d.path || ''));
       docs = docs.filter((d) => !esGrab(d));
-      const audio = docs.find((d) => d.tipo === 'starting'), mios = docs.filter((d) => d.tipo === 'material');
-      const p = st.perfil;
-      const hace28 = Date.now() - 28 * 864e5;
-      const reales = ped.filter((x) => ['reunion', 'mail'].includes(x.tipo));
-      const recientes = ped.filter((x) => new Date(x.creado) > hace28).length;
-      const env = ws.filter((w) => w.enviado_en).length;
-      return `<div class="head"><div><span class="eyebrow">Evidencia real, no sensaciones</span><h1>Mi progreso</h1></div></div>
+      const p = st.perfil, audio = docs.find((d) => d.tipo === 'starting');
+      const reales = ped.filter((x) => ['reunion', 'mail'].includes(x.tipo)).length;
+      const env = ws.filter((w) => w.enviado_en).length, diasMD = (md || []).filter((r) => (r.datos || {}).hecho).length;
+      const audios = ped.filter((x) => x.archivo && (x.tipo === 'audio' || /\.(mp3|m4a|wav|ogg|opus|webm|aac|mp4|mov)$/i.test(x.archivo_nombre || x.archivo))).sort((a, b) => (a.creado < b.creado ? 1 : -1));
+      const ultimo = audios[0];
+      const arr = (v) => { if (Array.isArray(v)) return v; try { const j = JSON.parse(v || '[]'); return Array.isArray(j) ? j : []; } catch (e) { return []; } };
+      const conCorr = ped.filter((x) => x.estado === 'respondido' && arr(x.correcciones).length).sort((a, b) => (a.creado < b.creado ? -1 : 1)).slice(-8);
+      const maxC = Math.max(1, ...conCorr.map((x) => arr(x.correcciones).length));
+      // Sus wins: los que escribió en cada weekly (01 · My wins) y en My Day.
+      const wins = ws.filter((w) => w.enviado_en && String((w.respuestas || {}).wins || '').trim()).map((w) => ({ f: w.semana, t: String(w.respuestas.wins).trim(), de: 'Weekly' }))
+        .concat((md || []).filter((r) => String((r.datos || {}).win || '').trim()).map((r) => ({ f: r.fecha, t: String(r.datos.win).trim(), de: 'My Day' })))
+        .sort((a, b) => (a.f < b.f ? 1 : -1));
+      const stat = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+      return `<div class="head"><div><span class="eyebrow">Todo lo que ya avanzaste</span><h1>Mi progreso</h1></div></div>
 <section class="card feature"><span class="eyebrow">Tu objetivo en AT WORK</span>
-  ${p.objetivo ? `<h2>${esc(p.objetivo)}</h2>` : '<h2>Todavía no lo definiste</h2><p class="muted">Lo armas en tu onboarding con Flor AI.</p><div class="row"><button class="btn" data-ask="Quiero definir mi objetivo a 5 meses">Definirlo con Flor AI</button></div>'}
+  ${p.objetivo ? `<h2>${esc(p.objetivo)}</h2>` : '<h2>Todavía no lo definiste</h2><p class="muted">Lo defines con Flor en tu primera clase o en tu Acuerdo de Trabajo.</p>'}
 </section>
-<div class="grid g-3">
-  <section class="card"><span class="eyebrow">Cómo me siento al hablar en reuniones</span>
-    ${p.confianza_hoy ? `<div class="row" style="gap:10px"><span class="big">${p.confianza_hoy}</span><span class="muted">/10 hoy${p.confianza_inicio ? '<br>empezaste en ' + p.confianza_inicio : ''}</span></div>
-    <div class="meter"><i style="width:${p.confianza_hoy * 10}%"></i></div><div class="scale"><span>1</span><span>5</span><span>10</span></div>` : ''}
-    <form id="sentir-f" class="grid" style="gap:6px"><label class="small muted" for="sentir-t">Cómo me sentía al empezar el programa</label>
-      <textarea id="sentir-t" rows="3" maxlength="1000" placeholder="Por ejemplo: me congelaba cuando me hacían una pregunta en una reunión…">${esc(p.sentir_inicio || '')}</textarea>
-      <div class="row"><button class="btn ghost sm" type="submit">Guardar</button></div></form>
-  </section>
-  <section class="card"><span class="eyebrow">Material real que le mandaste a Flor</span>
-    <div class="row" style="gap:10px"><span class="big">${ped.length}</span><span class="muted">en total<br>${recientes} en las últimas 4 semanas</span></div>
-    <span class="pill ${recientes >= 4 ? 'ok' : 'warn'}">${recientes >= 4 ? 'Vas al día' : 'Meta: 1 reunión real por semana'}</span>
-    <span class="muted small">${reales.length} reuniones o mails reales · ${env} weeklies enviados</span>
-    ${mios.length ? `<ul class="dates">${mios.map((d) => `<li><span><button type="button" class="linkbtn small" data-archivo="${esc(d.path)}">${esc(d.nombre)}</button> <span class="muted small">· ${fecha(d.creado)}</span></span></li>`).join('')}</ul>` : ''}
-  </section>
-  <section class="card"><span class="eyebrow">Audio de punto de partida</span>
-    ${p.audio_inicio ? `<p><b>Grabado el ${fecha(p.audio_inicio, { day: 'numeric', month: 'long' })}</b></p>${audio ? `<button type="button" class="btn ghost sm" style="align-self:flex-start" data-archivo="${esc(audio.path)}">Escuchar mi punto de partida</button>` : ''}<p class="muted small">Al cerrar el programa grabas el mismo audio y lo comparan juntas.</p>` : '<p class="muted small">Todavía no está. Sube tu primer audio del programa para tu Starting Point: 3 a 5 minutos hablando de tu trabajo, en inglés.</p><a class="btn ghost sm" href="#feedback">Subir mi primer audio</a>'}
-  </section>
+<div class="grid g-2">
+  <section class="card"><span class="eyebrow">Antes y ahora · cómo suenas</span>
+    ${audio || p.audio_inicio ? `<p class="small"><b>Tu punto de partida</b>${p.audio_inicio ? ' · ' + fecha(p.audio_inicio, { day: 'numeric', month: 'long' }) : ''}</p>${audio ? `<button type="button" class="btn ghost sm" style="align-self:flex-start" data-archivo="${esc(audio.path)}">▶ Escuchar cómo empecé</button>` : ''}` : '<p class="muted small">Tu audio de Starting Point aparece aquí cuando lo subas en tu onboarding.</p>'}
+    ${ultimo ? `<p class="small" style="margin-top:10px"><b>Tu último audio</b> · ${fecha(ultimo.creado, { day: 'numeric', month: 'long' })}</p><button type="button" class="btn ghost sm" style="align-self:flex-start" data-archivo="${esc(ultimo.archivo)}">▶ Escuchar cómo sueno ahora</button>` : ''}
+    <p class="muted small">Escúchalos uno después del otro: ahí se nota todo lo que cambió.</p></section>
+  <section class="card"><span class="eyebrow">Antes y ahora · tu confianza</span>
+    ${p.confianza_hoy || p.confianza_inicio ? `<div class="row" style="gap:18px"><div><span class="muted small">Al empezar</span><br><span class="big">${p.confianza_inicio || '–'}</span><span class="muted">/10</span></div><div style="font-size:22px">→</div><div><span class="muted small">Hoy</span><br><span class="big">${p.confianza_hoy || '–'}</span><span class="muted">/10</span></div></div>
+    <div class="meter"><i style="width:${(p.confianza_hoy || p.confianza_inicio) * 10}%"></i></div>` : '<p class="muted small">Del 1 al 10, qué tan segura te sientes hablando en tus reuniones. Lo registras con Flor al empezar y lo van actualizando juntas.</p>'}</section>
 </div>
-<section class="card">
-  <h3>Tus patrones de error</h3>
-  <p class="muted small">Flor separa los errores fosilizados (sabes la regla pero se te escapa) de los que vienen de falta de base (necesitas la explicación).</p>
-  ${pat.length ? `<div class="tbl"><table><thead><tr><th>Patrón</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>
-    ${pat.map((x) => `<tr><td>${esc(x.patron)}</td><td>${esc(x.tipo)}</td><td><span class="pill ${/resuel/i.test(x.estado) ? 'ok' : 'warn'}">${esc(x.estado)}</span></td></tr>`).join('')}</tbody></table></div>` : '<p class="muted small">Flor los va a ir cargando a medida que vea tu material.</p>'}
+<section class="card"><span class="eyebrow">Tu evidencia</span><h3>Lo que ya hiciste</h3>
+  <div class="md-tot">${stat(reales, 'reuniones y mails reales trabajados')}${stat(ped.length, 'entregas a Flor')}${stat(env, 'weeklies enviados')}${stat(diasMD, 'días de My Day')}${stat(conCorr.length ? conCorr.reduce((a, x) => a + arr(x.correcciones).length, 0) : 0, 'correcciones trabajadas')}</div></section>
+<section class="card"><h3>Tus correcciones, feedback a feedback</h3>
+  ${conCorr.length >= 2 ? `<p class="muted small">Cuántas correcciones te marcó Flor en cada feedback. Cuando las barras bajan, es que ya no repites esos errores.</p>
+  <div class="barras">${conCorr.map((x) => { const n = arr(x.correcciones).length; return `<div title="${esc(x.titulo || '')}"><i style="height:${Math.round((100 * n) / maxC)}%"></i><b>${n}</b><span>${fecha(x.creado, { day: 'numeric', month: 'short' })}</span></div>`; }).join('')}</div>` : '<p class="muted small">Cuando tengas dos o más feedbacks de Flor, aquí ves cómo bajan tus correcciones de una entrega a otra.</p>'}
+  ${pat.length ? `<p class="hab-sec">Tus patrones de error, según Flor</p><div class="tbl"><table><thead><tr><th>Patrón</th><th>Tipo</th><th>Estado</th></tr></thead><tbody>${pat.map((x) => `<tr><td>${esc(x.patron)}</td><td>${esc(x.tipo)}</td><td><span class="pill ${/resuel/i.test(x.estado) ? 'ok' : 'warn'}">${esc(x.estado)}</span></td></tr>`).join('')}</tbody></table></div>` : ''}
 </section>
-<section class="card"><h3>Mis documentos</h3><p class="muted small">Tu Acuerdo de Trabajo, tu Starting Point, tu material y tus prácticas. Todo queda guardado acá y en tu carpeta.</p>
-  ${docs.length ? `<ul class="dates">${docs.map((d) => `<li><b>${esc((P.tiposDoc.find((x) => x[0] === d.tipo) || [, 'Documento'])[1])}</b><span><button type="button" class="linkbtn" data-archivo="${esc(d.path)}">${esc(d.nombre)}</button> <span class="muted small">· ${fecha(d.creado)}</span></span></li>`).join('')}</ul>` : '<p class="muted small">Todavía no hay documentos.</p>'}
-  <form class="editrow" id="dform"><select id="d-tipo">${P.tiposDoc.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select><input type="file" id="d-file" accept=".pdf,image/*,.doc,.docx,audio/*,video/*"><button class="btn sm" type="submit">Subir</button></form>
+<section class="card"><span class="eyebrow">🏆 Tus wins</span><h3>Todo lo que tú misma reconociste</h3>
+  ${wins.length ? `<p class="muted small">Los wins que escribiste en tus weeklies y en My Day. Vuelve aquí cuando sientas que no avanzas.</p><ul class="wins-l">${wins.slice(0, 60).map((w) => `<li><span class="muted small">${fecha(w.f, { day: 'numeric', month: 'short' })} · ${w.de}</span>${esc(w.t)}</li>`).join('')}</ul>` : '<p class="muted small">Cada win que escribas en tu Weekly report (01 · My wins) o en My Day queda guardado aquí, con su fecha.</p><div class="row"><a class="btn ghost sm" href="#myday">Escribir mi win de hoy</a></div>'}
 </section>`;
     }
   };
