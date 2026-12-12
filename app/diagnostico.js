@@ -135,6 +135,85 @@
       ['There was a significant ___ in sales.', ['increase', 'increasing', 'increased', 'increasingly'], 'Después de a significant: sustantivo.']
     ]]
   };
+  // ---------- Más preguntas: Clarity Bank y errores reales de las alumnas ----------
+  const SUMAR = {
+    tiempos: [
+      ['Elige la frase correcta:', ['I\'ve worked here since 2020.', 'I work here since 2020.', 'I am working here since 2020.', 'I worked here since 2020 and still.'], 'Empezó en el pasado y sigue: present perfect. «I work here since…» es calco del español.'],
+      ['Elige la frase correcta:', ['I\'ve been at the company for five years.', 'I have five years in the company.', 'I am in the company since five years.', 'I have five years working in the company since.'], '«Tengo cinco años en la empresa» se dice I\'ve been at the company for five years.'],
+      ['I worked there ___ three years.', ['for', 'during', 'since', 'by'], 'Para cuánto tiempo duró: for. «During three years» no funciona.'],
+      ['We usually ___ the report on Mondays.', ['send', 'are sending', 'sent', 'have sent'], 'Rutina: present simple.']
+    ],
+    traducir: [
+      ['Elige la frase correcta:', ['Can you explain the process to me?', 'Can you explain me the process?', 'Can you explain to me the process me?', 'Can you explain me about the process?'], 'explain something to someone: nunca «explain me».'],
+      ['We need to discuss ___ the budget.', ['—', 'about', 'of', 'on'], 'discuss va sin about.'],
+      ['I\'ll ___ the meeting tomorrow.', ['attend', 'attend to', 'assist', 'assist to'], 'Asistir a una reunión = attend (sin to). Assist es ayudar.'],
+      ['Elige la frase correcta:', ['I agree with you.', 'I am agree with you.', 'I\'m agree with you.', 'I agree you.'], 'agree es un verbo: I agree, nunca «I am agree».']
+    ],
+    preguntas: [
+      ['Elige la frase correcta:', ['Do you know what time it is?', 'Do you know what time is it?', 'Do you know what is the time it?', 'You know what time is?'], 'Pregunta indirecta: orden de afirmación (what time it is).']
+    ],
+    relativas: [
+      ['That\'s the office ___ I worked for five years.', ['where', 'which', 'that', 'what'], 'Lugar: where.'],
+      ['The person ___ I spoke to was very helpful.', ['who', 'which', 'what', 'whose'], 'Persona: who (o that, o nada).'],
+      ['Our CEO, ___ joined in 2019, is leaving.', ['who', 'that', 'which', 'what'], 'Información extra sobre una persona entre comas: who (no that).'],
+      ['The year ___ we launched the product was 2021.', ['when', 'where', 'which that', 'what'], 'Tiempo: when.']
+    ],
+    modales: [
+      ['They ___ have received the email. I sent it to the wrong address.', ['can\'t', 'mustn\'t', 'shouldn\'t to', 'don\'t'], 'Deducción negativa sobre el pasado: can\'t have + participio.'],
+      ['She ___ have forgotten. She\'s usually on time.', ['might', 'must to', 'should to', 'can to'], 'Posibilidad sobre el pasado: might have + participio.'],
+      ['You ___ better check with legal first.', ['had', 'would', 'should', 'must'], 'had better + verbo = más te vale.'],
+      ['I\'d rather ___ the call tomorrow.', ['have', 'to have', 'having', 'had to'], 'would rather + verbo base.']
+    ],
+    condicionales: [
+      ['If I had accepted that offer, I ___ in London now.', ['would be living', 'would have lived', 'will live', 'lived'], 'Condicional mixto: pasado que afecta el presente.'],
+      ['If she were more organized, she ___ the deadline last week.', ['would have met', 'would meet', 'will meet', 'met'], 'Condicional mixto: algo general que afectó el pasado.'],
+      ['When you press this button, the system ___.', ['restarts', 'will restart', 'would restart', 'restarted'], 'Zero conditional: algo que siempre pasa.'],
+      ['I\'ll send it ___ I get the approval.', ['as soon as', 'if will', 'when will', 'unless'], 'as soon as + presente (no will después de as soon as).']
+    ],
+    pasiva: [
+      ['We\'re going to ___ the office painted next week.', ['have', 'make', 'get to', 'do'], 'Causativa: have something done (alguien lo hace por nosotras).'],
+      ['I was ___ a promotion last year.', ['offered', 'offer', 'offering', 'to offer'], 'Pasiva con dos objetos: I was offered a promotion.'],
+      ['The CEO is said ___ resign next month.', ['to', 'that', 'for', '—'], 'Pasiva impersonal: is said to + verbo.'],
+      ['Elige la frase correcta:', ['I\'ve attached the report.', 'Is attached the report.', 'Attached is the report it.', 'Is attach the report.'], '«Se adjunta el reporte» no es «Is attached…»: I\'ve attached the report o Please find the report attached.']
+    ],
+    reported: [
+      ['She asked me where ___.', ['I lived', 'did I live', 'do I live', 'I did live'], 'Pregunta contada: sin did y con orden de afirmación.'],
+      ['He told me ___ late again.', ['not to be', 'don\'t be', 'to not being', 'not be'], 'Orden negativa contada: tell someone not to + verbo.'],
+      ['She ___ that she would finish it by Friday.', ['promised', 'promised me to', 'said me', 'told'], 'Reporting verbs: promise (that / to). «Said me» no existe.'],
+      ['Elige la frase correcta:', ['Sara told me the meeting was cancelled.', 'Sara said me the meeting was cancelled.', 'Sara told to me the meeting was cancelled.', 'Sara said to me that the meeting is cancel.'], 'tell + persona (told me); say sin persona.']
+    ]
+  };
+  Object.entries(SUMAR).forEach(([id, qs]) => T[id][2].push(...qs));
+  T.errores = ['Errores chiquitos del español', 'Clarity Bank · Los errores chiquitos que delatan el español', [
+    ['Elige la frase correcta:', ['It\'s important to finish today.', 'Is important to finish today.', 'Is important finish today.', 'It important to finish today.'], 'Toda frase necesita sujeto: «es importante» = It\'s important.'],
+    ['Elige la frase correcta:', ['There are three open issues.', 'Are three open issues.', 'Have three open issues.', 'It has three open issues.'], '«Hay» = there is / there are.'],
+    ['Elige la frase correcta:', ['It was a great meeting.', 'Was a great meeting.', 'Was great the meeting.', 'It a great meeting.'], 'Sujeto de relleno: It was…'],
+    ['Elige la frase correcta:', ['I\'m used to working late.', 'I\'m used to work late.', 'I use to working late.', 'I used to working late now.'], 'be used to + -ing = estar acostumbrada.'],
+    ['Elige la frase correcta:', ['I usually present every month.', 'I use to present every month.', 'I\'m use to present every month.', 'I used to presenting every month.'], 'used to es solo pasado; para hoy, usually.'],
+    ['We ___ send reports by fax, but now we use email.', ['used to', 'use to', 'are used to', 'usually'], 'Algo que antes pasaba y ya no: used to + verbo.'],
+    ['The team is getting used to ___ the new CRM.', ['using', 'use', 'used', 'uses'], 'get used to + -ing = acostumbrarse.'],
+    ['Elige la frase correcta:', ['Can you tell him?', 'Can you tell to him?', 'Can you say him?', 'Can you say to him it?'], 'tell lleva a la persona directo, sin to.']
+  ]];
+  T.falsos = ['Falsos amigos del trabajo', 'Clarity Bank · Los errores chiquitos + AT WORK · Stop translating the pattern!', [
+    ['___, I lead a team of six. (Actualmente…)', ['Currently', 'Actually', 'Eventually', 'Presently actually'], '«Actualmente» = currently. Actually es «en realidad».'],
+    ['This is ___ information. Don\'t share it. (información sensible)', ['sensitive', 'sensible', 'sensibility', 'sense'], 'Sensible es «sensato». Información sensible = sensitive.'],
+    ['It\'s in the shared ___. (la carpeta compartida)', ['folder', 'carpet', 'file case', 'binder carpet'], 'Carpet es alfombra; carpeta = folder.'],
+    ['We ___ to launch in May. (pretendemos lanzar)', ['aim', 'pretend', 'expect us', 'try us'], 'Pretend es fingir. Pretender = aim, intend o plan.'],
+    ['___, we can meet on Friday. (Eventualmente, si hace falta…)', ['If needed', 'Eventually', 'Actually', 'Eventual'], 'Eventually es «finalmente». «Eventualmente» = if needed.'],
+    ['Our ___ to quality is our priority. (nuestro compromiso)', ['commitment', 'compromise', 'compromising', 'commit'], 'Compromise es ceder; compromiso con algo = commitment.'],
+    ['They had an ___ about the budget. (discutieron, se pelearon)', ['argument', 'discussion', 'discuss', 'arguing'], 'Discutir (pelear) = argue / have an argument. Discuss es hablar de algo.'],
+    ['Can you ___ me with this report? (ayudarme)', ['assist', 'attend', 'attend to me', 'assist to'], 'Assist = ayudar. Attend = asistir a algo.']
+  ]];
+  T.conectores = ['Conectores', 'Clarity Bank · Conectores', [
+    ['The project was delayed. ___, we met the deadline.', ['However', 'Although', 'Despite', 'Because'], 'However conecta dos frases con contraste (va con punto o punto y coma).'],
+    ['___ the delay, we met the deadline.', ['Despite', 'Although', 'However', 'Even'], 'Despite + sustantivo (sin of).'],
+    ['___ we had a delay, we met the deadline.', ['Although', 'Despite', 'However', 'In spite'], 'Although + frase completa (sujeto + verbo).'],
+    ['Sales increased. ___, we hired three people.', ['As a result', 'Although', 'Whereas', 'Despite'], 'Consecuencia: as a result / therefore.'],
+    ['Team A works remotely, ___ Team B is in the office.', ['whereas', 'despite', 'therefore', 'in addition'], 'Contraste entre dos cosas: whereas / while.'],
+    ['The tool is cheap. ___, it\'s very easy to use.', ['In addition', 'However', 'Whereas', 'Although'], 'Sumar una idea: in addition / also / moreover.'],
+    ['We postponed the launch ___ the client\'s request.', ['due to', 'because', 'although', 'so'], 'due to + sustantivo; because + frase.'],
+    ['We need more data ___ we can make a decision.', ['so that', 'so as', 'in order', 'for to'], 'Finalidad con una frase: so that.']
+  ]];
   const IDS = Object.keys(T);
 
   function armarRonda() {
@@ -148,7 +227,7 @@
     const reforzar = ult ? ult.reforzar || [] : [];
     return `<div class="head"><div><span class="eyebrow">Tu práctica</span><h1>Entrena y descubre qué reforzar</h1></div></div>
 <p class="muted intro">Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.</p>
-<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 10 minutos</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Al final ves qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
+<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Al final ves qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
 ${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
 ${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}</section>` : ''}
 ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">Tu progreso</span><ul class="dates">${h.historial.slice(-6).reverse().map((x) => `<li><b>${esc(new Date(x.fecha).toLocaleDateString('es'))}</b><span>${x.bien} de ${x.total}</span></li>`).join('')}</ul></section>` : ''}`;
