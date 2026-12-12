@@ -1,6 +1,6 @@
 // AT WORK · Practica tu pronunciación (M4 Understand & Be Understood).
 // Escuchar con audio nativo (Oxford, británico y americano), entrenar el oído con pares,
-// llevarlo a una frase de trabajo. Sin servidor: todo en el navegador.
+// decirlo y ver si se entiende (dictado del navegador) y grabarse. Sin servidor: todo en el navegador.
 (function () {
   const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w}--_${v}_1.mp3`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -141,7 +141,9 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶ UK o ▶ US: es la grabación del diccionario Oxford, en británico y en americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
-<li><b>3 · Llévalo a una frase</b><span>Una frase de trabajo llena del sonido. La dices en voz alta despacio, a tu ritmo y rápido.</span></li></ul></section>`;
+<li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje.</span></li>
+<li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li>
+<li><b>5 · La frase trampa</b><span>Una frase de trabajo llena del sonido, en lento, normal y rápido. Pasas de nivel cuando el dictado la entiende entera.</span></li></ul></section>`;
   }
 
   function sonido(s) {
@@ -152,8 +154,17 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que cambian el mensaje</span><div class="pares">${pares.map(([a, b]) => `<div class="par">${pill(a)}<span class="muted">·</span>${pill(b)}</div>`).join('')}</div></section>
 <section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voces británicas y americanas mezcladas.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
 <section class="card"><span class="eyebrow">Tus palabras del trabajo</span><div class="pares">${s.palabras.map(pill).join('')}</div></section>
-${TRAMPA[s.id] ? `<section class="card" id="frase"><span class="eyebrow">3 · Llévalo a una frase</span><h3>La frase trampa</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila en voz alta tres veces: despacio, sosteniendo cada sonido subrayado; a tu ritmo; y rápido, como en una reunión.</p>
-<p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u>${esc(p)}</u>` : esc(p))).join(' ')}</p></section>` : ''}`;
+<section class="card" id="decir"><span class="eyebrow">3 · Dilo y mira si se entiende</span>
+${SR ? `${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app te tira una palabra al azar. La dices y el dictado tiene que adivinar cuál fue. Diez rondas: si te entiende 8, se entiende claro.</p>
+<div id="r-zona"><div class="row"><button type="button" class="btn" id="r-empezar">Empezar</button></div></div>
+<details class="libre"><summary class="small">Práctica libre: elige tú la palabra</summary>` : '<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>'}
+<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>${pares.length ? '</details>' : ''}`
+    : `<p class="muted small">Tu navegador no tiene dictado. Abre esta página en Chrome (Android o computadora) o en Safari (iPhone), o haz la prueba del dictado con el teclado de tu celular: abre una nota, toca el micrófono del teclado en inglés y di las palabras.</p>`}
+</section>
+<section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Escucha el modelo, grábate diciendo las palabras del trabajo y escúchate. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
+<div class="row"><button type="button" class="btn" id="g-rec">● Grabarme</button><audio id="g-audio" controls hidden></audio></div></section>
+${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
+<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
