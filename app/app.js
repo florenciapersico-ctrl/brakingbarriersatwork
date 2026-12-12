@@ -105,9 +105,9 @@
   I.ventas = '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>';
   const svg = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
   const GRUPOS = [
-    ['Tu programa', [['semana', 'Mi semana'], ['myday', 'My Day'], ['lab', 'Mi lab'], ['clases', 'Tus clases'], ['camino', 'Mi camino'], ['empieza', 'Empieza acá']]],
+    ['Tu programa', [['semana', 'Mi semana'], ['myday', 'My Day'], ['lab', 'Mi lab'], ['clases', 'Tus clases'], ['camino', 'Mi camino'], ['coaches', 'Mis coaches'], ['empieza', 'Empieza acá']]],
     ['Con Flor', [['flor', 'Flor AI'], ['feedback', 'Pedir feedback'], ['weekly', 'Weekly report'], ['wins', 'Wins de todas']]],
-    ['Tu práctica', [['entrena', 'Entrena y descubre'], ['pronuncia', 'Pronunciación'], ['coaches', 'Mis coaches'], ['progreso', 'Mi progreso']]]
+    ['Tu práctica', [['entrena', 'Entrena y descubre'], ['pronuncia', 'Pronunciación'], ['progreso', 'Mi progreso']]]
   ];
   const VISTAS = GRUPOS.flatMap((g) => g[1]);
   const TITULOS = Object.fromEntries(VISTAS.concat([['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa'], ['inicio', 'Inicio'], ['labs', 'Labs'], ['atwork', 'AT WORK'], ['contenido', 'Contenido'], ['ventas', 'Ventas']]));
