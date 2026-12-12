@@ -45,20 +45,18 @@
     });
     return ygListo;
   }
-  async function abrirEscena(btn) {
+  // Clips reales de YouTube, recortados al momento en que dicen la frase (elegidos y guardados en pron-clips.js).
+  const clipDe = (q, acc) => (window.ATW_CLIPS || {})[q + '|' + (acc || '')];
+  function abrirEscena(btn) {
+    const c = clipDe(btn.dataset.q, btn.dataset.acc); if (!c) return;
     let box = btn.nextElementSibling;
     if (!box || !box.classList.contains('yg-box')) { box = document.createElement('div'); box.className = 'yg-box'; btn.after(box); }
     if (box.dataset.abierto) { box.innerHTML = ''; delete box.dataset.abierto; btn.textContent = btn.dataset.lbl; return; }
-    box.dataset.abierto = '1'; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent = '✕ Cerrar la escena';
-    const id = 'ygw' + ++ygN;
-    box.innerHTML = `<div id="${id}"></div><p class="small muted">Recortes de videos reales · Powered by <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a></p>`;
-    await cargarYG();
-    try {
-      const w = new window.YG.Widget(id, { width: Math.min(640, box.clientWidth || 360), components: 9, autoStart: 1, events: { onFetchDone: (e) => { if (!e.totalResult) box.querySelector('#' + id).innerHTML = '<p class="small muted">No encontré una escena con esta frase. Prueba con otra.</p>'; } } });
-      w.fetch(btn.dataset.q, 'english', btn.dataset.acc || undefined);
-    } catch (e) { box.innerHTML = '<p class="small muted">No se pudo cargar la escena. Revisa tu conexión y vuelve a tocar.</p>'; }
+    box.dataset.abierto = '1'; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent = '✕ Cerrar';
+    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.v)}?start=${c.s}&end=${c.e}&autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en`;
+    box.innerHTML = `<div class="vid"><iframe src="${src}" title="Escena real" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${c.t ? `<p class="small muted">«${esc(c.t)}»</p>` : ''}<p class="small muted">Para escucharla otra vez, toca ▶ en el video.</p>`;
   }
-  const escena = (q, acc, lbl) => `<button type="button" class="linkbtn small esc-btn" data-q="${esc(q)}"${acc ? ` data-acc="${esc(acc)}"` : ''}>${lbl || '🎬 Verlo en una escena real'}</button>`;
+  const escena = (q, acc, lbl) => (clipDe(q, acc) ? `<button type="button" class="linkbtn small esc-btn" data-q="${esc(q)}"${acc ? ` data-acc="${esc(acc)}"` : ''}>${lbl || '🎬 Verlo en una escena real'}</button>` : '');
   const OX_OK = new Set(['called', 'planned', 'agreed', 'decided', 'fixed', 'changed', 'finished', 'wanted', 'closed', 'works']);
   const play = (w) => `<button type="button" class="pa pa-ox" data-w="${esc(w)}" aria-label="Escuchar ${esc(w)}">▶</button>`;
   const say = (t, lbl) => `<button type="button" class="pa pa-tts" data-t="${esc(t)}" aria-label="Escuchar">${lbl || '▶'}</button>`;
