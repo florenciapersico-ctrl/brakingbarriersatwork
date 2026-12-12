@@ -27,14 +27,17 @@
     const u = new SpeechSynthesisUtterance(t); const v = voz(); if (v) u.voice = v; u.lang = (v && v.lang) || 'en-US'; u.rate = lento ? 0.7 : 0.98;
     speechSynthesis.speak(u);
   }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // En iPhone/iPad el dictado se traba dentro de la app: ahí no se usa (Flor, 12/12).
+  const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SR = esIOS ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
   function escuchar() {
     return new Promise((ok, mal) => {
       if (!SR) return mal(new Error('sin-dictado'));
       const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3; let listo = false;
       r.onresult = (e) => { listo = true; ok([...e.results[0]].map((a) => a.transcript.trim())); };
       r.onerror = (e) => { if (!listo) mal(new Error(e.error || 'error')); };
-      r.onend = () => { if (!listo) mal(new Error('silencio')); };
+      r.onend = () => { clearTimeout(corte); if (!listo) mal(new Error('silencio')); };
+      const corte = setTimeout(() => { try { r.stop(); } catch (e) {} }, 8000);
       r.start();
     });
   }

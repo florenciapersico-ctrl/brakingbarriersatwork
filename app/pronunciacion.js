@@ -13,11 +13,11 @@
   // ---------- Contenido ----------
   // id, grupo, símbolo, nombre, ejemplo, cómo se hace, pares (a, b), palabras del trabajo, clase del M4
   const S = [
-    ['i', 'Vocales', '/iː/', 'La I larga', 'sheep', 'Sonrisa, labios estirados y el sonido largo, como si lo sostuvieras.', [['sheep', 'ship'], ['leave', 'live'], ['feel', 'fill'], ['seat', 'sit'], ['heat', 'hit']], ['team', 'meeting', 'need', 'agree', 'keep', 'speak'], '1.03'],
-    ['I', 'Vocales', '/ɪ/', 'La I corta', 'ship', 'Corta y relajada, entre una i y una e del español. Los labios no se estiran.', [['ship', 'sheep'], ['live', 'leave'], ['fill', 'feel'], ['sit', 'seat'], ['hit', 'heat']], ['business', 'minute', 'quick', 'big', 'list', 'fifty'], '1.03'],
-    ['e', 'Vocales', '/e/', 'La E corta', 'bed', 'Como la e del español, un poquito más abierta y corta.', [['bed', 'bad'], ['men', 'man'], ['said', 'sad'], ['pen', 'pan'], ['set', 'sat']], ['help', 'send', 'next', 'check', 'letter', 'ready'], '1.05'],
-    ['ae', 'Vocales', '/æ/', 'La A nasal', 'cat', 'Boca bien abierta, mandíbula abajo, entre una a y una e. Suena un poco nasal.', [['cat', 'cut'], ['bag', 'bug'], ['cap', 'cup'], ['ran', 'run'], ['hat', 'hut']], ['plan', 'manager', 'happy', 'back', 'fact', 'actually'], '1.06'],
-    ['v', 'Vocales', '/ʌ/', 'La A corta', 'cup', 'Una a corta y relajada, con la boca a medio abrir. Es la de budget y month.', [['cup', 'cap'], ['bug', 'bag'], ['cut', 'cat'], ['luck', 'lock'], ['shut', 'shot']], ['budget', 'month', 'money', 'Monday', 'company', 'up'], '1.07'],
+    ['i', 'Vocales', '/iː/', 'La I larga', 'sheep', 'Sonrisa, labios estirados y el sonido largo, como si lo sostuvieras.', [['sheep', 'ship'], ['beat', 'bit'], ['feel', 'fill'], ['seat', 'sit'], ['heat', 'hit']], ['team', 'meeting', 'need', 'agree', 'keep', 'speak'], '1.03'],
+    ['I', 'Vocales', '/ɪ/', 'La I corta', 'ship', 'Corta y relajada, entre una i y una e del español. Los labios no se estiran.', [['ship', 'sheep'], ['bit', 'beat'], ['fill', 'feel'], ['sit', 'seat'], ['hit', 'heat']], ['business', 'minute', 'quick', 'big', 'list', 'fifty'], '1.03'],
+    ['e', 'Vocales', '/e/', 'La E corta', 'pen', 'Como la e del español, un poquito más abierta y corta.', [['pet', 'pat'], ['men', 'man'], ['said', 'sad'], ['pen', 'pan'], ['met', 'mat']], ['help', 'send', 'next', 'check', 'letter', 'ready'], '1.05'],
+    ['ae', 'Vocales', '/æ/', 'La A nasal', 'cat', 'Boca bien abierta, mandíbula abajo, entre una a y una e. Suena un poco nasal.', [['cat', 'cut'], ['bag', 'bug'], ['bat', 'but'], ['ran', 'run'], ['hat', 'hut']], ['plan', 'manager', 'happy', 'back', 'fact', 'actually'], '1.06'],
+    ['v', 'Vocales', '/ʌ/', 'La A corta', 'cup', 'Una a corta y relajada, con la boca a medio abrir. Es la de budget y month.', [['but', 'bat'], ['bug', 'bag'], ['cut', 'cat'], ['luck', 'lock'], ['shut', 'shot']], ['budget', 'month', 'money', 'Monday', 'company', 'up'], '1.07'],
     ['a', 'Vocales', '/ɑː/', 'La A larga', 'car', 'Una a larga y abierta, que sale de atrás, de la garganta.', [['heart', 'hut'], ['cart', 'cut'], ['calm', 'come'], ['march', 'match'], ['bark', 'back']], ['start', 'target', 'part', 'large', 'market', 'charge'], '1.08'],
     ['o', 'Vocales', '/ɒ/', 'La O corta', 'hot', 'Una o corta con los labios redondos y la boca abierta (británico). En americano se acerca a una a.', [['cot', 'cut'], ['lock', 'luck'], ['shot', 'shut'], ['dog', 'dug'], ['not', 'nut']], ['job', 'project', 'problem', 'office', 'stop', 'possible'], '1.09'],
     ['oo', 'Vocales', '/ɔː/', 'La O larga', 'walk', 'Una o larga, con los labios redondos y hacia afuera.', [['walk', 'work'], ['short', 'shirt'], ['born', 'burn'], ['ward', 'word'], ['form', 'firm']], ['call', 'talk', 'report', 'important', 'quarter', 'board'], '1.10'],
@@ -26,8 +26,8 @@
     ['er', 'Vocales', '/ɜː/', 'La e larga de work', 'work', 'Labios relajados, la lengua en el medio y el sonido largo. Que work no suene a walk.', [['work', 'walk'], ['shirt', 'short'], ['burn', 'born'], ['word', 'ward'], ['firm', 'form']], ['work', 'first', 'person', 'early', 'learn', 'turn'], '1.13'],
     ['schwa', 'Vocales', '/ə/', 'La schwa', 'about', 'El sonido más común del inglés: una vocal débil, corta y relajada, en las sílabas sin fuerza. La boca casi no se mueve.', [], ['about', 'today', 'support', 'account', 'agenda', 'problem'], '1.14'],
     ['dip', 'Vocales', '/eɪ/ /əʊ/', 'Los diptongos', 'day', 'Dos vocales que se deslizan una en la otra. Si cortas el deslizamiento, late suena a let y note a not.', [['late', 'let'], ['wait', 'wet'], ['sale', 'sell'], ['note', 'not'], ['coat', 'cot'], ['road', 'rod']], ['day', 'time', 'know', 'now', 'choice', 'here'], '1.15'],
-    ['pb', 'Consonantes', '/p/ /b/', 'P y B', 'pin', 'La p va con un soplido de aire al principio (pon la mano delante de la boca). La b vibra en la garganta.', [['pin', 'bin'], ['pear', 'bear'], ['pull', 'bull'], ['cap', 'cab'], ['rope', 'robe']], ['project', 'plan', 'people', 'budget', 'board', 'problem'], '2.03'],
-    ['td', 'Consonantes', '/t/ /d/', 'T y D', 'ten', 'La lengua toca atrás de los dientes de arriba, no los dientes. La t va con aire; la d vibra, también al final (need, could).', [['ten', 'den'], ['town', 'down'], ['tie', 'die'], ['write', 'ride'], ['bet', 'bed']], ['team', 'today', 'data', 'deadline', 'update', 'need'], '2.03'],
+    ['pb', 'Consonantes', '/p/ /b/', 'P y B', 'pea', 'La p va con un soplido de aire al principio (pon la mano delante de la boca). La b vibra en la garganta.', [['pea', 'bee'], ['pear', 'bear'], ['pull', 'bull'], ['rip', 'rib'], ['rope', 'robe']], ['project', 'plan', 'people', 'budget', 'board', 'problem'], '2.03'],
+    ['td', 'Consonantes', '/t/ /d/', 'T y D', 'ten', 'La lengua toca atrás de los dientes de arriba, no los dientes. La t va con aire; la d vibra, también al final (need, could).', [['ten', 'den'], ['town', 'down'], ['tie', 'die'], ['write', 'ride'], ['bat', 'bad']], ['team', 'today', 'data', 'deadline', 'update', 'need'], '2.03'],
     ['kg', 'Consonantes', '/k/ /g/', 'K y G', 'coat', 'La k va con aire; la g vibra. Al final de la palabra, la g sigue vibrando: bag no es back.', [['coat', 'goat'], ['cold', 'gold'], ['class', 'glass'], ['back', 'bag'], ['pick', 'pig']], ['call', 'client', 'cost', 'goal', 'agree', 'big'], '2.03'],
     ['fv', 'Consonantes', '/f/ /v/', 'F y V', 'fan', 'Los dientes de arriba tocan el labio de abajo. La f es solo aire; la v es lo mismo, pero vibra.', [['fan', 'van'], ['fine', 'vine'], ['safe', 'save'], ['few', 'view'], ['leaf', 'leave']], ['value', 'review', 'very', 'available', 'provide', 'deliver'], '2.05'],
     ['bv', 'Consonantes', '/b/ /v/', 'B y V', 'very', 'En inglés son dos sonidos distintos: la b con los dos labios, la v con los dientes sobre el labio. Si dices b, very suena a berry.', [['very', 'berry'], ['vest', 'best'], ['vote', 'boat'], ['van', 'ban'], ['vet', 'bet']], ['very', 'value', 'review', 'video', 'level', 'available'], '2.05'],
@@ -36,8 +36,8 @@
     ['sh', 'Consonantes', '/ʃ/ /tʃ/', 'SH y CH', 'share', 'La sh es un shhh suave y continuo, sin golpe. La ch empieza con un golpe de t: chair. Si dices ch, share suena a chair.', [['share', 'chair'], ['sheep', 'cheap'], ['wash', 'watch'], ['cash', 'catch'], ['she', 'see'], ['ship', 'sip']], ['share', 'session', 'decision', 'usually', 'check', 'change'], '2.06'],
     ['j', 'Consonantes', '/dʒ/ /j/', 'J y Y', 'job', 'La j del inglés es como una ch que vibra: job, manager. La y de yes es suave, sin golpe: si la endureces, yes suena a Jess.', [['cheap', 'jeep'], ['choke', 'joke'], ['rich', 'ridge'], ['yet', 'jet'], ['yolk', 'joke']], ['job', 'manager', 'budget', 'project', 'yes', 'year'], '2.06'],
     ['zh', 'Consonantes', '/ʒ/', 'La /ʒ/ de pleasure', 'pleasure', 'Es una sh que vibra, suave y continua, sin golpe. No es una y, ni una s, ni la j de job.', [['lesion', 'legion'], ['leisure', 'ledger']], ['pleasure', 'usually', 'decision', 'vision', 'casual', 'television'], '2.06'],
-    ['l', 'Consonantes', '/l/', 'La L', 'light', 'Al principio es clara, como en español (light). Al final, la lengua va más atrás y suena más oscura (feel, call).', [['light', 'right'], ['lead', 'read'], ['lock', 'rock'], ['fly', 'fry'], ['play', 'pray']], ['level', 'call', 'feel', 'deal', 'email', 'plan'], '2.07'],
-    ['r', 'Consonantes', '/r/', 'La R', 'right', 'La lengua no toca nada y no vibra: se curva hacia atrás. Nada de erre fuerte del español.', [['right', 'light'], ['read', 'lead'], ['rock', 'lock'], ['fry', 'fly'], ['pray', 'play']], ['report', 'result', 'review', 'ready', 'priority', 'around'], '2.08'],
+    ['l', 'Consonantes', '/l/', 'La L', 'light', 'Al principio es clara, como en español (light). Al final, la lengua va más atrás y suena más oscura (feel, call).', [['light', 'right'], ['lane', 'rain'], ['lock', 'rock'], ['fly', 'fry'], ['play', 'pray']], ['level', 'call', 'feel', 'deal', 'email', 'plan'], '2.07'],
+    ['r', 'Consonantes', '/r/', 'La R', 'right', 'La lengua no toca nada y no vibra: se curva hacia atrás. Nada de erre fuerte del español.', [['right', 'light'], ['rain', 'lane'], ['rock', 'lock'], ['fry', 'fly'], ['pray', 'play']], ['report', 'result', 'review', 'ready', 'priority', 'around'], '2.08'],
     ['h', 'Consonantes', '/h/', 'La H', 'hold', 'Un soplido suave, como empañar un vidrio. Ni muda ni la j fuerte del español.', [['hold', 'old'], ['hear', 'ear'], ['heat', 'eat'], ['hate', 'eight'], ['hair', 'air'], ['hand', 'and']], ['help', 'how', 'have', 'handle', 'half', 'hire'], '2.08'],
     ['n', 'Consonantes', '/n/ /ŋ/', 'N y NG', 'sing', 'La ng se hace atrás, en la garganta, sin una g al final: sing, no sing-g. Y la m final cierra los labios: team, no tin.', [['thin', 'thing'], ['ban', 'bang'], ['sin', 'sing'], ['ran', 'rang'], ['win', 'wing']], ['meeting', 'morning', 'working', 'planning', 'long', 'team'], '2.08'],
     ['w', 'Consonantes', '/w/', 'La W', 'week', 'Labios redondos, como para decir u, y abres: week. Sin g delante (no gweek) y sin confundirla con la v.', [['west', 'vest'], ['wine', 'vine'], ['wet', 'vet'], ['worse', 'verse']], ['week', 'would', 'work', 'quarter', 'question', 'wait'], '2.08']
@@ -96,7 +96,10 @@
     };
     probar(v1, false);
   });
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  // En iPhone/iPad el dictado del navegador se traba o queda bloqueado dentro de la app (Flor, 12/12):
+  // ahí se practica grabándose y escuchándose, que sí funciona.
+  const esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const SR = esIOS ? null : (window.SpeechRecognition || window.webkitSpeechRecognition);
   function escuchar() {
     return new Promise((ok, mal) => {
       if (!SR) return mal(new Error('sin-dictado'));
@@ -104,7 +107,8 @@
       let listo = false;
       r.onresult = (e) => { listo = true; ok([...e.results[0]].map((a) => a.transcript.trim())); };
       r.onerror = (e) => { if (!listo) mal(new Error(e.error || 'error')); };
-      r.onend = () => { if (!listo) mal(new Error('silencio')); };
+      r.onend = () => { clearTimeout(corte); if (!listo) mal(new Error('silencio')); };
+      const corte = setTimeout(() => { try { r.stop(); } catch (e) {} }, 8000); // nunca queda colgado en «Te escucho…»
       r.start();
     });
   }
@@ -129,9 +133,9 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶ UK o ▶ US: es la grabación del diccionario Oxford, en británico y en americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
-<li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje.</span></li>
+<li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje. En iPhone: te grabas y te escuchas.</span></li>
 <li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li>
-<li><b>5 · La frase trampa</b><span>Una frase de trabajo llena del sonido, en lento, normal y rápido. Pasas de nivel cuando el dictado la entiende entera.</span></li></ul></section>`;
+<li><b>5 · La frase trampa</b><span>Una frase de trabajo llena del sonido, en lento, normal y rápido. Pasas de nivel cuando el dictado la entiende entera. En iPhone: te grabas en cada velocidad y te escuchas.</span></li></ul></section>`;
   }
 
   function sonido(s) {
@@ -140,17 +144,22 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Todos los sonidos</a></p><span class="eyebrow">${esc(s.grupo)} · Módulo 4</span><h1><span class="ipa big">${esc(s.ipa)}</span> ${esc(s.nombre)}</h1></div></div>
 <section class="card"><span class="eyebrow">1 · Cómo se hace</span><p>${esc(s.como)}</p><p class="small muted">Ejemplo: ${pill(s.ej)}</p></section>
 ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que cambian el mensaje</span><div class="pares">${pares.map(([a, b]) => `<div class="par">${pill(a)}<span class="muted">·</span>${pill(b)}</div>`).join('')}</div></section>
-<section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voces británicas y americanas mezcladas.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
+<section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voz americana.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
 <section class="card"><span class="eyebrow">Tus palabras del trabajo</span><div class="pares">${s.palabras.map(pill).join('')}</div></section>
 <section class="card" id="decir"><span class="eyebrow">3 · Dilo y mira si se entiende</span>
 ${SR ? `${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app te tira una palabra al azar. La dices y el dictado tiene que adivinar cuál fue. Diez rondas: si te entiende 8, se entiende claro.</p>
 <div id="r-zona"><div class="row"><button type="button" class="btn" id="r-empezar">Empezar</button></div></div>
 <details class="libre"><summary class="small">Práctica libre: elige tú la palabra</summary>` : '<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>'}
 <div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>${pares.length ? '</details>' : ''}`
-    : `<p class="muted small">Tu navegador no tiene dictado. Abre esta página en Chrome (Android o computadora) o en Safari (iPhone), o haz la prueba del dictado con el teclado de tu celular: abre una nota, toca el micrófono del teclado en inglés y di las palabras.</p>`}
+    : `<p class="muted small">Elige una palabra, escucha el modelo, grábate diciéndola y escúchate. ¿Suena igual? Si no, vuelve al paso 1 y prueba otra vez.</p>
+<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn ghost" id="d-oir">▶ Modelo</button></div>
+<div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div>`}
 </section>
 <section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Escucha el modelo, grábate diciendo las palabras del trabajo y escúchate. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
-<div class="row"><button type="button" class="btn" id="g-rec">● Grabarme</button><audio id="g-audio" controls hidden></audio></div></section>
+<div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>
+${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila lento, después normal y después rápido: grábate en cada velocidad y escúchate. Que se escuchen bien las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
+<p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u>${esc(p)}</u>` : esc(p))).join(' ')}</p>
+<div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
 ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
 <div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
@@ -214,7 +223,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
           m.disabled = true; fb.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b></span>';
           let alts;
           try { alts = await escuchar(); } catch (e) {
-            fb.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y dila un poco más fuerte.';
+            fb.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y dila un poco más fuerte.';
             m.disabled = false; return;
           }
           const top = limpio(alts[0] || '').split(' ');
@@ -254,7 +263,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
             prog[s.id] = max; guardar({ trampa: prog });
           } else res.innerHTML = `Entendió: <i>${esc(alts[0] || '…')}</i><br>Las palabras en rojo no las escuchó. Dilas sueltas, despacio, y prueba otra vez.`;
         } catch (e) {
-          res.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y di la frase completa.';
+          res.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y di la frase completa.';
         }
         m.disabled = false; pintar();
       };
@@ -269,12 +278,14 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
         res.innerHTML = ok ? `✓ Entendió <b>${esc(alts[0])}</b>. ¡Se entiende claro!`
           : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo ${pill(w)}, mira cómo se hace (paso 1) y prueba otra vez.`;
       } catch (e) {
-        res.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y di la palabra un poco más fuerte.';
+        res.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y di la palabra un poco más fuerte.';
       }
       mic.disabled = false;
     };
-    const rec = $('#g-rec');
-    if (rec) {
+    const oirM = $('#d-oir');
+    if (oirM) oirM.onclick = () => sonar($('#d-pal').value, 'us');
+    $$('.grab-rec').forEach((rec) => {
+      const audio = rec.parentElement.querySelector('.grab-audio');
       if (!navigator.mediaDevices || !window.MediaRecorder) { rec.disabled = true; rec.textContent = 'Tu navegador no permite grabar'; return; }
       let mr = null, partes = [];
       rec.onclick = async () => {
@@ -283,11 +294,11 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
           const st = await navigator.mediaDevices.getUserMedia({ audio: true });
           mr = new MediaRecorder(st); partes = [];
           mr.ondataavailable = (e) => partes.push(e.data);
-          mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); const a = $('#g-audio'); a.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); a.hidden = false; rec.textContent = '● Grabarme de nuevo'; };
+          mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); audio.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); audio.hidden = false; rec.textContent = '● Grabarme de nuevo'; };
           mr.start(); rec.textContent = '■ Terminar';
         } catch (e) { rec.textContent = 'Activa el micrófono para grabarte'; }
       };
-    }
+    });
   }
 
   function montarTest() {
