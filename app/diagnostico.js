@@ -1,0 +1,216 @@
+// AT WORK · Entrena y descubre qué reforzar.
+// Un entrenamiento de opción múltiple con lo que enseña el programa. Cada vez salen preguntas distintas del banco
+// (2 por tema, al azar, con las opciones mezcladas). Al final: qué temas reforzar, su clase y más ejercicios.
+// Todo queda en el navegador de la alumna.
+(function () {
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const LS = 'atw-entrena-v1';
+  const hist = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
+  const guardar = (o) => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(hist(), o))); } catch (e) {} };
+  const mezclar = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  const POR_RONDA = 2;
+
+  // tema: [nombre, clase del programa, preguntas: [frase, opciones (la primera es la correcta), por qué]]
+  const T = {
+    tiempos: ['Tiempos verbales', 'M3 · The Verb System (Partes 1 a 4)', [
+      ['I ___ in this company since 2021.', ['have worked', 'work', 'am working', 'worked'], 'Desde un momento del pasado hasta hoy: present perfect (have worked).'],
+      ['We ___ the report yesterday afternoon.', ['finished', 'have finished', 'finish', 'were finish'], 'Momento terminado del pasado (yesterday): past simple.'],
+      ['Sorry, I can\'t talk now. I ___ a presentation.', ['am preparing', 'prepare', 'prepared', 'have prepare'], 'Algo que pasa justo ahora: present continuous.'],
+      ['The meeting ___ at 10 every Monday.', ['starts', 'is starting', 'start', 'has started'], 'Rutina u horario fijo: present simple con -s.'],
+      ['I ___ you as soon as I get the numbers.', ['will call', 'call', 'am calling', 'called'], 'Una decisión o promesa sobre el futuro: will.'],
+      ['When the client called, we ___ the contract.', ['were reviewing', 'reviewed', 'are reviewing', 'have reviewed'], 'Una acción en progreso interrumpida por otra: past continuous.'],
+      ['We ___ the launch for next month. It\'s already in the calendar.', ['are planning', 'plan', 'will plan', 'planned'], 'Un plan ya arreglado: present continuous con sentido de futuro.'],
+      ['By the end of the year, we ___ three new markets.', ['will have opened', 'will open', 'open', 'have opened'], 'Algo que va a estar terminado antes de un momento futuro: future perfect.']
+    ]],
+    patterns: ['Verb patterns: to o -ing', 'M3 · Verb Patterns: to or ing?', [
+      ['I look forward to ___ from you.', ['hearing', 'hear', 'heard', 'to hear'], 'look forward to + -ing (el to es una preposición).'],
+      ['We decided ___ the deadline.', ['to extend', 'extending', 'extend', 'extended'], 'decide + to + verbo.'],
+      ['Would you mind ___ the door?', ['closing', 'to close', 'close', 'closed'], 'mind + -ing.'],
+      ['She suggested ___ the meeting to Friday.', ['moving', 'to move', 'move', 'moved'], 'suggest + -ing (o suggest that we move…).'],
+      ['I need ___ my manager before I confirm.', ['to check with', 'checking with', 'check with', 'checked with'], 'need + to + verbo.'],
+      ['They agreed ___ the price.', ['to reduce', 'reducing', 'reduce', 'reduced'], 'agree + to + verbo.'],
+      ['I\'m used to ___ in English every day.', ['working', 'work', 'worked', 'to work'], 'be used to + -ing = estar acostumbrada a.'],
+      ['We can\'t afford ___ this client.', ['to lose', 'losing', 'lose', 'lost'], 'afford + to + verbo.']
+    ]],
+    traducir: ['No traducir del español', 'M3 · Stop translating the pattern!', [
+      ['Can you ___ how the process works?', ['explain to me', 'explain me', 'explain me about', 'explain about me'], 'explain something to someone: nunca «explain me».'],
+      ['We need to ___ the budget in the next meeting.', ['discuss', 'discuss about', 'discuss of', 'discuss on'], 'discuss va sin preposición: discuss the budget.'],
+      ['It depends ___ the client\'s answer.', ['on', 'of', 'from', 'in'], 'depend on, no «depend of».'],
+      ['I\'m responsible ___ the onboarding process.', ['for', 'of', 'about', 'to'], 'responsible for.'],
+      ['We need to ___ progress this quarter.', ['make', 'do', 'take', 'have'], 'make progress, no «do progress».'],
+      ['Please ___ me know if you have any questions.', ['let', 'make', 'say', 'tell'], 'let me know = avísame.'],
+      ['I ___ a mistake in the last slide.', ['made', 'did', 'had', 'took'], 'make a mistake, no «do a mistake».'],
+      ['She is married ___ a colleague from Sales.', ['to', 'with', 'of', 'at'], 'married to, no «married with».']
+    ]],
+    articulos: ['Artículos y concordancia', 'M3 · Nouns, Articles & Agreement', [
+      ['___ is very important in this role.', ['Communication', 'The communication', 'A communication', 'Communicate'], 'Hablando en general, un sustantivo abstracto va sin the.'],
+      ['Can you send me ___ information about the project?', ['the', 'an', 'a', 'some an'], 'information es incontable: nunca «an information».'],
+      ['The team ___ working on the new version.', ['is', 'are being', 'be', 'were being'], 'the team como unidad: is (en británico también are).'],
+      ['We received a lot of ___ from the clients.', ['feedback', 'feedbacks', 'a feedback', 'the feedbacks'], 'feedback es incontable: no lleva -s.'],
+      ['She works as ___ engineer.', ['an', 'a', 'the', '—'], 'Profesiones llevan a/an: an engineer.'],
+      ['Each of the managers ___ a report.', ['has', 'have', 'are having', 'having'], 'each of … + verbo en singular.'],
+      ['I\'ll give you some ___ about the presentation.', ['advice', 'advices', 'an advice', 'advise'], 'advice es incontable; advise es el verbo.'],
+      ['The ___ is higher than we expected.', ['cost', 'costs is', 'costes', 'a cost'], 'Sustantivo en singular, verbo en singular.']
+    ]],
+    comparativos: ['Comparativos y superlativos', 'M3 · Comparatives & Superlatives', [
+      ['The new system is ___ than the old one.', ['faster', 'more faster', 'more fast', 'fastest'], 'Una sílaba: -er, sin more.'],
+      ['This is ___ option we have.', ['the best', 'the most best', 'the better', 'best'], 'Superlativo irregular: the best.'],
+      ['Our costs are higher than ___ 2025.', ['in', 'on', '—', 'at'], 'Comparas el mismo dato en dos años: in 2025.'],
+      ['Sales are lower than ___ last month.', ['—', 'in', 'on', 'the'], 'last + período va sin preposición.'],
+      ['Delivery is ___ faster now.', ['much', 'very', 'more', 'too'], 'very no va con comparativos: much faster.'],
+      ['It isn\'t ___ expensive as we thought.', ['as', 'so much', 'than', 'more'], 'not as … as.'],
+      ['We received ___ complaints this year.', ['fewer', 'less', 'lesser', 'more few'], 'Contables (complaints): fewer.'],
+      ['This is ___ project I\'ve ever worked on.', ['the most interesting', 'the more interesting', 'most interesting', 'the interestingest'], 'Adjetivo largo: the most + adjetivo.']
+    ]],
+    preguntas: ['Preguntas y preguntas indirectas', 'M3 · Questions & Indirect Questions', [
+      ['Could you tell me where ___?', ['the meeting room is', 'is the meeting room', 'the meeting room it is', 'is it the meeting room'], 'En la pregunta indirecta, el orden es de afirmación: where the room is.'],
+      ['___ the client approve the budget?', ['Did', 'Was', 'Has', 'Do'], 'Pasado simple: Did + verbo base.'],
+      ['Do you know when ___?', ['the report is due', 'is the report due', 'is due the report', 'due is the report'], 'Orden de afirmación después de do you know.'],
+      ['How long ___ you been working here?', ['have', 'are', 'did', 'do'], 'How long have you been + -ing.'],
+      ['I was wondering if you ___ help me with this.', ['could', 'can to', 'could to', 'may to'], 'I was wondering if you could… es la forma más amable.'],
+      ['What ___ you think about the proposal?', ['do', 'are', 'does', 'is'], 'Present simple: What do you think…?'],
+      ['___ is responsible for this account?', ['Who', 'Whom', 'Which', 'What person is'], 'Who como sujeto, sin do.'],
+      ['Can you tell me what time ___?', ['the call starts', 'does the call start', 'starts the call', 'the call does start'], 'Indirecta: sin do y con orden de afirmación.']
+    ]],
+    relativas: ['Relativas y «lo que»', 'M3 · Relative Clauses (Partes 1 y 2)', [
+      ['I agree with ___ you said.', ['what', 'that', 'which', '—'], '«lo que» sin nombrar la cosa: what.'],
+      ['This is the information ___ I need.', ['that', 'what', 'who', 'where'], 'Hay un sustantivo antes (the information): that.'],
+      ['___ matters most is the deadline.', ['What', 'That', 'Which', 'The that'], '«Lo que más importa»: What matters most…'],
+      ['The colleague ___ helped me is from Brazil.', ['who', 'which', 'what', 'whose'], 'Personas: who (o that).'],
+      ['The things ___ matter most are quality and speed.', ['that', '—', 'what', 'who'], 'that es el sujeto: no se puede omitir.'],
+      ['The manager ___ team won the award is my boss.', ['whose', 'who', 'which', 'that his'], 'whose = cuyo.'],
+      ['Our strategy is aligned with ___ we discussed.', ['what', 'that', 'which that', '—'], 'Después de with falta «lo que»: what.'],
+      ['The report, ___ I sent yesterday, has some errors.', ['which', 'that', 'what', 'who'], 'Información extra entre comas: which (no that).']
+    ]],
+    modales: ['Modales', 'M3 · Modals: Say How Strong You Mean It', [
+      ['You ___ send the report today. The deadline is tomorrow.', ['should', 'must to', 'should to', 'have'], 'Un consejo: should + verbo base.'],
+      ['We ___ finish this by Friday. The client requires it.', ['have to', 'should', 'could', 'might'], 'Obligación externa: have to.'],
+      ['It ___ rain later, so let\'s meet online.', ['might', 'must', 'should to', 'can to'], 'Posibilidad: might.'],
+      ['You ___ wear a suit. The meeting is informal.', ['don\'t have to', 'mustn\'t', 'can\'t', 'shouldn\'t to'], 'No es necesario: don\'t have to (mustn\'t = está prohibido).'],
+      ['___ I ask a quick question?', ['Could', 'Must', 'Should to', 'Would to'], 'Pedir permiso con amabilidad: Could I…?'],
+      ['She ___ be in a meeting. She isn\'t answering.', ['must', 'should to', 'has', 'can to'], 'Deducción casi segura: must be.'],
+      ['We ___ have checked the numbers before sending it.', ['should', 'must', 'could to', 'had'], 'Crítica sobre el pasado: should have + participio.'],
+      ['I ___ able to join the call tomorrow.', ['won\'t be', 'can\'t be', 'don\'t can', 'mustn\'t'], 'Futuro de can: will (not) be able to.']
+    ]],
+    condicionales: ['Condicionales', 'M3 · Conditionals for Real Work Situations', [
+      ['If the client ___, we will start next week.', ['agrees', 'will agree', 'agreed', 'would agree'], 'Primer condicional: if + presente, will + verbo.'],
+      ['If I ___ more time, I would review it again.', ['had', 'have', 'will have', 'would have'], 'Segundo condicional (hipotético): if + pasado, would.'],
+      ['If we ___ earlier, we would have won the contract.', ['had applied', 'applied', 'would apply', 'have applied'], 'Tercer condicional: if + had + participio, would have.'],
+      ['If you heat water to 100 °C, it ___.', ['boils', 'will boil', 'would boil', 'boiled'], 'Verdad general: if + presente, presente.'],
+      ['I ___ you if I hear anything.', ['will tell', 'would tell', 'tell', 'told'], 'Primer condicional: will + verbo.'],
+      ['Unless we reduce costs, we ___ meet the target.', ['won\'t', 'will', 'wouldn\'t', 'don\'t'], 'unless = if not: won\'t.'],
+      ['What would you do if you ___ the manager?', ['were', 'are', 'will be', 'had been being'], 'Hipótesis: if I/you were…'],
+      ['If I had known about the meeting, I ___.', ['would have come', 'would come', 'will come', 'came'], 'Tercer condicional: would have + participio.']
+    ]],
+    pasiva: ['Voz pasiva', 'M3 · Passive Voice for Processes & Reporting', [
+      ['The report ___ by the finance team every month.', ['is prepared', 'prepares', 'is preparing', 'prepared'], 'Proceso, sin importar quién: is + participio.'],
+      ['The contract ___ yesterday.', ['was signed', 'signed', 'has signed', 'is signed'], 'Pasado: was + participio.'],
+      ['The new system ___ next quarter.', ['will be launched', 'will launch', 'is launch', 'will launched'], 'Futuro pasivo: will be + participio.'],
+      ['The issue ___ already ___.', ['has / been solved', 'has / solved', 'is / solve', 'was / solving'], 'Present perfect pasivo: has been + participio.'],
+      ['All the invoices ___ checked before payment.', ['must be', 'must', 'must being', 'must to be'], 'Modal pasivo: must be + participio.'],
+      ['The meeting ___ because the CEO was sick.', ['was cancelled', 'cancelled', 'was cancel', 'has cancel'], 'was + participio.'],
+      ['It ___ that the market will grow next year.', ['is expected', 'expects', 'is expecting', 'expected is'], 'Pasiva impersonal: It is expected that…'],
+      ['The samples ___ to the lab right now.', ['are being sent', 'are sent now', 'are sending', 'being sent'], 'Ahora mismo, pasivo: are being + participio.']
+    ]],
+    reported: ['Reported speech', 'M3 · Reported Speech & Reporting Information', [
+      ['She said she ___ the email.', ['had sent', 'has sent', 'sends', 'have sent'], 'Contar lo que alguien dijo: un paso atrás en el tiempo (sent → had sent).'],
+      ['He told ___ that the deadline had changed.', ['us', 'to us', '—', 'for us'], 'tell + persona (told us); say sin persona.'],
+      ['The client asked if we ___ deliver on Friday.', ['could', 'can we', 'could we', 'do'], 'Pregunta contada: if + orden de afirmación (we could).'],
+      ['My manager asked me ___ the presentation.', ['to update', 'update', 'updating', 'that I update'], 'Pedidos contados: ask someone to + verbo.'],
+      ['She said, "I will call you." → She said she ___ call me.', ['would', 'will', 'can', 'is'], 'will pasa a would.'],
+      ['He ___ that the results were positive.', ['said', 'told', 'said me', 'told that'], 'say + that (sin persona); tell necesita persona.'],
+      ['They asked where ___.', ['the office was', 'was the office', 'is the office', 'the office is it'], 'Pregunta contada: orden de afirmación.'],
+      ['She recommended ___ a backup plan.', ['having', 'to have', 'have', 'us have to'], 'recommend + -ing (o recommend that we have).']
+    ]],
+    wordfam: ['Word families', 'M3 · Word Families & Nominalization', [
+      ['We need to make a ___ today.', ['decision', 'decide', 'decisive', 'decided'], 'Después de make a: sustantivo (decision).'],
+      ['The ___ of the project depends on the budget.', ['success', 'successful', 'succeed', 'successfully'], 'Después de the: sustantivo.'],
+      ['It was a very ___ meeting.', ['productive', 'product', 'production', 'productively'], 'Antes del sustantivo: adjetivo.'],
+      ['She explained it very ___.', ['clearly', 'clear', 'clarity', 'clarify'], 'Para describir cómo: adverbio (-ly).'],
+      ['We are waiting for their ___.', ['approval', 'approve', 'approved', 'approving'], 'Después de their: sustantivo.'],
+      ['The ___ of the new system took two weeks.', ['implementation', 'implement', 'implemented', 'implementing'], 'Nominalización: implement → implementation.'],
+      ['This tool will ___ the process.', ['simplify', 'simple', 'simplicity', 'simply'], 'Después de will: verbo.'],
+      ['There was a significant ___ in sales.', ['increase', 'increasing', 'increased', 'increasingly'], 'Después de a significant: sustantivo.']
+    ]]
+  };
+  const IDS = Object.keys(T);
+
+  function armarRonda() {
+    const r = [];
+    IDS.forEach((id) => mezclar(T[id][2].map((q, i) => i)).slice(0, POR_RONDA).forEach((i) => r.push({ id, i })));
+    return mezclar(r);
+  }
+
+  function inicio() {
+    const h = hist(), ult = h.ultimo;
+    const reforzar = ult ? ult.reforzar || [] : [];
+    return `<div class="head"><div><span class="eyebrow">Tu práctica</span><h1>Entrena y descubre qué reforzar</h1></div></div>
+<p class="muted intro">Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.</p>
+<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 10 minutos</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Al final ves qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
+${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
+${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}</section>` : ''}
+${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">Tu progreso</span><ul class="dates">${h.historial.slice(-6).reverse().map((x) => `<li><b>${esc(new Date(x.fecha).toLocaleDateString('es'))}</b><span>${x.bien} de ${x.total}</span></li>`).join('')}</ul></section>` : ''}`;
+  }
+  const listaReforzar = (ids) => `<ul class="dates">${ids.map((id) => `<li><b>${esc(T[id][0])}</b><span>Mira <i>${esc(T[id][1])}</i> y practica: <a href="#entrena/refuerzo/${id}">Ejercicios de ${esc(T[id][0].toLowerCase())}</a></span></li>`).join('')}</ul>`;
+
+  function preguntaHTML(q, n, total) {
+    const [frase, op] = T[q.id][2][q.i];
+    q.op = q.op || mezclar(op.map((o, k) => ({ o, ok: k === 0 })));
+    return `<p class="small muted">${n} de ${total} · ${esc(T[q.id][0])}</p><p class="pz-txt">${esc(frase).replace('___', '<span class="hueco">____</span>')}</p><div class="opciones col">${q.op.map((x, k) => `<button type="button" class="btn ghost op" data-k="${k}">${esc(x.o)}</button>`).join('')}</div><p class="small" id="en-fb"></p>`;
+  }
+
+  function correr(zona, ronda, conExplicacion, alTerminar) {
+    let i = 0; const res = [];
+    const paso = () => {
+      if (i >= ronda.length) return alTerminar(res);
+      const q = ronda[i];
+      zona.innerHTML = preguntaHTML(q, i + 1, ronda.length);
+      $$('.op', zona).forEach((b) => (b.onclick = () => {
+        const si = q.op[+b.dataset.k].ok; res.push({ id: q.id, si });
+        if (!conExplicacion) { i++; return paso(); }
+        $$('.op', zona).forEach((x, k) => { x.disabled = true; if (q.op[k].ok) x.classList.add('si'); });
+        if (!si) b.classList.add('no');
+        $('#en-fb', zona).innerHTML = `${si ? '✓ ' : ''}${esc(T[q.id][2][q.i][2])} <button type="button" class="linkbtn small" id="en-sig">Siguiente →</button>`;
+        $('#en-sig', zona).onclick = () => { i++; paso(); };
+      }));
+    };
+    paso();
+  }
+
+  function ronda() {
+    return `<div class="head"><div><p><a class="linkbtn small" href="#entrena">← Entrena y descubre</a></p><span class="eyebrow">Entrenamiento</span><h1>Responde lo que te sale</h1></div></div><section class="card" id="en-z"></section>`;
+  }
+  function montarRonda() {
+    const zona = $('#en-z'), r = armarRonda();
+    correr(zona, r, false, (res) => {
+      const por = {}; res.forEach((x) => { por[x.id] = por[x.id] || [0, 0]; por[x.id][1]++; if (x.si) por[x.id][0]++; });
+      const reforzar = IDS.filter((id) => por[id] && por[id][0] < por[id][1]).sort((a, b) => por[a][0] - por[b][0]);
+      const bien = res.filter((x) => x.si).length, h = hist();
+      const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar };
+      guardar({ ultimo: ult, historial: (h.historial || []).concat([{ fecha: ult.fecha, bien, total: res.length }]).slice(-20) });
+      zona.innerHTML = `<h2>${bien} de ${res.length}</h2>
+<div class="tbl"><table><thead><tr><th>Tema</th><th>Resultado</th></tr></thead><tbody>${IDS.map((id) => `<tr><td>${esc(T[id][0])}</td><td><span class="pill ${por[id][0] === por[id][1] ? 'ok' : por[id][0] ? 'warn' : 'bad'}">${por[id][0]} de ${por[id][1]}</span></td></tr>`).join('')}</tbody></table></div>
+${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todos los temas. Vuelve a entrenar en unas semanas: las preguntas cambian.</p>'}
+<div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
+    });
+  }
+
+  function refuerzo(id) {
+    return `<div class="head"><div><p><a class="linkbtn small" href="#entrena">← Entrena y descubre</a></p><span class="eyebrow">Refuerzo · ${esc(T[id][1])}</span><h1>${esc(T[id][0])}</h1></div></div><section class="card" id="en-z"></section>`;
+  }
+  function montarRefuerzo(id) {
+    const zona = $('#en-z');
+    const r = mezclar(T[id][2].map((q, i) => ({ id, i })));
+    correr(zona, r, true, (res) => {
+      const bien = res.filter((x) => x.si).length;
+      zona.innerHTML = `<h2>${bien} de ${res.length}</h2><p class="muted">${bien >= res.length - 1 ? '¡Muy bien! Este tema ya lo tienes. Ahora úsalo en tu próxima situación real.' : 'Mira de nuevo la clase y vuelve a hacer estos ejercicios: el orden y las opciones cambian.'}</p><p class="small">Clase: <i>${esc(T[id][1])}</i></p><div class="row"><a class="btn ghost" href="#entrena/refuerzo/${id}" onclick="setTimeout(()=>location.reload(),0)">Otra vez</a><a class="btn" href="#entrena">Volver</a></div>`;
+    });
+  }
+
+  window.ATW_ENTRENA = {
+    html(a, b) { if (a === 'ronda') return ronda(); if (a === 'refuerzo' && T[b]) return refuerzo(b); return inicio(); },
+    mount(a, b) { if (a === 'ronda') return montarRonda(); if (a === 'refuerzo' && T[b]) return montarRefuerzo(b); }
+  };
+})();

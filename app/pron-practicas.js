@@ -34,6 +34,32 @@
   }
   const norm = (s) => String(s).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
   const mezclar = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+  // Escenas reales dentro de la app: reproductor de YouGlish (recortes de videos reales en el momento justo de la frase).
+  let ygListo = null, ygN = 0;
+  function cargarYG() {
+    if (ygListo) return ygListo;
+    ygListo = new Promise((ok) => {
+      if (window.YG && window.YG.Widget) return ok();
+      window.onYouglishAPIReady = () => ok();
+      const s = document.createElement('script'); s.src = 'https://youglish.com/public/emb/widget.js'; s.async = true; document.head.appendChild(s);
+    });
+    return ygListo;
+  }
+  async function abrirEscena(btn) {
+    let box = btn.nextElementSibling;
+    if (!box || !box.classList.contains('yg-box')) { box = document.createElement('div'); box.className = 'yg-box'; btn.after(box); }
+    if (box.dataset.abierto) { box.innerHTML = ''; delete box.dataset.abierto; btn.textContent = btn.dataset.lbl; return; }
+    box.dataset.abierto = '1'; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent = '✕ Cerrar la escena';
+    const id = 'ygw' + ++ygN;
+    box.innerHTML = `<div id="${id}"></div><p class="small muted">Recortes de videos reales · Powered by <a href="https://youglish.com" target="_blank" rel="noopener">YouGlish.com</a></p>`;
+    await cargarYG();
+    try {
+      const w = new window.YG.Widget(id, { width: Math.min(640, box.clientWidth || 360), components: 9, autoStart: 1, events: { onFetchDone: (e) => { if (!e.totalResult) box.querySelector('#' + id).innerHTML = '<p class="small muted">No encontré una escena con esta frase. Prueba con otra.</p>'; } } });
+      w.fetch(btn.dataset.q, 'english', btn.dataset.acc || undefined);
+    } catch (e) { box.innerHTML = '<p class="small muted">No se pudo cargar la escena. Revisa tu conexión y vuelve a tocar.</p>'; }
+  }
+  const escena = (q, acc, lbl) => `<button type="button" class="linkbtn small esc-btn" data-q="${esc(q)}"${acc ? ` data-acc="${esc(acc)}"` : ''}>${lbl || '🎬 Verlo en una escena real'}</button>`;
+  const OX_OK = new Set(['called', 'planned', 'agreed', 'decided', 'fixed', 'changed', 'finished', 'wanted', 'closed', 'works']);
   const play = (w) => `<button type="button" class="pa pa-ox" data-w="${esc(w)}" aria-label="Escuchar ${esc(w)}">▶</button>`;
   const say = (t, lbl) => `<button type="button" class="pa pa-tts" data-t="${esc(t)}" aria-label="Escuchar">${lbl || '▶'}</button>`;
 
@@ -69,13 +95,26 @@
   const ACENTO = [['de·vel·op', 1], ['cal·en·dar', 0], ['com·mit·tee', 1], ['in·for·ma·tion', 2], ['pho·to·graph', 0], ['pho·tog·ra·pher', 1], ['e·con·o·my', 1], ['ec·o·nom·ic', 2], ['a·nal·y·sis', 1], ['an·a·lyze', 0], ['ca·reer', 1], ['dead·line', 0], ['man·ag·er', 0], ['in·ter·est·ing', 0], ['de·ter·mine', 1], ['ho·tel', 1], ['ad·vice', 1], ['im·por·tant', 1]];
   // frase, palabra, opciones de acento, correcta
   const VN = [['There was an increase in sales.', 'increase', ['IN-crease', 'in-CREASE'], 0, 'Sustantivo: la fuerza va adelante.'], ['We need to increase the budget.', 'increase', ['IN-crease', 'in-CREASE'], 1, 'Verbo: la fuerza va atrás.'], ['Can you record the meeting?', 'record', ['REC-ord', 're-CORD'], 1, 'Verbo: re-CORD.'], ['I keep a record of every call.', 'record', ['REC-ord', 're-CORD'], 0, 'Sustantivo: REC-ord.'], ['I will present the results.', 'present', ['PRES-ent', 'pre-SENT'], 1, 'Verbo: pre-SENT.'], ['It was a great present.', 'present', ['PRES-ent', 'pre-SENT'], 0, 'Sustantivo: PRES-ent.'], ['We conducted a survey.', 'conducted', ['CON-duct-ed', 'con-DUCT-ed'], 1, 'Verbo: con-DUCT.'], ['His conduct was professional.', 'conduct', ['CON-duct', 'con-DUCT'], 0, 'Sustantivo: CON-duct.'], ['Do you object to the plan?', 'object', ['OB-ject', 'ob-JECT'], 1, 'Verbo: ob-JECT.'], ['Sales will decrease next year.', 'decrease', ['DE-crease', 'de-CREASE'], 1, 'Verbo: de-CREASE.']];
-  // frase, fenómeno, cómo suena
+  // se escribe, lo que dice la voz (como se dice rápido), cómo suena (para ver), fenómeno, qué pasa
   const CS = [
-    ['Turn it off.', 'Unión', 'tur-ni-toff'], ['Can I have a look at it?', 'Unión y formas débiles', 'c\'nai have a loo-ka-tit'], ['I\'ll check it out.', 'Unión', 'che-ki-tout'],
-    ['I\'m going to send it.', 'Formas débiles', 'I\'m gonna send it'], ['What do you think?', 'Asimilación', 'whaddaya think'], ['I don\'t know.', 'Reducción', 'I dunno'],
-    ['Next week works for me.', 'Elisión', 'nex week'], ['Let me get back to you.', 'Formas débiles', 'lemme get back t\'you'], ['Did you get my email?', 'Asimilación', 'didja get my email'],
-    ['Would you like a cup of coffee?', 'Asimilación y formas débiles', 'wouldja like a cuppa coffee'], ['It\'s a lot of work.', 'T suave (americano)', 'it\'s a lodda work'], ['We need to talk about it.', 'Unión y formas débiles', 'we need t\'talk a-bou-dit'],
-    ['Could you send it to me?', 'Asimilación', 'couldja send it t\'me'], ['Last month was better.', 'Elisión y T suave', 'las month was bedder'], ['Pick it up on Tuesday.', 'Unión', 'pi-ki-tu-pon Tuesday']
+    ['I\'m going to send it.', 'I\'m gonna send it.', 'I\'m GONNA send it', 'Formas débiles', 'going to se achica a «gonna».'],
+    ['What do you think?', 'Whaddaya think?', 'WHADDAYA think?', 'Asimilación', 'what do you se funde en «whaddaya».'],
+    ['Did you get my email?', 'Didja get my email?', 'DIDJA get my email?', 'Asimilación', 'la d + you se mezclan: «didja».'],
+    ['Would you like a cup of coffee?', 'Wouldja like a cuppa coffee?', 'WOULDJA like a CUPPA coffee?', 'Asimilación y formas débiles', 'would you → «wouldja»; cup of → «cuppa».'],
+    ['Let me get back to you.', 'Lemme get back ta ya.', 'LEMME get back TA YA', 'Formas débiles', 'let me → «lemme»; to you → «ta ya».'],
+    ['I don\'t know.', 'I dunno.', 'I DUNNO', 'Reducción', 'don\'t know se reduce a «dunno».'],
+    ['I want to join the call.', 'I wanna join the call.', 'I WANNA join the call', 'Formas débiles', 'want to → «wanna».'],
+    ['I have got to leave at five.', 'I gotta leave at five.', 'I GOTTA leave at five', 'Formas débiles', 'have got to → «gotta».'],
+    ['Give me a minute.', 'Gimme a minute.', 'GIMME a minute', 'Asimilación', 'give me → «gimme».'],
+    ['Do you want to grab a coffee?', 'D\'ya wanna grab a coffee?', 'D\'YA WANNA grab a coffee?', 'Formas débiles', 'do you → «d\'ya»; want to → «wanna».'],
+    ['What are you working on?', 'Whatcha working on?', 'WHATCHA working on?', 'Asimilación', 'what are you → «whatcha».'],
+    ['It\'s kind of urgent.', 'It\'s kinda urgent.', 'it\'s KINDA urgent', 'Formas débiles', 'kind of → «kinda».'],
+    ['It\'s a lot of work.', 'It\'s a lotta work.', 'it\'s a LOTTA work', 'Formas débiles y T suave', 'a lot of → «a lotta» (en americano, casi «a lodda»).'],
+    ['Next week works for me.', 'Nex week works for me.', 'NEX‿WEEK works for me', 'Elisión', 'la t de next desaparece entre dos consonantes.'],
+    ['Last month was better.', 'Las month was better.', 'LAS‿MONTH was better', 'Elisión', 'la t de last desaparece antes de m.'],
+    ['Turn it off.', 'Turn it off.', 'tur‿ni‿toff', 'Unión', 'la consonante final se pega a la vocal que sigue.'],
+    ['Pick it up on Tuesday.', 'Pick it up on Tuesday.', 'pi‿ki‿tu‿pon Tuesday', 'Unión', 'cada consonante se pega a la vocal siguiente.'],
+    ['Can I have a look at it?', 'Can I have a look at it?', 'c\'nai have a loo‿ka‿tit?', 'Unión y formas débiles', 'can se debilita y look at it se une en una sola tira.']
   ];
   const FRASE = [['We need to finish the report by Friday.', ['need', 'finish', 'report', 'Friday']], ['Can you send me the latest numbers?', ['send', 'latest', 'numbers']], ['I think we should move the meeting.', ['think', 'move', 'meeting']], ['The budget is higher than last year.', ['budget', 'higher', 'last', 'year']], ['Let\'s talk about it tomorrow.', ['talk', 'tomorrow']], ['We didn\'t get the approval.', ['didn\'t', 'approval']], ['Could you share your screen?', ['share', 'screen']], ['The client wants a new proposal.', ['client', 'wants', 'new', 'proposal']]];
 
@@ -103,7 +142,7 @@
     connected: { grupo: 'La frase', titulo: 'Connected speech', sub: 'Cómo se unen las palabras', ej: 'turn it off', tipo: 'dictado',
       teoria: `<p>Cuando hablan rápido, las palabras no se dicen una por una: se unen. Por eso en una reunión entiendes cada palabra escrita, pero no cuando la escuchas.</p>
 <p><span class="k">Unión:</span> consonante + vocal se pegan: <i>turn it off</i> → tur-ni-toff.<br><span class="k">Formas débiles:</span> to, of, can, for, and se achican: <i>going to</i> → gonna, <i>a cup of</i> → a cuppa.<br><span class="k">Elisión:</span> un sonido desaparece: <i>next week</i> → nex week.<br><span class="k">Asimilación:</span> dos sonidos se mezclan: <i>did you</i> → didja.<br><span class="k">T suave (americano):</span> entre vocales suena casi como una d rápida: <i>a lot of</i> → a lodda.</p>
-<p class="small muted">Escuchas la frase, escribes lo que entendiste y la repites. El link «en videos reales» te muestra a personas nativas diciéndola.</p>` },
+<p class="small muted">Primero ves cómo se escribe y cómo suena, y lo escuchas en escenas reales. Después te pones a prueba: la dices rápido tú y comparas.</p>` },
     frase: { grupo: 'La frase', titulo: 'Acento de frase', sub: 'Qué palabras llevan la fuerza', ej: 'We NEED to FINISH…', tipo: 'tap',
       teoria: `<p>En una frase no todas las palabras pesan igual. Llevan la fuerza las palabras con contenido: sustantivos, verbos principales, adjetivos, adverbios y las negaciones. Las pequeñas (the, a, to, of, can, is, you) se dicen rápido y débiles.</p><p>Si le das la misma fuerza a todo, el mensaje se pierde. Si destacas las palabras clave, te entienden aunque tengas acento.</p>` }
   };
@@ -137,39 +176,22 @@
   function decirCon(t, v, lento) { if (!window.speechSynthesis || !v) return false; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.voice = v; u.lang = v.lang; u.rate = lento ? 0.75 : 1; speechSynthesis.speak(u); return true; }
 
   M.acentos = { grupo: 'Acentos', titulo: 'Acentos de reunión', sub: 'Indio, americano, británico…', ej: 'do the needful', tipo: 'acentos',
-    teoria: `<p>Entender a un colega no depende solo de tu inglés: depende de cuánto escuchaste <b>su</b> acento. El oído se entrena. Elige el acento de las personas con las que trabajas, lee por qué cuesta, escúchalo y ponlo a prueba.</p><p class="small muted">Las frases se escuchan con las voces en inglés de tu celular o tu computadora: en el celular suele haber más acentos. Los links «en videos reales» te muestran a personas de ese acento.</p>` };
+    teoria: `<p>Entender a un colega no depende solo de tu inglés: depende de cuánto escuchaste <b>su</b> acento. El oído se entrena. Elige el acento de las personas con las que trabajas, lee por qué cuesta, escúchalo y ponlo a prueba.</p><p class="small muted">Todo lo que escuchas acá son personas reales: recortes cortos de videos con hablantes de cada acento.</p>` };
 
+  // Lo que se busca en las escenas reales de cada acento (palabras cortas y frecuentes, para que haya muchos recortes).
+  const AC_Q = { us: ['get back to you', 'a lot of', 'water', 'better'], gb: ['I was wondering', 'quite', 'water', 'better'], au: ['no worries', 'today', 'mate', 'how are you going'], ie: ['grand', 'three', 'think'] };
   function acentosHTML() {
-    return `<section class="card"><span class="eyebrow">¿Qué acento es?</span><h3>Pon a prueba tu oído</h3><p class="muted small">Escuchas una frase y eliges de qué acento es.</p><div id="ac-juego"><div class="row"><button type="button" class="btn" id="ac-go">Empezar</button></div></div></section>
-${AC.map(([id, n, cod, ygc, por, rasgos, expr, frases]) => `<details class="card acento" data-ac="${id}"><summary><h3>${esc(n)}</h3><span class="small muted ac-voz" data-cod="${esc(cod.join(','))}"></span></summary>
+    return `${AC.map(([id, n, cod, ygc, por, rasgos, expr]) => `<details class="card acento" data-ac="${id}"><summary><h3>${esc(n)}</h3></summary>
 <p>${esc(por)}</p><h4>Cómo reconocerlo</h4><ul class="dates">${rasgos.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
 <h4>Expresiones que vas a escuchar</h4><ul>${expr.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
-<h4>Escúchalo</h4><div class="frases">${frases.map((f) => `<div class="fr"><span>${esc(f)}</span><button type="button" class="pa ac-say" data-cod="${esc(cod.join(','))}" data-t="${esc(f)}">▶</button><button type="button" class="pa ac-say" data-lento="1" data-cod="${esc(cod.join(','))}" data-t="${esc(f)}">🐢</button>${ygc ? `<a class="small" href="${yg(f.split(' ').slice(0, 4).join(' '))}${ygc ? '/' + ygc : ''}" target="_blank" rel="noopener">▶ en videos reales</a>` : ''}</div>`).join('')}</div>
-${id === 'in' ? '<p class="small">Para escuchar a una persona real: <a href="https://www.ted.com/talks/nandan_nilekani_ideas_for_india_s_future" target="_blank" rel="noopener">la charla TED de Nandan Nilekani</a>, la misma de tu clase Your Key Speaker. Escucha 30 segundos, dos veces, y después haz shadowing.</p>' : ''}
-<p class="small muted">Practica: escucha cada frase, escríbela y repítela imitando el ritmo. Si en tu trabajo tienes colegas con este acento, elige a uno como tu Key Speaker.</p></details>`).join('')}
+<h4>Escúchalo en personas reales</h4>
+${id === 'in'
+    ? `<p class="small muted">Nandan Nilekani, empresario indio, en una charla TED (la misma de tu clase Your Key Speaker). Escucha 30 segundos dos veces: primero solo escuchas, después anotas lo que entendiste y al final haces shadowing.</p><div class="vid"><iframe src="https://embed.ted.com/talks/nandan_nilekani_ideas_for_india_s_future" title="Nandan Nilekani en TED" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>`
+    : `<p class="small muted">Recortes cortos de videos reales con personas de este acento. Toca una frase, escúchala dos o tres veces y repítela imitando el ritmo.</p><div class="frases">${(AC_Q[id] || []).map((q) => `<div class="fr"><span><i>${esc(q)}</i></span>${escena(q, ygc, '🎬 Escuchar')}</div>`).join('')}</div>`}
+<p class="small muted">Si en tu trabajo tienes colegas con este acento, elige a uno como tu Key Speaker.</p></details>`).join('')}
 <section class="card"><h3>Colegas que no son nativos</h3>${NONAT}</section>`;
   }
-
-  function acentosMount() {
-    const marcar = () => $$('.ac-voz').forEach((s) => { s.textContent = vozDe(s.dataset.cod.split(',')) ? '✓ Tu dispositivo tiene esta voz' : 'Tu dispositivo no tiene esta voz: usa los videos reales'; });
-    marcar(); setTimeout(marcar, 800); setTimeout(marcar, 2500);
-    if (window.speechSynthesis && speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', marcar);
-    $$('.ac-say').forEach((b) => (b.onclick = () => { const v = vozDe(b.dataset.cod.split(',')); if (!decirCon(b.dataset.t, v, !!b.dataset.lento)) b.insertAdjacentHTML('afterend', '<span class="small muted"> (sin voz en este dispositivo)</span>'); }));
-    const z = $('#ac-juego');
-    $('#ac-go').onclick = function jugar() {
-      const disp = AC.filter((a) => vozDe(a[2]));
-      if (disp.length < 2) { z.innerHTML = '<p class="muted small">Tu dispositivo tiene una sola voz en inglés, así que este juego no funciona acá. Pruébalo desde el celular (Android o iPhone suelen tener varios acentos) o escucha los videos reales de cada acento.</p>'; return; }
-      let i = 0, bien = 0; const rondas = Array.from({ length: 8 }, () => { const a = disp[Math.floor(Math.random() * disp.length)]; return { a, f: a[7][Math.floor(Math.random() * a[7].length)] }; });
-      const ronda = () => {
-        if (i >= rondas.length) { z.innerHTML = `<h3>${bien} de ${rondas.length}</h3><p class="muted small">Cuantos más acentos escuches, más fácil se vuelve. Abre el acento de tus colegas y escucha sus frases.</p><div class="row"><button type="button" class="btn ghost" id="ac-go">Otra vez</button></div>`; $('#ac-go').onclick = jugar; return; }
-        const r = rondas[i], op = mezclar(disp.slice(0, 4).includes(r.a) ? disp.slice(0, 4) : [r.a].concat(disp.filter((x) => x !== r.a).slice(0, 3)));
-        z.innerHTML = `<p class="small muted">${i + 1} de ${rondas.length}</p><div class="row"><button type="button" class="btn ghost" id="ac-oir">▶ Escuchar</button></div><div class="opciones">${op.map((a) => `<button type="button" class="btn ghost op" data-id="${a[0]}">${esc(a[1])}</button>`).join('')}</div><p class="small" id="ac-fb"></p>`;
-        const oir = () => decirCon(r.f, vozDe(r.a[2])); $('#ac-oir').onclick = oir; oir();
-        $$('.op', z).forEach((b) => (b.onclick = () => { $$('.op', z).forEach((x) => (x.disabled = true)); const si = b.dataset.id === r.a[0]; if (si) bien++; b.classList.add(si ? 'si' : 'no'); $('#ac-fb').innerHTML = `${si ? '✓ ¡Bien!' : 'Era <b>' + esc(r.a[1]) + '</b>.'} «${esc(r.f)}» <button type="button" class="linkbtn small" id="ac-sig">Siguiente →</button>`; $('#ac-sig').onclick = () => { i++; ronda(); }; }));
-      };
-      ronda();
-    };
-  }
+  function acentosMount() {}
 
   // ---------- Vistas ----------
   function cards() {
@@ -195,33 +217,41 @@ ${id === 'in' ? '<p class="small">Para escuchar a una persona real: <a href="htt
         return;
       }
       const it = items[i];
-      const oir = it.oir.ox ? play(it.oir.ox) : say(it.oir.tts);
+      const ox = it.oir.ox || (it.oir.tts && OX_OK.has(it.oir.tts.toLowerCase()) ? it.oir.tts : null);
+      const oir = ox ? play(ox) : '';
       zona.innerHTML = `<p class="small muted">${i + 1} de ${items.length}</p><p class="pz-txt">${it.txt} ${oir}</p><div class="opciones">${it.op.map((o, k) => `<button type="button" class="btn ghost op" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="small" id="pz-fb"></p>`;
-      if (it.oir.ox) oxford(it.oir.ox); else decir(it.oir.tts);
+      if (ox) oxford(ox);
       $$('.op', zona).forEach((b) => (b.onclick = () => {
         $$('.op', zona).forEach((x) => (x.disabled = true));
         const k = +b.dataset.k, si = k === it.ok;
         if (si) bien++;
         b.classList.add(si ? 'si' : 'no'); if (!si) $$('.op', zona)[it.ok].classList.add('si');
-        $('#pz-fb', zona).innerHTML = (si ? '✓ ' : '') + esc(it.exp) + ` <button type="button" class="linkbtn small" id="pz-sig">Siguiente →</button>`;
+        const real = it.oir.tts ? `<div>${escena(it.oir.tts.split(' ').length > 3 ? it.oir.tts.replace(/[.?!]/g, '').split(' ').filter((w) => w.length > 3).slice(0, 2).join(' ') : it.oir.tts.replace(/[.?!]/g, ''), null, '🎬 Escúchala en una escena real')}</div>` : '';
+        $('#pz-fb', zona).innerHTML = (si ? '✓ ' : '') + esc(it.exp) + real + ` <button type="button" class="linkbtn small" id="pz-sig">Siguiente →</button>`;
         $('#pz-sig', zona).onclick = () => { i++; ronda(); };
       }));
     };
     ronda();
   }
 
+  // Lo que se busca en las escenas reales de cada frase de connected speech (en el mismo orden que CS).
+  const CS_Q = ['going to send', 'what do you think', 'did you get my', 'cup of coffee', 'get back to you', 'I don\'t know', 'want to join', 'got to go', 'give me a minute', 'do you want to', 'what are you working on', 'kind of', 'a lot of work', 'next week', 'last month', 'turn it off', 'pick it up', 'have a look at it'];
   function dictado(zona) {
-    const items = mezclar(CS); let i = 0;
+    // Ejemplos (escrito vs. cómo suena) con escenas reales, después la práctica.
+    zona.innerHTML = `<h3>Escúchalo en personas reales</h3><p class="muted small">Arriba, cómo se escribe; abajo, cómo suena cuando hablan rápido. Toca «Escena real» y escucha cómo lo dicen personas nativas en videos reales. Repítela imitando el ritmo.</p>
+<div class="csl">${CS.map(([f, voz, suena, fen, que], k) => `<div class="cs"><span class="tag">${esc(fen)}</span><span class="cs-esc">${esc(f)}</span><span class="cs-sue">${esc(suena)}</span><span class="small muted">${esc(que)}</span>${escena(CS_Q[k] || f, null, '🎬 Escena real')}</div>`).join('')}</div>
+<div class="row"><button type="button" class="btn" id="pz-prueba">Ponte a prueba</button></div>`;
+    $('#pz-prueba', zona).onclick = () => prueba(zona);
+  }
+  function prueba(zona) {
+    const orden = mezclar(CS.map((x, k) => k)); let i = 0;
     const ronda = () => {
-      const [f, fen, suena] = items[i % items.length];
-      zona.innerHTML = `<p class="small muted">Frase ${i % items.length + 1} de ${items.length} · ${esc(fen)}</p>
-<div class="row">${say(f, '▶ Escuchar')} ${say(f, '🐢 Más lento').replace('data-t', 'data-lento="1" data-t')}</div>
-<div class="field"><label for="pz-in" class="small">Escribe lo que escuchaste</label><input id="pz-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-<div class="row"><button type="button" class="btn" id="pz-ver">Ver si está bien</button><button type="button" class="linkbtn small" id="pz-skip">No la entiendo, mostrámela</button></div><div id="pz-fb" class="small"></div>`;
-      decir(f);
-      const mostrar = (ok) => {
-        $('#pz-fb', zona).innerHTML = `<p>${ok ? '✓ ¡Exacto!' : 'Era:'} <b>${esc(f)}</b></p><p class="muted">Así suena rápido: <i>${esc(suena)}</i> · <a href="${yg(f)}" target="_blank" rel="noopener">▶ en videos reales</a></p>
-${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">🎤 Repetirla</button><span id="pz-mr"></span></div>` : '<p class="muted">Repítela en voz alta tres veces, primero lento y después a tu ritmo.</p>'}
+      const k = orden[i % orden.length], [f, voz, suena, fen, que] = CS[k];
+      zona.innerHTML = `<p class="small muted">Frase ${i % orden.length + 1} de ${orden.length}</p><h3>¿Cómo suena rápido?</h3><p class="pz-txt">${esc(f)}</p><p class="muted small">Dila en voz alta como la dirías rápido, uniendo y achicando lo que se pueda. Después mira cómo suena y compara con la escena real.</p>
+<div class="row"><button type="button" class="btn" id="pz-ver">Ver cómo suena</button></div><div id="pz-fb" class="small"></div>`;
+      const mostrar = () => {
+        $('#pz-fb', zona).innerHTML = `<p>Así suena: <b class="cs-sue">${esc(suena)}</b> <span class="muted">· ${esc(fen)}: ${esc(que)}</span></p><div>${escena(CS_Q[k] || f, null, '🎬 Escúchala en una escena real')}</div>
+${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">🎤 Dila tú, unida</button><span id="pz-mr"></span></div>` : '<p class="muted">Repítela en voz alta tres veces, uniendo las palabras como la escuchaste.</p>'}
 <div class="row"><button type="button" class="btn sm" id="pz-sig">Siguiente frase →</button></div>`;
         $('#pz-sig', zona).onclick = () => { i++; ronda(); };
         const mic = $('#pz-mic', zona);
@@ -232,9 +262,7 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
           mic.disabled = false;
         };
       };
-      $('#pz-ver', zona).onclick = () => { const v = norm($('#pz-in', zona).value); if (!v) return; const ok = v === norm(f) || v.replace(/'/g, '') === norm(f).replace(/'/g, ''); mostrar(ok); };
-      $('#pz-in', zona).onkeydown = (e) => { if (e.key === 'Enter') $('#pz-ver', zona).click(); };
-      $('#pz-skip', zona).onclick = () => mostrar(false);
+      $('#pz-ver', zona).onclick = mostrar;
     };
     ronda();
   }
@@ -245,12 +273,12 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
       const [f, fuertes] = items[i % items.length];
       const pal = f.replace(/[.?!]/g, '').split(' ');
       const clave = new Set(fuertes.map((x) => x.toLowerCase()));
-      zona.innerHTML = `<p class="small muted">Frase ${i % items.length + 1} de ${items.length}</p><div class="row">${say(f, '▶ Escuchar')}</div><div class="tapw">${pal.map((w, k) => `<button type="button" class="tw" data-k="${k}" aria-pressed="false">${esc(w)}</button>`).join('')}</div><div class="row"><button type="button" class="btn" id="pz-ver">Ver</button></div><div id="pz-fb" class="small"></div>`;
+      zona.innerHTML = `<p class="small muted">Frase ${i % items.length + 1} de ${items.length}</p><div class="tapw">${pal.map((w, k) => `<button type="button" class="tw" data-k="${k}" aria-pressed="false">${esc(w)}</button>`).join('')}</div><div class="row"><button type="button" class="btn" id="pz-ver">Ver</button></div><div id="pz-fb" class="small"></div>`;
       $$('.tw', zona).forEach((b) => (b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')));
       $('#pz-ver', zona).onclick = () => {
         let ok = 0, mal = 0;
         $$('.tw', zona).forEach((b) => { const w = pal[+b.dataset.k].toLowerCase(), es = clave.has(w), marc = b.getAttribute('aria-pressed') === 'true'; b.disabled = true; b.classList.add(es ? 'fuerte' : 'debil'); if (es && marc) ok++; if (marc !== es) mal++; });
-        $('#pz-fb', zona).innerHTML = `<p>${mal === 0 ? '✓ ¡Perfecto!' : 'Mira las que llevan fuerza (en color).'} Ahora dila en voz alta destacando solo esas: <b>${esc(pal.map((w) => (clave.has(w.toLowerCase()) ? w.toUpperCase() : w.toLowerCase())).join(' '))}</b></p><div class="row"><a class="small" href="${yg(f)}" target="_blank" rel="noopener">▶ en videos reales</a></div><div class="row"><button type="button" class="btn sm" id="pz-sig">Siguiente →</button></div>`;
+        $('#pz-fb', zona).innerHTML = `<p>${mal === 0 ? '✓ ¡Perfecto!' : 'Mira las que llevan fuerza (en color).'} Ahora dila en voz alta destacando solo esas: <b>${esc(pal.map((w) => (clave.has(w.toLowerCase()) ? w.toUpperCase() : w.toLowerCase())).join(' '))}</b></p><div>${escena(f.replace(/[.?!]/g, '').split(' ').slice(0, 4).join(' '), null, '🎬 Escucha la fuerza en una escena real')}</div><div class="row"><button type="button" class="btn sm" id="pz-sig">Siguiente →</button></div>`;
         $('#pz-sig', zona).onclick = () => { i++; ronda(); };
       };
     };
@@ -263,7 +291,7 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
       window.__atwPracClick = 1;
       document.addEventListener('click', (e) => {
         const o = e.target.closest('.pa-ox'); if (o) return oxford(o.dataset.w);
-        const t = e.target.closest('.pa-tts'); if (t) decir(t.dataset.t, !!t.dataset.lento);
+        const s = e.target.closest('.esc-btn'); if (s) return abrirEscena(s);
       });
     }
     if (m.tipo === 'acentos') return acentosMount();
