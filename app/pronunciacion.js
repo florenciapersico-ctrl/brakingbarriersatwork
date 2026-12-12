@@ -84,9 +84,15 @@
   let reproductor = null;
   const sonar = (w, v) => new Promise((ok) => {
     try { if (reproductor) reproductor.pause(); } catch (e) {}
-    reproductor = new Audio(AUD(w.toLowerCase(), v || (Math.random() < 0.5 ? 'us' : 'gb')));
-    reproductor.onended = reproductor.onerror = () => ok();
-    reproductor.play().catch(() => ok());
+    // Si el audio de un acento no está, prueba con el otro (US ↔ UK), así el botón nunca queda mudo.
+    const v1 = v || (Math.random() < 0.5 ? 'us' : 'gb'), v2 = v1 === 'us' ? 'gb' : 'us';
+    const probar = (vv, ultimo) => {
+      const a = new Audio(AUD(w.toLowerCase(), vv)); reproductor = a;
+      a.onended = () => ok();
+      a.onerror = () => (ultimo ? ok() : probar(v2, true));
+      a.play().catch((e) => { if (e && e.name === 'NotAllowedError') ok(); });
+    };
+    probar(v1, false);
   });
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   function escuchar() {

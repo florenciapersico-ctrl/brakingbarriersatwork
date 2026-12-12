@@ -8,7 +8,13 @@
   const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w.toLowerCase()}--_${v}_1.mp3`;
   const yg = (t) => `https://youglish.com/pronounce/${encodeURIComponent(t.replace(/[.?!,]/g, ''))}/english`;
   let rep = null;
-  function oxford(w) { try { if (rep) rep.pause(); } catch (e) {} rep = new Audio(AUD(w, Math.random() < 0.5 ? 'us' : 'gb')); rep.play().catch(() => {}); }
+  // Si el audio de un acento no está, prueba con el otro (US ↔ UK).
+  function oxford(w) {
+    try { if (rep) rep.pause(); } catch (e) {}
+    const v1 = Math.random() < 0.5 ? 'us' : 'gb', v2 = v1 === 'us' ? 'gb' : 'us';
+    const probar = (vv, ultimo) => { const a = new Audio(AUD(w, vv)); rep = a; if (!ultimo) a.onerror = () => probar(v2, true); a.play().catch(() => {}); };
+    probar(v1, false);
+  }
   // Voz del dispositivo: busca una voz en inglés (americana o británica).
   function voz() {
     const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
