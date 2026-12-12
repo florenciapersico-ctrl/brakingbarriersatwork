@@ -89,18 +89,38 @@
     reproductor.play().catch(() => ok());
   });
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  function escuchar() {
+  // Dictado: escucha de corrido (no corta en la primera pausa, así se puede decir una frase despacio) y termina
+  // solo cuando la alumna se queda callada un momento. Devuelve [lo que entendió, ...otras posibilidades].
+  function escuchar(opts) {
+    const frase = !!(opts && opts.frase);
     return new Promise((ok, mal) => {
       if (!SR) return mal(new Error('sin-dictado'));
-      const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 5;
-      let listo = false;
-      r.onresult = (e) => { listo = true; ok([...e.results[0]].map((a) => a.transcript.trim())); };
-      r.onerror = (e) => { if (!listo) mal(new Error(e.error || 'error')); };
-      r.onend = () => { if (!listo) mal(new Error('silencio')); };
-      r.start();
+      const r = new SR(); r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 5;
+      let finales = [], provisorio = '', otras = [], fin = false, err = null, tPausa = null;
+      const pausa = frase ? 2200 : 1300;
+      const tTope = setTimeout(() => { try { r.stop(); } catch (e) {} }, frase ? 20000 : 8000);
+      const esperar = () => { clearTimeout(tPausa); tPausa = setTimeout(() => { try { r.stop(); } catch (e) {} }, pausa); };
+      r.onresult = (e) => {
+        provisorio = '';
+        for (let k = e.resultIndex; k < e.results.length; k++) {
+          const res = e.results[k];
+          if (res.isFinal) { finales.push(res[0].transcript.trim()); for (let j = 1; j < res.length; j++) otras.push(res[j].transcript.trim()); }
+          else provisorio += ' ' + res[0].transcript;
+        }
+        esperar();
+      };
+      r.onerror = (e) => { if (e.error !== 'no-speech' && e.error !== 'aborted') err = e.error; };
+      r.onend = () => {
+        if (fin) return; fin = true; clearTimeout(tPausa); clearTimeout(tTope);
+        const texto = (finales.join(' ') + ' ' + provisorio).replace(/\s+/g, ' ').trim();
+        if (texto) ok([texto].concat(otras)); else mal(new Error(err || 'silencio'));
+      };
+      try { r.start(); } catch (e) { mal(new Error('error')); }
     });
   }
   const limpio = (s) => s.toLowerCase().replace(/[^a-z' ]/g, '').trim();
+  // Todas las palabras que el dictado pudo haber oído (lo principal y las alternativas).
+  const oidas = (alts) => new Set(alts.flatMap((a) => limpio(a).split(' ')).filter(Boolean));
 
   // ---------- Vistas ----------
   const pill = (w) => `<span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="gb" aria-label="Escuchar ${esc(w)} en británico">▶ UK</button><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)} en americano">▶ US</button></span>`;
@@ -202,14 +222,14 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 <p class="tirada">${esc(w)}</p><div class="row"><button type="button" class="btn" id="r-mic">🎤 Decirla</button><button type="button" class="pa btn ghost" data-w="${esc(w)}" data-v="us">▶ Escuchar</button></div><p id="r-fb" class="small"></p>`;
         $('#r-mic').onclick = async () => {
           const m = $('#r-mic'), fb = $('#r-fb');
-          m.disabled = true; fb.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b></span>';
+          m.disabled = true; fb.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b> y quédate callada un segundo.</span>';
           let alts;
           try { alts = await escuchar(); } catch (e) {
             fb.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y dila un poco más fuerte.';
             m.disabled = false; return;
           }
           const top = limpio(alts[0] || '').split(' ');
-          const ok = top.includes(limpio(w));
+          const ok = top.includes(limpio(w)) || (!top.includes(limpio(otra)) && oidas(alts).has(limpio(w)));
           if (ok) bien++;
           marcas.push(ok); i++;
           fb.innerHTML = ok ? '✓ ¡Te entendió! Súper.'
@@ -234,11 +254,11 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
       pintar();
       $('#t-mic').onclick = async () => {
         const m = $('#t-mic'), res = $('#t-res');
-        m.disabled = true; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]}.</span>`;
+        m.disabled = true; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]}. Cuando termines, quédate callada un momento.</span>`;
         try {
-          const alts = await escuchar();
-          const oido = limpio(alts[0] || '').split(' ');
-          falta = claves.filter((k) => !oido.includes(k));
+          const alts = await escuchar({ frase: true });
+          const oido = oidas(alts);
+          falta = claves.filter((k) => !oido.has(k));
           if (!falta.length) {
             if (nivel < 2) { max = Math.max(max, nivel + 1); nivel++; res.innerHTML = '✓ ¡Perfecta! Pasaste al siguiente nivel.'; }
             else res.innerHTML = '✓ Rápida y clarísima. Ahora grábala y mándala a la comunidad. Te reto.';
@@ -253,7 +273,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
     const mic = $('#d-mic');
     if (mic) mic.onclick = async () => {
       const w = $('#d-pal').value, res = $('#d-res');
-      mic.disabled = true; res.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b></span>';
+      mic.disabled = true; res.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b> y quédate callada un segundo.</span>';
       try {
         const alts = await escuchar();
         const ok = alts.some((a) => limpio(a).split(' ').includes(limpio(w)));
@@ -300,6 +320,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
   }
 
   window.ATW_PRON = {
+    escuchar,
     html(id) { if (id === 'test') return test(); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
     mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
     palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(TEST.flatMap((t) => [t[1], t[2]])))]

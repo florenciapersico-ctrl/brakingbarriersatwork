@@ -22,16 +22,8 @@
     speechSynthesis.speak(u);
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  function escuchar() {
-    return new Promise((ok, mal) => {
-      if (!SR) return mal(new Error('sin-dictado'));
-      const r = new SR(); r.lang = 'en-US'; r.interimResults = false; r.maxAlternatives = 3; let listo = false;
-      r.onresult = (e) => { listo = true; ok([...e.results[0]].map((a) => a.transcript.trim())); };
-      r.onerror = (e) => { if (!listo) mal(new Error(e.error || 'error')); };
-      r.onend = () => { if (!listo) mal(new Error('silencio')); };
-      r.start();
-    });
-  }
+  // Usa el mismo dictado que la pestaña de sonidos (escucha frases completas sin cortar en la primera pausa).
+  const escuchar = () => (window.ATW_PRON && window.ATW_PRON.escuchar ? window.ATW_PRON.escuchar({ frase: true }) : Promise.reject(new Error('sin-dictado')));
   const norm = (s) => String(s).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
   const mezclar = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
   // Escenas reales dentro de la app: reproductor de YouGlish (recortes de videos reales en el momento justo de la frase).
