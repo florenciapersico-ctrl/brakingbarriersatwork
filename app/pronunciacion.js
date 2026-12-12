@@ -35,6 +35,7 @@
     ['sz', 'Consonantes', '/s/ /z/', 'S, Z y la S inicial', 'zip', 'La z es una s que vibra, como una abeja: is, was, please. Y nunca pongas una e antes de s + consonante: speak, no espeak.', [['sip', 'zip'], ['sue', 'zoo'], ['bus', 'buzz'], ['price', 'prize'], ['rice', 'rise']], ['speak', 'start', 'schedule', 'strategy', 'staff', 'business'], '2.03'],
     ['sh', 'Consonantes', '/ʃ/ /tʃ/', 'SH y CH', 'share', 'La sh es un shhh suave y continuo, sin golpe. La ch empieza con un golpe de t: chair. Si dices ch, share suena a chair.', [['share', 'chair'], ['sheep', 'cheap'], ['wash', 'watch'], ['cash', 'catch'], ['she', 'see'], ['ship', 'sip']], ['share', 'session', 'decision', 'usually', 'check', 'change'], '2.06'],
     ['j', 'Consonantes', '/dʒ/ /j/', 'J y Y', 'job', 'La j del inglés es como una ch que vibra: job, manager. La y de yes es suave, sin golpe: si la endureces, yes suena a Jess.', [['cheap', 'jeep'], ['choke', 'joke'], ['rich', 'ridge'], ['yet', 'jet'], ['yolk', 'joke']], ['job', 'manager', 'budget', 'project', 'yes', 'year'], '2.06'],
+    ['zh', 'Consonantes', '/ʒ/', 'La /ʒ/ de pleasure', 'pleasure', 'Es una sh que vibra, suave y continua, sin golpe. No es una y, ni una s, ni la j de job.', [['lesion', 'legion'], ['leisure', 'ledger']], ['pleasure', 'usually', 'decision', 'vision', 'casual', 'television'], '2.06'],
     ['l', 'Consonantes', '/l/', 'La L', 'light', 'Al principio es clara, como en español (light). Al final, la lengua va más atrás y suena más oscura (feel, call).', [['light', 'right'], ['lead', 'read'], ['lock', 'rock'], ['fly', 'fry'], ['play', 'pray']], ['level', 'call', 'feel', 'deal', 'email', 'plan'], '2.07'],
     ['r', 'Consonantes', '/r/', 'La R', 'right', 'La lengua no toca nada y no vibra: se curva hacia atrás. Nada de erre fuerte del español.', [['right', 'light'], ['read', 'lead'], ['rock', 'lock'], ['fry', 'fly'], ['pray', 'play']], ['report', 'result', 'review', 'ready', 'priority', 'around'], '2.08'],
     ['h', 'Consonantes', '/h/', 'La H', 'hold', 'Un soplido suave, como empañar un vidrio. Ni muda ni la j fuerte del español.', [['hold', 'old'], ['hear', 'ear'], ['heat', 'eat'], ['hate', 'eight'], ['hair', 'air'], ['hand', 'and']], ['help', 'how', 'have', 'handle', 'half', 'hire'], '2.08'],
@@ -43,8 +44,8 @@
   ];
   const SON = S.map(([id, grupo, ipa, nombre, ej, como, pares, palabras, clase]) => ({ id, grupo, ipa, nombre, ej, como, pares, palabras, clase }));
   const POR_ID = Object.fromEntries(SON.map((s) => [s.id, s]));
-  // El test de oído: un par por contraste clave para una hispanohablante.
-  const TEST = [['i', 'sheep', 'ship'], ['i', 'leave', 'live'], ['ae', 'cat', 'cut'], ['ae', 'bag', 'bug'], ['er', 'work', 'walk'], ['er', 'shirt', 'short'], ['u', 'full', 'fool'], ['o', 'lock', 'luck'], ['bv', 'very', 'berry'], ['bv', 'vote', 'boat'], ['th', 'think', 'sink'], ['th', 'three', 'tree'], ['sz', 'price', 'prize'], ['sh', 'share', 'chair'], ['sh', 'wash', 'watch'], ['dip', 'note', 'not']];
+  // El test de oído: un par por cada sonido (todas las vocales y consonantes que tienen pares).
+  const TEST = SON.filter((s) => s.pares.length).map((s) => [s.id].concat(s.pares[0]));
 
   // ---------- Audio y voz ----------
   let reproductor = null;
@@ -77,12 +78,13 @@
     const tarjeta = (s) => `<a class="sonido${(g.mios || []).includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`;
     return `<div class="head"><div><span class="eyebrow">Módulo 4 · Understand &amp; Be Understood</span><h1>Practica tu pronunciación</h1></div></div>
 <p class="muted intro">La teoría está en tus clases del Módulo 4. Acá practicas: escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
-<section class="card feature"><span class="eyebrow">${mios.length ? 'Tus sonidos para practicar' : 'Empieza por acá · 3 minutos'}</span>
+<section class="card feature"><span class="eyebrow">${mios.length ? 'Tus sonidos para practicar' : 'Empieza por acá · 5 minutos'}</span>
 ${mios.length
     ? `<h2>Estos son tus 3 sonidos</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">Volver a hacer el test de oído</a></div>`
-    : `<h2>Test de oído: ¿qué sonidos te cuestan?</h2><p class="muted">Escuchas 16 palabras y eliges cuál fue. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
+    : `<h2>Test de oído: ¿qué sonidos te cuestan?</h2><p class="muted">Escuchas una palabra por cada sonido (${TEST.length} en total, vocales y consonantes) y eliges cuál fue. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
 </section>
-${['Vocales', 'Consonantes'].map((gr) => `<section class="card"><h3>${gr}</h3><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
+${['Vocales', 'Consonantes'].map((gr) => `<section class="card"><h3>Los sonidos · ${gr}</h3><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
+${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶ UK o ▶ US: es la grabación del diccionario Oxford, en británico y en americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
@@ -108,7 +110,7 @@ ${SR ? `<p class="muted small">Elige una palabra, toca el micrófono y dila en v
   }
 
   function test() {
-    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Test de oído · 16 palabras</span><h1>¿Qué sonidos te cuestan?</h1></div></div>
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Test de oído · ${TEST.length} sonidos</span><h1>¿Qué sonidos te cuestan?</h1></div></div>
 <section class="card" id="t-zona"><p class="muted">Usa auriculares si puedes. Toca «Escuchar» (las veces que quieras) y elige la palabra que oíste. No hay apuro.</p><div class="row"><button type="button" class="btn" id="t-empezar">Empezar</button></div></section>`;
   }
 
@@ -197,8 +199,8 @@ ${SR ? `<p class="muted small">Elige una palabra, toca el micrófono y dila en v
   }
 
   window.ATW_PRON = {
-    html(id) { if (id === 'test') return test(); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
-    mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); },
+    html(id) { if (id === 'test') return test(); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
+    mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
     palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(TEST.flatMap((t) => [t[1], t[2]])))]
   };
 })();
