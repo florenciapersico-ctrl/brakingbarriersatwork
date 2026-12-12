@@ -117,8 +117,8 @@
   const esFlor = () => st.admin && !DB.demo;
   // "Mi lab" solo aparece en el menú de las alumnas del formato LAB (Flor, 14/11). Las 1:1 van al lab como invitadas.
   const conLab = () => !st.perfil || st.perfil.formato !== '1:1';
-  // Pronunciación vuelve a quedar oculta para las alumnas: algunos audios (cap, bed) no suenan bien (Flor, 12/12). Flor la ve en su menú.
-  const vistaOk = ([id]) => id !== 'pronuncia' && (id !== 'lab' || conLab());
+  // Pronunciación publicada para todas las alumnas (Flor, 12/12).
+  const vistaOk = ([id]) => id !== 'lab' || conLab();
 
   // ---------- arranque y sesión ----------
   const hashInicial = location.hash;
