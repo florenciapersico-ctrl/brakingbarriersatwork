@@ -84,9 +84,11 @@
   let reproductor = null;
   const sonar = (w, v) => new Promise((ok) => {
     try { if (reproductor) reproductor.pause(); } catch (e) {}
-    reproductor = new Audio(AUD(w.toLowerCase(), v || (Math.random() < 0.5 ? 'us' : 'gb')));
-    reproductor.onended = reproductor.onerror = () => ok();
-    reproductor.play().catch(() => ok());
+    // Se reproduce recién cuando el audio cargó entero, para que no se corte el primer sonido de la palabra.
+    const a = reproductor = new Audio(); a.preload = 'auto';
+    a.onended = a.onerror = () => ok();
+    a.oncanplaythrough = () => { a.oncanplaythrough = null; a.currentTime = 0; a.play().catch(() => ok()); };
+    a.src = AUD(w.toLowerCase(), v || (Math.random() < 0.5 ? 'us' : 'gb')); a.load();
   });
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   // Dictado: escucha de corrido (no corta en la primera pausa, así se puede decir una frase despacio) y termina
@@ -164,7 +166,7 @@ ${SR ? `${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app
 <section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Escucha el modelo, grábate diciendo las palabras del trabajo y escúchate. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
 <div class="row"><button type="button" class="btn" id="g-rec">● Grabarme</button><audio id="g-audio" controls hidden></audio></div></section>
 ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button></div><p id="t-res" class="small"></p></section>` : ''}`;
+<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><button type="button" class="btn ghost" id="t-rec">● Grabarme</button><audio id="t-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
@@ -284,21 +286,25 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
       }
       mic.disabled = false;
     };
-    const rec = $('#g-rec');
-    if (rec) {
-      if (!navigator.mediaDevices || !window.MediaRecorder) { rec.disabled = true; rec.textContent = 'Tu navegador no permite grabar'; return; }
-      let mr = null, partes = [];
-      rec.onclick = async () => {
-        if (mr && mr.state === 'recording') { mr.stop(); return; }
-        try {
-          const st = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mr = new MediaRecorder(st); partes = [];
-          mr.ondataavailable = (e) => partes.push(e.data);
-          mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); const a = $('#g-audio'); a.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); a.hidden = false; rec.textContent = '● Grabarme de nuevo'; };
-          mr.start(); rec.textContent = '■ Terminar';
-        } catch (e) { rec.textContent = 'Activa el micrófono para grabarte'; }
-      };
-    }
+    grabador($('#g-rec'), $('#g-audio'));
+    grabador($('#t-rec'), $('#t-audio'));
+  }
+
+  // Botón para grabarse y escucharse. La grabación queda solo en la página (no se guarda ni se envía).
+  function grabador(rec, audio) {
+    if (!rec) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) { rec.disabled = true; rec.textContent = 'Tu navegador no permite grabar'; return; }
+    let mr = null, partes = [];
+    rec.onclick = async () => {
+      if (mr && mr.state === 'recording') { mr.stop(); return; }
+      try {
+        const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mr = new MediaRecorder(st); partes = [];
+        mr.ondataavailable = (e) => partes.push(e.data);
+        mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); audio.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); audio.hidden = false; rec.textContent = '● Grabarme de nuevo'; };
+        mr.start(); rec.textContent = '■ Terminar';
+      } catch (e) { rec.textContent = 'Activa el micrófono para grabarte'; }
+    };
   }
 
   function montarTest() {
