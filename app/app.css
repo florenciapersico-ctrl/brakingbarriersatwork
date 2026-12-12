@@ -705,3 +705,16 @@ main{overflow-wrap:break-word}
 .fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fr span{flex:1 1 220px}
 #d-pal{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:15px}
+
+/* Pronunciación: ¿Cuál dijiste? y la frase trampa */
+.tirada{font-family:var(--display);font-size:44px;line-height:1.1;color:var(--brand);margin:10px 0}
+.dots{display:flex;gap:5px;margin-top:4px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.dots i.si{background:var(--ok)} .dots i.no{background:var(--bad)}
+.libre{margin-top:14px} .libre summary{cursor:pointer;color:var(--brand);margin-bottom:8px}
+.niveles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.niveles .btn[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
+.niveles .btn:disabled{opacity:.4}
+.trampa{font-family:var(--display);font-size:24px;line-height:1.35;margin:6px 0 12px}
+.trampa u{text-decoration:none;border-bottom:3px solid var(--accent)}
+.trampa u.si{border-color:var(--ok);color:var(--ok)} .trampa u.no{border-color:var(--bad);color:var(--bad)}

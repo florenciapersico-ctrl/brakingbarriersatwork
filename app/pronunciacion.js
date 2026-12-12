@@ -42,6 +42,11 @@
     ['n', 'Consonantes', '/n/ /ŋ/', 'N y NG', 'sing', 'La ng se hace atrás, en la garganta, sin una g al final: sing, no sing-g. Y la m final cierra los labios: team, no tin.', [['thin', 'thing'], ['ban', 'bang'], ['sin', 'sing'], ['ran', 'rang'], ['win', 'wing']], ['meeting', 'morning', 'working', 'planning', 'long', 'team'], '2.08'],
     ['w', 'Consonantes', '/w/', 'La W', 'week', 'Labios redondos, como para decir u, y abres: week. Sin g delante (no gweek) y sin confundirla con la v.', [['west', 'vest'], ['wine', 'vine'], ['wet', 'vet'], ['worse', 'verse']], ['week', 'would', 'work', 'quarter', 'question', 'wait'], '2.08']
   ];
+  // La frase trampa de cada sonido: una frase de trabajo cargada del sonido y las palabras que el dictado tiene que escuchar.
+  const TRAMPA = {
+    er: ['Her first work trip was on Thursday, and she learned one word worth the research.', ['her', 'first', 'work', 'thursday', 'learned', 'word', 'worth', 'research']]
+  };
+  const NIVELES = ['Lento', 'Normal', 'Rápido'];
   const SON = S.map(([id, grupo, ipa, nombre, ej, como, pares, palabras, clase]) => ({ id, grupo, ipa, nombre, ej, como, pares, palabras, clase }));
   const POR_ID = Object.fromEntries(SON.map((s) => [s.id, s]));
   // El test de oído: un par por cada sonido (todas las vocales y consonantes que tienen pares).
@@ -101,12 +106,16 @@ ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que camb
 <section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voces británicas y americanas mezcladas.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
 <section class="card"><span class="eyebrow">Tus palabras del trabajo</span><div class="pares">${s.palabras.map(pill).join('')}</div></section>
 <section class="card" id="decir"><span class="eyebrow">3 · Dilo y mira si se entiende</span>
-${SR ? `<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>
-<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>`
+${SR ? `${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app te tira una palabra al azar. La dices y el dictado tiene que adivinar cuál fue. Diez rondas: si te entiende 8, se entiende claro.</p>
+<div id="r-zona"><div class="row"><button type="button" class="btn" id="r-empezar">Empezar</button></div></div>
+<details class="libre"><summary class="small">Práctica libre: elige tú la palabra</summary>` : '<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>'}
+<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>${pares.length ? '</details>' : ''}`
     : `<p class="muted small">Tu navegador no tiene dictado. Abre esta página en Chrome (Android o computadora) o en Safari (iPhone), o haz la prueba del dictado con el teclado de tu celular: abre una nota, toca el micrófono del teclado en inglés y di las palabras.</p>`}
 </section>
 <section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Escucha el modelo, grábate diciendo las palabras del trabajo y escúchate. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
-<div class="row"><button type="button" class="btn" id="g-rec">● Grabarme</button><audio id="g-audio" controls hidden></audio></div></section>`;
+<div class="row"><button type="button" class="btn" id="g-rec">● Grabarme</button><audio id="g-audio" controls hidden></audio></div></section>
+${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
+<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
@@ -149,6 +158,69 @@ ${SR ? `<p class="muted small">Elige una palabra, toca el micrófono y dila en v
       });
     };
     if (jz) $('#j-empezar').onclick = empezar;
+    const rz = $('#r-zona');
+    const ruleta = () => {
+      let i = 0, bien = 0;
+      const marcas = [];
+      const ronda = () => {
+        if (i >= 10) {
+          rz.innerHTML = `<h3>${bien} de 10</h3><p class="muted small">${bien >= 8 ? '¡Se entiende claro! Grábate (paso 4) o llévalo a una frase.' : 'Tranquila, es normal. Mira cómo se hace (paso 1), escucha los pares y vuelve a jugar.'}</p><div class="row"><button type="button" class="btn ghost" id="r-otra">Jugar otra vez</button></div>`;
+          $('#r-otra').onclick = ruleta; return;
+        }
+        const [a, b] = s.pares[Math.floor(Math.random() * s.pares.length)];
+        const w = Math.random() < 0.5 ? a : b, otra = w === a ? b : a;
+        rz.innerHTML = `<p class="small muted">${i + 1} de 10</p><div class="dots">${Array.from({ length: 10 }, (_, k) => `<i class="${k < marcas.length ? (marcas[k] ? 'si' : 'no') : ''}"></i>`).join('')}</div>
+<p class="tirada">${esc(w)}</p><div class="row"><button type="button" class="btn" id="r-mic">🎤 Decirla</button><button type="button" class="pa btn ghost" data-w="${esc(w)}" data-v="us">▶ Escuchar</button></div><p id="r-fb" class="small"></p>`;
+        $('#r-mic').onclick = async () => {
+          const m = $('#r-mic'), fb = $('#r-fb');
+          m.disabled = true; fb.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b></span>';
+          let alts;
+          try { alts = await escuchar(); } catch (e) {
+            fb.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y dila un poco más fuerte.';
+            m.disabled = false; return;
+          }
+          const top = limpio(alts[0] || '').split(' ');
+          const ok = top.includes(limpio(w));
+          if (ok) bien++;
+          marcas.push(ok); i++;
+          fb.innerHTML = ok ? '✓ ¡Te entendió! Súper.'
+            : top.includes(limpio(otra)) ? `Entendió <b>${esc(otra)}</b>. Nos pasa a todas: escucha las dos ${pill(w)} ${pill(otra)}`
+            : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo ${pill(w)} y sigue.`;
+          setTimeout(ronda, ok ? 1100 : 2800);
+        };
+      };
+      ronda();
+    };
+    if (rz) $('#r-empezar').onclick = ruleta;
+    const tf = $('#t-frase');
+    if (tf) {
+      const [frase, claves] = TRAMPA[s.id];
+      const prog = guardado().trampa || {};
+      let max = prog[s.id] || 0, nivel = Math.min(max, 2), falta = null;
+      const pintar = () => {
+        $('#t-niv').innerHTML = NIVELES.map((n, k) => `<button type="button" class="btn ghost" data-n="${k}" aria-pressed="${k === nivel}" ${k > max ? 'disabled' : ''}>${n}</button>`).join('');
+        tf.innerHTML = frase.split(' ').map((p) => { const k = limpio(p); return claves.includes(k) ? `<u class="${falta ? (falta.includes(k) ? 'no' : 'si') : ''}">${esc(p)}</u>` : esc(p); }).join(' ');
+        $$('#t-niv [data-n]').forEach((b) => (b.onclick = () => { nivel = +b.dataset.n; falta = null; $('#t-res').textContent = ''; pintar(); }));
+      };
+      pintar();
+      $('#t-mic').onclick = async () => {
+        const m = $('#t-mic'), res = $('#t-res');
+        m.disabled = true; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]}.</span>`;
+        try {
+          const alts = await escuchar();
+          const oido = limpio(alts[0] || '').split(' ');
+          falta = claves.filter((k) => !oido.includes(k));
+          if (!falta.length) {
+            if (nivel < 2) { max = Math.max(max, nivel + 1); nivel++; res.innerHTML = '✓ ¡Perfecta! Pasaste al siguiente nivel.'; }
+            else res.innerHTML = '✓ Rápida y clarísima. Ahora grábala y mándala a la comunidad. Te reto.';
+            prog[s.id] = max; guardar({ trampa: prog });
+          } else res.innerHTML = `Entendió: <i>${esc(alts[0] || '…')}</i><br>Las palabras en rojo no las escuchó. Dilas sueltas, despacio, y prueba otra vez.`;
+        } catch (e) {
+          res.innerHTML = e.message === 'not-allowed' ? 'Necesito permiso para usar el micrófono: actívalo en tu navegador y vuelve a tocar.' : 'No te escuché. Toca el micrófono y di la frase completa.';
+        }
+        m.disabled = false; pintar();
+      };
+    }
     const mic = $('#d-mic');
     if (mic) mic.onclick = async () => {
       const w = $('#d-pal').value, res = $('#d-res');
