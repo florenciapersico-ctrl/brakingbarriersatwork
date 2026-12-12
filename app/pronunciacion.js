@@ -164,7 +164,8 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
     const ronda = () => {
       if (i >= rondas.length) return alTerminar(bien, errores);
       const r = rondas[i], ok = Math.random() < 0.5 ? r.a : r.b, op = Math.random() < 0.5 ? [r.a, r.b] : [r.b, r.a];
-      const voz = Math.random() < 0.5 ? 'us' : 'gb';
+      // En los pares mínimos siempre voz americana: en británico cup y cap suenan casi igual para nuestro oído (Flor, 12/12).
+      const voz = 'us';
       zona.innerHTML = `<p class="small muted">${i + 1} de ${rondas.length}</p><div class="row"><button type="button" class="btn ghost" id="z-oir">▶ Escuchar</button></div><div class="opciones">${op.map((w) => `<button type="button" class="btn ghost op" data-w="${esc(w)}">${esc(w)}</button>`).join('')}</div><p id="z-fb" class="small"></p>`;
       const oir = () => sonar(ok, voz);
       $('#z-oir', zona).onclick = oir; oir();
