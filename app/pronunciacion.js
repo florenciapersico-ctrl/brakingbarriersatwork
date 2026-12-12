@@ -44,8 +44,36 @@
   ];
   // La frase trampa de cada sonido: una frase de trabajo cargada del sonido y las palabras que el dictado tiene que escuchar.
   const TRAMPA = {
-    er: ['Her first work trip was on Thursday, and she learned one word worth the research.', ['her', 'first', 'work', 'thursday', 'learned', 'word', 'worth', 'research']]
+    i: ['We need to meet the team this week to agree on the key deal.', ['need', 'meet', 'team', 'week', 'agree', 'key', 'deal']],
+    I: ['This is a big business risk, so let\'s fix it with a quick little win.', ['this', 'big', 'business', 'risk', 'fix', 'quick', 'little', 'win']],
+    e: ['Let\'s check the help desk, send the next letter and get everything ready.', ['check', 'help', 'desk', 'send', 'next', 'letter', 'get', 'ready']],
+    ae: ['The manager has a plan to back the app, and that is actually a fact.', ['manager', 'plan', 'back', 'app', 'actually', 'fact']],
+    v: ['Our budget is up this month, but the money comes in on Monday for the company.', ['budget', 'up', 'month', 'but', 'money', 'comes', 'monday', 'company']],
+    a: ['Let\'s start with the large market part and the target chart.', ['start', 'large', 'market', 'part', 'target', 'chart']],
+    o: ['The job is a top project, but the office has a lot of problems.', ['job', 'top', 'project', 'office', 'lot', 'problems']],
+    oo: ['I\'ll call the board about the important report for the quarter.', ['call', 'board', 'important', 'report', 'quarter']],
+    u: ['Could you look at the good book? We should put it in full.', ['could', 'look', 'good', 'book', 'should', 'put', 'full']],
+    uu: ['The new group will move to the blue room soon, so do it by noon.', ['new', 'group', 'move', 'blue', 'room', 'soon', 'do', 'noon']],
+    er: ['Her first work trip was on Thursday, and she learned one word worth the research.', ['her', 'first', 'work', 'thursday', 'learned', 'word', 'worth', 'research']],
+    schwa: ['Today we can talk about the agenda and support the account team.', ['today', 'about', 'agenda', 'support', 'account']],
+    dip: ['Wait, I\'ll take the late train home today and phone you about the sale.', ['wait', 'take', 'late', 'train', 'home', 'today', 'phone', 'sale']],
+    pb: ['Please put the big budget problem on the board before the people panic.', ['please', 'put', 'big', 'budget', 'problem', 'board', 'before', 'people']],
+    td: ['The team needs to update the data today and decide by the deadline.', ['team', 'needs', 'update', 'data', 'today', 'decide', 'deadline']],
+    kg: ['The client called to go over the cost and the big goal, and agreed.', ['client', 'called', 'go', 'cost', 'big', 'goal', 'agreed']],
+    fv: ['We value your feedback, so please review the files and save the final version.', ['value', 'feedback', 'review', 'files', 'save', 'final', 'version']],
+    bv: ['The board gave a very good review of the best video, but the vote was over.', ['board', 'gave', 'very', 'review', 'best', 'video', 'but', 'vote', 'over']],
+    th: ['I think they both thank you for the growth this month.', ['think', 'they', 'both', 'thank', 'growth', 'this', 'month']],
+    sz: ['Please speak to the staff and start the schedule, since the size of the strategy changes.', ['please', 'speak', 'staff', 'start', 'schedule', 'since', 'size', 'strategy']],
+    sh: ['She should share the session check and change the plan for each chart.', ['she', 'should', 'share', 'session', 'check', 'change', 'each', 'chart']],
+    j: ['Yes, the manager just asked the junior team to adjust the budget this year.', ['yes', 'manager', 'just', 'junior', 'adjust', 'budget', 'year']],
+    zh: ['It is usually a pleasure to share the vision behind the decision.', ['usually', 'pleasure', 'vision', 'decision']],
+    l: ['Let\'s look at the deal: I feel we should call all the clients later.', ['look', 'deal', 'feel', 'call', 'all', 'clients', 'later']],
+    r: ['The report is ready, so please review the results and the priority right now.', ['report', 'ready', 'review', 'results', 'priority', 'right']],
+    h: ['Hi, how can I help you handle half of the hiring here?', ['hi', 'how', 'help', 'handle', 'half', 'hiring', 'here']],
+    n: ['The morning meeting is long, so we are planning on working with the team.', ['morning', 'meeting', 'long', 'planning', 'working', 'team']],
+    w: ['We would like to wait a week for the quarterly question on Wednesday.', ['we', 'would', 'wait', 'week', 'quarterly', 'question', 'wednesday']]
   };
+
   const NIVELES = ['Lento', 'Normal', 'Rápido'];
   const SON = S.map(([id, grupo, ipa, nombre, ej, como, pares, palabras, clase]) => ({ id, grupo, ipa, nombre, ej, como, pares, palabras, clase }));
   const POR_ID = Object.fromEntries(SON.map((s) => [s.id, s]));
@@ -93,8 +121,9 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶ UK o ▶ US: es la grabación del diccionario Oxford, en británico y en americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
-<li><b>3 · Dilo</b><span>Lo dices en voz alta y el dictado te muestra qué entendió. Si escribe otra palabra, esa es la que tienes que practicar.</span></li>
-<li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li></ul></section>`;
+<li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje.</span></li>
+<li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li>
+<li><b>5 · La frase trampa</b><span>Una frase de trabajo llena del sonido, en lento, normal y rápido. Pasas de nivel cuando el dictado la entiende entera.</span></li></ul></section>`;
   }
 
   function sonido(s) {

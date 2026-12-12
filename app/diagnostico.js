@@ -227,11 +227,18 @@
     const reforzar = ult ? ult.reforzar || [] : [];
     return `<div class="head"><div><span class="eyebrow">Tu práctica</span><h1>Entrena y descubre qué reforzar</h1></div></div>
 <p class="muted intro">Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.</p>
-<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Al final ves qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
+<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Después de cada respuesta ves la correcta y por qué, y al final, qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
 ${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
 ${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}</section>` : ''}
 ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">Tu progreso</span><ul class="dates">${h.historial.slice(-6).reverse().map((x) => `<li><b>${esc(new Date(x.fecha).toLocaleDateString('es'))}</b><span>${x.bien} de ${x.total}</span></li>`).join('')}</ul></section>` : ''}`;
   }
+  // Answer key: todas las preguntas con la respuesta correcta. En las que conviene repasar, una etiqueta amable
+  // a la derecha, el porqué en una línea y la clase. No se muestra qué eligió.
+  const answerKey = (items) => `<ol class="akey">${items.filter((e) => T[e.id] && T[e.id][2][e.i]).map((e) => {
+    const [frase, op, porque] = T[e.id][2][e.i];
+    return `<li class="${e.si ? '' : 'repasar'}"><div class="ak-row"><p>${esc(frase).replace('___', `<b class="ok-txt">${esc(op[0])}</b>`)}</p>${e.si ? '' : '<span class="pill warn">Para repasar</span>'}</div>
+${e.si ? '' : `<p class="small muted">${esc(porque)} · Clase: <i>${esc(T[e.id][1])}</i></p>`}</li>`;
+  }).join('')}</ol>`;
   const listaReforzar = (ids) => `<ul class="dates">${ids.map((id) => `<li><b>${esc(T[id][0])}</b><span>Mira <i>${esc(T[id][1])}</i> y practica: <a href="#entrena/refuerzo/${id}">Ejercicios de ${esc(T[id][0].toLowerCase())}</a></span></li>`).join('')}</ul>`;
 
   function preguntaHTML(q, n, total) {
@@ -247,11 +254,12 @@ ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">
       const q = ronda[i];
       zona.innerHTML = preguntaHTML(q, i + 1, ronda.length);
       $$('.op', zona).forEach((b) => (b.onclick = () => {
-        const si = q.op[+b.dataset.k].ok; res.push({ id: q.id, si });
+        const si = q.op[+b.dataset.k].ok;
+        res.push({ id: q.id, i: q.i, si, elegida: q.op[+b.dataset.k].o });
         if (!conExplicacion) { i++; return paso(); }
         $$('.op', zona).forEach((x, k) => { x.disabled = true; if (q.op[k].ok) x.classList.add('si'); });
-        if (!si) b.classList.add('no');
-        $('#en-fb', zona).innerHTML = `${si ? '✓ ' : ''}${esc(T[q.id][2][q.i][2])} <button type="button" class="linkbtn small" id="en-sig">Siguiente →</button>`;
+        const correcta = T[q.id][2][q.i][1][0], porque = T[q.id][2][q.i][2];
+        $('#en-fb', zona).innerHTML = `${si ? '✓ ¡Bien! ' : `La respuesta es <b>${esc(correcta)}</b>. `}${esc(porque)} <button type="button" class="linkbtn small" id="en-sig">${i + 1 < ronda.length ? 'Siguiente →' : 'Ver mi resultado →'}</button>`;
         $('#en-sig', zona).onclick = () => { i++; paso(); };
       }));
     };
@@ -263,16 +271,17 @@ ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">
   }
   function montarRonda() {
     const zona = $('#en-z'), r = armarRonda();
-    correr(zona, r, false, (res) => {
+    correr(zona, r, true, (res) => {
       const por = {}; res.forEach((x) => { por[x.id] = por[x.id] || [0, 0]; por[x.id][1]++; if (x.si) por[x.id][0]++; });
       const reforzar = IDS.filter((id) => por[id] && por[id][0] < por[id][1]).sort((a, b) => por[a][0] - por[b][0]);
       const bien = res.filter((x) => x.si).length, h = hist();
-      const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar };
+      const respuestas = res.map((x) => ({ id: x.id, i: x.i, si: x.si }));
+      const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar, respuestas };
       guardar({ ultimo: ult, historial: (h.historial || []).concat([{ fecha: ult.fecha, bien, total: res.length }]).slice(-20) });
       zona.innerHTML = `<h2>${bien} de ${res.length}</h2>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>Resultado</th></tr></thead><tbody>${IDS.map((id) => `<tr><td>${esc(T[id][0])}</td><td><span class="pill ${por[id][0] === por[id][1] ? 'ok' : por[id][0] ? 'warn' : 'bad'}">${por[id][0]} de ${por[id][1]}</span></td></tr>`).join('')}</tbody></table></div>
-${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todos los temas. Vuelve a entrenar en unas semanas: las preguntas cambian.</p>'}
-<div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
+${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todos los temas. Vuelve a entrenar en unas semanas: las preguntas cambian.</p>'}<div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
+      window.scrollTo(0, 0);
     });
   }
 

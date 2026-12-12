@@ -718,3 +718,13 @@ main{overflow-wrap:break-word}
 .trampa{font-family:var(--display);font-size:24px;line-height:1.35;margin:6px 0 12px}
 .trampa u{text-decoration:none;border-bottom:3px solid var(--accent)}
 .trampa u.si{border-color:var(--ok);color:var(--ok)} .trampa u.no{border-color:var(--bad);color:var(--bad)}
+
+/* Entrena: answer key */
+.akey{margin:8px 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:2px}
+.akey li{padding:8px 4px;border-bottom:1px solid var(--line,#e6dccb)}
+.akey li p{margin:2px 0}
+.akey .ak-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.akey .ok-txt{color:#2f7a4b}
+.akey .pill{white-space:nowrap}
+.err-det{margin-top:10px}
+.err-det summary{cursor:pointer;font-weight:600}
