@@ -81,15 +81,17 @@
   const TEST = SON.filter((s) => s.pares.length).map((s) => [s.id].concat(s.pares[0]));
 
   // ---------- Audio y voz ----------
-  let reproductor = null;
+  let reproductor = null, sonarN = 0;
   const sonar = (w, v) => new Promise((ok) => {
     try { if (reproductor) reproductor.pause(); } catch (e) {}
     // Si el audio de un acento no está, prueba con el otro (US ↔ UK), así el botón nunca queda mudo.
     const v1 = v || (Math.random() < 0.5 ? 'us' : 'gb'), v2 = v1 === 'us' ? 'gb' : 'us';
+    const turno = ++sonarN;
     const probar = (vv, ultimo) => {
+      if (turno !== sonarN) return ok(); // ya se pidió otra palabra: no reproducir esta tarde
       const a = new Audio(AUD(w.toLowerCase(), vv)); reproductor = a;
       a.onended = () => ok();
-      a.onerror = () => (ultimo ? ok() : probar(v2, true));
+      a.onerror = () => (ultimo || turno !== sonarN ? ok() : probar(v2, true));
       a.play().catch((e) => { if (e && e.name === 'NotAllowedError') ok(); });
     };
     probar(v1, false);
