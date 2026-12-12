@@ -177,15 +177,14 @@
     teoria: `<p>Entender a un colega no depende solo de tu inglés: depende de cuánto escuchaste <b>su</b> acento. El oído se entrena. Elige el acento de las personas con las que trabajas, lee por qué cuesta, escúchalo y ponlo a prueba.</p><p class="small muted">Todo lo que escuchas acá son personas reales: recortes cortos de videos con hablantes de cada acento.</p>` };
 
   // Lo que se busca en las escenas reales de cada acento (palabras cortas y frecuentes, para que haya muchos recortes).
-  const AC_Q = { us: ['get back to you', 'a lot of', 'water', 'better'], gb: ['I was wondering', 'quite', 'water', 'better'], au: ['no worries', 'today', 'mate', 'how are you going'], ie: ['grand', 'three', 'think'] };
+  const AC_Q = { in: ['ideas change states', 'invest in your human capital', 'more than a billion people', 'growth and democracy'], us: ['get back to you', 'a lot of', 'water', 'better'], gb: ['I was wondering', 'quite', 'water', 'better'], au: ['no worries', 'today', 'mate', 'how are you going'], ie: ['grand', 'three', 'think'] };
   function acentosHTML() {
     return `${AC.map(([id, n, cod, ygc, por, rasgos, expr]) => `<details class="card acento" data-ac="${id}"><summary><h3>${esc(n)}</h3></summary>
 <p>${esc(por)}</p><h4>Cómo reconocerlo</h4><ul class="dates">${rasgos.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>
 <h4>Expresiones que vas a escuchar</h4><ul>${expr.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>
 <h4>Escúchalo en personas reales</h4>
-${id === 'in'
-    ? `<p class="small muted">Nandan Nilekani, empresario indio, en una charla TED (la misma de tu clase Your Key Speaker). Escucha 30 segundos dos veces: primero solo escuchas, después anotas lo que entendiste y al final haces shadowing.</p><div class="vid"><iframe src="https://embed.ted.com/talks/nandan_nilekani_ideas_for_india_s_future" title="Nandan Nilekani en TED" allow="autoplay; fullscreen; encrypted-media" allowfullscreen loading="lazy"></iframe></div>`
-    : `<p class="small muted">Recortes cortos de videos reales con personas de este acento. Toca una frase, escúchala dos o tres veces y repítela imitando el ritmo.</p><div class="frases">${(AC_Q[id] || []).map((q) => `<div class="fr"><span><i>${esc(q)}</i></span>${escena(q, ygc, '🎬 Escuchar')}</div>`).join('')}</div>`}
+<p class="small muted">${id === 'in' ? 'Nandan Nilekani, empresario indio, en su charla TED (la misma de tu clase Your Key Speaker).' : 'Recortes cortos de videos reales con personas de este acento.'} Toca una frase: se ve solo ese pedacito. Escúchala dos o tres veces y repítela imitando el ritmo.</p>
+${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="frases">${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).map((q) => `<div class="fr"><span><i>${esc((clipDe(q, ygc || id).t) || q)}</i></span>${escena(q, ygc || id, '🎬 Escuchar')}</div>`).join('')}</div>` : '<p class="small muted">Estamos sumando las escenas de este acento.</p>'}
 <p class="small muted">Si en tu trabajo tienes colegas con este acento, elige a uno como tu Key Speaker.</p></details>`).join('')}
 <section class="card"><h3>Colegas que no son nativos</h3>${NONAT}</section>`;
   }
