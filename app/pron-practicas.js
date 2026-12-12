@@ -47,14 +47,42 @@
   }
   // Clips reales de YouTube, recortados al momento en que dicen la frase (elegidos y guardados en pron-clips.js).
   const clipDe = (q, acc) => (window.ATW_CLIPS || {})[q + '|' + (acc || '')];
-  function abrirEscena(btn) {
+  // Reproductor de YouTube sin barra ni controles: solo se ve y se escucha el pedacito de la frase.
+  let ytListo = null, ytN = 0;
+  function cargarYT() {
+    if (ytListo) return ytListo;
+    ytListo = new Promise((ok) => {
+      if (window.YT && window.YT.Player) return ok();
+      const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { if (prev) prev(); ok(); };
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    });
+    return ytListo;
+  }
+  async function abrirEscena(btn) {
     const c = clipDe(btn.dataset.q, btn.dataset.acc); if (!c) return;
     let box = btn.nextElementSibling;
     if (!box || !box.classList.contains('yg-box')) { box = document.createElement('div'); box.className = 'yg-box'; btn.after(box); }
-    if (box.dataset.abierto) { box.innerHTML = ''; delete box.dataset.abierto; btn.textContent = btn.dataset.lbl; return; }
+    if (box.dataset.abierto) { try { box._p && box._p.destroy(); } catch (e) {} box.innerHTML = ''; delete box.dataset.abierto; btn.textContent = btn.dataset.lbl; return; }
     box.dataset.abierto = '1'; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent = '✕ Cerrar';
-    const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.v)}?start=${c.s}&end=${c.e}&autoplay=1&rel=0&modestbranding=1&playsinline=1&cc_load_policy=1&cc_lang_pref=en`;
-    box.innerHTML = `<div class="vid"><iframe src="${src}" title="Escena real" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>${c.t ? `<p class="small muted">«${esc(c.t)}»</p>` : ''}<p class="small muted">Para escucharla otra vez, toca ▶ en el video.</p>`;
+    const id = 'ytc' + ++ytN;
+    box.innerHTML = `<div class="vid clip"><div id="${id}"></div><div class="clip-tapa"></div></div><div class="row clip-ctl"><button type="button" class="btn sm clip-otra">▶ Otra vez</button><button type="button" class="btn ghost sm clip-lento">🐢 Más lento</button></div>${c.t ? `<p class="small muted">«${esc(c.t)}»</p>` : ''}`;
+    await cargarYT();
+    let vel = 1, timer = null;
+    const p = new window.YT.Player(id, {
+      videoId: c.v, host: 'https://www.youtube-nocookie.com',
+      playerVars: { start: c.s, end: c.e, autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, modestbranding: 1, playsinline: 1, iv_load_policy: 3, cc_load_policy: 1, cc_lang_pref: 'en' },
+      events: {
+        onStateChange: (e) => {
+          clearInterval(timer);
+          if (e.data === window.YT.PlayerState.PLAYING) timer = setInterval(() => { try { if (p.getCurrentTime() >= c.e) { p.pauseVideo(); p.seekTo(c.s, true); p.pauseVideo(); } } catch (x) {} }, 200);
+          if (e.data === window.YT.PlayerState.ENDED) { p.seekTo(c.s, true); p.pauseVideo(); }
+        }
+      }
+    });
+    box._p = p;
+    const otra = () => { try { p.setPlaybackRate(vel); p.seekTo(c.s, true); p.playVideo(); } catch (x) {} };
+    box.querySelector('.clip-otra').onclick = () => { vel = 1; otra(); };
+    box.querySelector('.clip-lento').onclick = () => { vel = 0.75; otra(); };
   }
   const escena = (q, acc, lbl) => (clipDe(q, acc) ? `<button type="button" class="linkbtn small esc-btn" data-q="${esc(q)}"${acc ? ` data-acc="${esc(acc)}"` : ''}>${lbl || '🎬 Verlo en una escena real'}</button>` : '');
   const OX_OK = new Set(['called', 'planned', 'agreed', 'decided', 'fixed', 'changed', 'finished', 'wanted', 'closed', 'works']);
@@ -192,7 +220,7 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
 
   // ---------- Vistas ----------
   function cards() {
-    return ['La palabra', 'La frase', 'Acentos'].map((g) => `<section class="card"><h3>${g}</h3><div class="sonidos">${Object.entries(M).filter(([, m]) => m.grupo === g).map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
+    return ['La palabra', 'La frase'].map((g) => `<section class="card"><h3>${g}</h3><div class="sonidos">${Object.entries(M).filter(([, m]) => m.grupo === g).map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
   }
   function html(id) {
     const m = M[id];
