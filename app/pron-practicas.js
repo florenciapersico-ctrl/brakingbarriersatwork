@@ -220,7 +220,8 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
 
   // ---------- Vistas ----------
   function cards() {
-    return ['La palabra', 'La frase'].map((g) => `<section class="card"><h3>${g}</h3><div class="sonidos">${Object.entries(M).filter(([, m]) => m.grupo === g).map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
+    // Connected speech queda oculto hasta tener los clips reales bien cortados (Flor, 12/12).
+    return ['La palabra', 'La frase'].map((g) => `<section class="card"><h3>${g}</h3><div class="sonidos">${Object.entries(M).filter(([id, m]) => m.grupo === g && id !== 'connected' && id !== 'acentos').map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
   }
   function html(id) {
     const m = M[id];
@@ -325,5 +326,5 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
     $('#pz-go').onclick = () => quiz(zona, m.items());
   }
 
-  window.ATW_PRAC = { tiene: (id) => !!M[id], html, mount, cards, palabras: () => [...new Set(VIBRA.map((x) => x[0]).concat(SUF.map((x) => x[0]), MUDAS.map((x) => x[0]), ACENTO.map((x) => x[0].split('·').join(''))))] };
+  window.ATW_PRAC = { tiene: (id) => !!M[id] && id !== 'connected' && id !== 'acentos', html, mount, cards, palabras: () => [...new Set(VIBRA.map((x) => x[0]).concat(SUF.map((x) => x[0]), MUDAS.map((x) => x[0]), ACENTO.map((x) => x[0].split('·').join(''))))] };
 })();

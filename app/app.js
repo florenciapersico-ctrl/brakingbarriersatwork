@@ -113,7 +113,7 @@
   const TITULOS = Object.fromEntries(VISTAS.concat([['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa'], ['inicio', 'Inicio'], ['labs', 'Labs'], ['atwork', 'AT WORK'], ['contenido', 'Contenido'], ['ventas', 'Ventas']]));
   const ADMIN = [['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa']];
   // Menú propio de Flor (administradora): nada de "tu programa" de alumna. Para ver lo de ellas: "Ver la app como alumna".
-  const MENU_FLOR = [['inicio', 'Inicio'], ['bandeja', 'Bandeja'], ['ventas', 'Ventas'], ['alumnas', 'Alumnas'], ['atwork', 'AT WORK'], ['micamino', 'Mi camino'], ['contenido', 'Contenido'], ['labs', 'Labs'], ['progreso', 'Mis números'], ['wins', 'Wins de alumnas'], ['ajustes', 'Programa']];
+  const MENU_FLOR = [['inicio', 'Inicio'], ['bandeja', 'Bandeja'], ['ventas', 'Ventas'], ['alumnas', 'Alumnas'], ['atwork', 'AT WORK'], ['micamino', 'Mi camino'], ['contenido', 'Contenido'], ['labs', 'Labs'], ['progreso', 'Mis números'], ['wins', 'Wins de alumnas'], ['entrena', 'Entrena y descubre'], ['pronuncia', 'Pronunciación'], ['ajustes', 'Programa']];
   const esFlor = () => st.admin && !DB.demo;
   // "Mi lab" solo aparece en el menú de las alumnas del formato LAB (Flor, 14/11). Las 1:1 van al lab como invitadas.
   const conLab = () => !st.perfil || st.perfil.formato !== '1:1';
