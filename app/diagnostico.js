@@ -230,17 +230,16 @@
 <section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Al final ves qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
 ${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
 ${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}
-${(ult.errores || []).length ? `<details class="err-det"><summary>Ver dónde te confundiste (${ult.errores.length})</summary>${listaErrores(ult.errores)}</details>` : ''}</section>` : ''}
+${(ult.respuestas || []).length ? `<details class="err-det"><summary>Ver el answer key</summary>${answerKey(ult.respuestas)}</details>` : ''}</section>` : ''}
 ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">Tu progreso</span><ul class="dates">${h.historial.slice(-6).reverse().map((x) => `<li><b>${esc(new Date(x.fecha).toLocaleDateString('es'))}</b><span>${x.bien} de ${x.total}</span></li>`).join('')}</ul></section>` : ''}`;
   }
-  // Cada error: la frase con la respuesta correcta, qué eligió, por qué y la clase que lo explica.
-  const listaErrores = (errs) => `<div class="errores">${errs.filter((e) => T[e.id] && T[e.id][2][e.i]).map((e) => {
+  // Answer key: todas las preguntas con la respuesta correcta. En las que conviene repasar, una etiqueta amable
+  // a la derecha, el porqué en una línea y la clase. No se muestra qué eligió.
+  const answerKey = (items) => `<ol class="akey">${items.filter((e) => T[e.id] && T[e.id][2][e.i]).map((e) => {
     const [frase, op, porque] = T[e.id][2][e.i];
-    return `<div class="err"><p class="small muted">${esc(T[e.id][0])}</p><p class="pz-txt">${esc(frase).replace('___', `<b class="ok-txt">${esc(op[0])}</b>`)}</p>
-<p class="small">Elegiste <span class="mal">${esc(e.elegida)}</span> · La correcta es <span class="bien">${esc(op[0])}</span></p>
-<p class="small"><b>Por qué:</b> ${esc(porque)}</p>
-<p class="small muted">Para repasarlo: <i>${esc(T[e.id][1])}</i> · <a href="#entrena/refuerzo/${e.id}">Practicar este tema</a></p></div>`;
-  }).join('')}</div>`;
+    return `<li class="${e.si ? '' : 'repasar'}"><div class="ak-row"><p>${esc(frase).replace('___', `<b class="ok-txt">${esc(op[0])}</b>`)}</p>${e.si ? '' : '<span class="pill warn">Para repasar</span>'}</div>
+${e.si ? '' : `<p class="small muted">${esc(porque)} · Clase: <i>${esc(T[e.id][1])}</i></p>`}</li>`;
+  }).join('')}</ol>`;
   const listaReforzar = (ids) => `<ul class="dates">${ids.map((id) => `<li><b>${esc(T[id][0])}</b><span>Mira <i>${esc(T[id][1])}</i> y practica: <a href="#entrena/refuerzo/${id}">Ejercicios de ${esc(T[id][0].toLowerCase())}</a></span></li>`).join('')}</ul>`;
 
   function preguntaHTML(q, n, total) {
@@ -277,13 +276,13 @@ ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">
       const por = {}; res.forEach((x) => { por[x.id] = por[x.id] || [0, 0]; por[x.id][1]++; if (x.si) por[x.id][0]++; });
       const reforzar = IDS.filter((id) => por[id] && por[id][0] < por[id][1]).sort((a, b) => por[a][0] - por[b][0]);
       const bien = res.filter((x) => x.si).length, h = hist();
-      const errores = res.filter((x) => !x.si).map((x) => ({ id: x.id, i: x.i, elegida: x.elegida }));
-      const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar, errores };
+      const respuestas = res.map((x) => ({ id: x.id, i: x.i, si: x.si }));
+      const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar, respuestas };
       guardar({ ultimo: ult, historial: (h.historial || []).concat([{ fecha: ult.fecha, bien, total: res.length }]).slice(-20) });
       zona.innerHTML = `<h2>${bien} de ${res.length}</h2>
 <div class="tbl"><table><thead><tr><th>Tema</th><th>Resultado</th></tr></thead><tbody>${IDS.map((id) => `<tr><td>${esc(T[id][0])}</td><td><span class="pill ${por[id][0] === por[id][1] ? 'ok' : por[id][0] ? 'warn' : 'bad'}">${por[id][0]} de ${por[id][1]}</span></td></tr>`).join('')}</tbody></table></div>
-${errores.length ? `<h3>Dónde te confundiste y por qué</h3>${listaErrores(errores)}` : ''}
 ${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todos los temas. Vuelve a entrenar en unas semanas: las preguntas cambian.</p>'}
+<h3>Answer key</h3><p class="small muted">Las respuestas de este entrenamiento. Las que dicen «Para repasar» traen una pista y la clase donde lo vemos.</p>${answerKey(respuestas)}
 <div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
       window.scrollTo(0, 0);
     });

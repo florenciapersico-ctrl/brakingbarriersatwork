@@ -705,13 +705,12 @@ main{overflow-wrap:break-word}
 .fr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fr span{flex:1 1 220px}
 #d-pal{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-size:15px}
-/* Entrena: dónde te confundiste */
-.errores{display:flex;flex-direction:column;gap:12px;margin:8px 0 18px}
-.err{border:1px solid var(--line,#e6dccb);border-left:4px solid #c0533f;border-radius:10px;padding:12px 14px;background:rgba(255,255,255,.5)}
-.err p{margin:4px 0}
-.err .pz-txt{font-size:17px}
-.err .ok-txt{color:#2f7a4b;border-bottom:2px solid #2f7a4b}
-.err .mal{color:#b23b2a;text-decoration:line-through;font-weight:600}
-.err .bien{color:#2f7a4b;font-weight:600}
+/* Entrena: answer key */
+.akey{margin:8px 0 18px;padding-left:22px;display:flex;flex-direction:column;gap:2px}
+.akey li{padding:8px 4px;border-bottom:1px solid var(--line,#e6dccb)}
+.akey li p{margin:2px 0}
+.akey .ak-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.akey .ok-txt{color:#2f7a4b}
+.akey .pill{white-space:nowrap}
 .err-det{margin-top:10px}
 .err-det summary{cursor:pointer;font-weight:600}
