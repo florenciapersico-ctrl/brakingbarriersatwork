@@ -100,16 +100,19 @@
     alumnas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.8"/>',
     ajustes: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 0 1-4 0v-.1a1.6 1.6 0 0 0-2.7-1.1l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3.6 15H3a2 2 0 0 1 0-4h.1a1.6 1.6 0 0 0 1.1-2.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.4V3a2 2 0 0 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 0 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/>'
   };
+  I.mas = '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>';
   I.pronuncia = '<path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
   I.entrena = '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>';
   I.ventas = '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>';
   const svg = (k) => '<svg viewBox="0 0 24 24" aria-hidden="true">' + I[k] + '</svg>';
+  // Menú simple (14/12): arriba solo lo de todas las semanas; lo demás queda guardado en «Más». No se borra nada.
   const GRUPOS = [
-    ['Tu programa', [['semana', 'Mi semana'], ['myday', 'My Day'], ['lab', 'Mi lab'], ['clases', 'Tus clases'], ['camino', 'Mi camino'], ['coaches', 'Mis coaches'], ['empieza', 'Empieza acá']]],
-    ['Con Flor', [['flor', 'Flor AI'], ['feedback', 'Pedir feedback'], ['weekly', 'Weekly report'], ['wins', 'Wins de todas']]],
-    ['Tu práctica', [['entrena', 'Entrena y descubre'], ['pronuncia', 'Pronunciación'], ['progreso', 'Mi progreso']]]
+    ['', [['semana', 'Mi semana'], ['lab', 'Mi lab'], ['camino', 'Mi camino'], ['coaches', 'Mis coaches']]],
+    ['Con Flor', [['weekly', 'Weekly report'], ['feedback', 'Pedir feedback'], ['flor', 'Flor AI']]],
+    ['Más', [['pronuncia', 'Pronunciación'], ['entrena', 'Entrena y descubre'], ['myday', 'My Day'], ['wins', 'Wins de todas'], ['progreso', 'Mi progreso'], ['clases', 'Tus clases anteriores'], ['empieza', 'Empieza acá']]]
   ];
-  const VISTAS = GRUPOS.flatMap((g) => g[1]);
+  const MAS = GRUPOS[2][1];
+  const VISTAS = GRUPOS.flatMap((g) => g[1]).concat([['mas', 'Más']]);
   const TITULOS = Object.fromEntries(VISTAS.concat([['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa'], ['inicio', 'Inicio'], ['labs', 'Labs'], ['atwork', 'AT WORK'], ['contenido', 'Contenido'], ['ventas', 'Ventas']]));
   const ADMIN = [['bandeja', 'Bandeja'], ['alumnas', 'Alumnas'], ['ajustes', 'Programa']];
   // Menú propio de Flor (administradora): nada de "tu programa" de alumna. Para ver lo de ellas: "Ver la app como alumna".
@@ -239,13 +242,28 @@
     const it = ([id, l]) => (l = id === 'empieza' && (DB.demo || !st.admin) && onbHecho() ? 'Cómo funciona' : l, '<a href="#' + id + '" data-v="' + id + '">' + svg(id) + '<span>' + l + '</span>' + (id === 'bandeja' ? '<span class="badge"' + (tab ? '' : ' id="bdg"') + ' hidden></span>' : '') + (id === 'feedback' || id === 'weekly' ? '<span class="badge nuevo-' + id + '" hidden>Nuevo</span>' : '') + '</a>');
     // En el celular, lo primero es Mi semana (Flor, 20/11). Flor AI sigue entre las primeras para que se vea.
     // Mientras no terminó el onboarding, Empieza aquí va primero (Flor, 09/12).
-    const ORDEN = (DB.demo || !st.admin) && st.perfil && !onbHecho() ? ['empieza', 'semana', 'flor', 'feedback', 'weekly', 'camino'] : ['bandeja', 'semana', 'myday', 'flor', 'alumnas', 'feedback', 'weekly', 'camino'];
+    // Celular: entran 5 a la vista; «Más» queda entre las primeras para que se encuentre.
+    const ORDEN = ['empieza', 'bandeja', 'semana', 'camino', 'weekly', 'flor', 'mas', 'feedback', 'coaches', 'lab'];
     const rank = (id) => { const i = ORDEN.indexOf(id); return i < 0 ? 99 : i; };
     // En el celular, Contenido va tercero y se ven todas las secciones deslizando el menú (Flor, 25/11: «desde el celular no veo Contenido»).
     if (esFlor()) return (tab ? [...MENU_FLOR.filter(([id]) => ['inicio', 'bandeja', 'contenido'].includes(id)).sort((a, b) => ['inicio', 'bandeja', 'contenido'].indexOf(a[0]) - ['inicio', 'bandeja', 'contenido'].indexOf(b[0])), ...MENU_FLOR.filter(([id]) => !['inicio', 'bandeja', 'contenido'].includes(id))] : MENU_FLOR).map(it).join('') + (tab ? '' : '<div class="sep">Tus alumnas</div><a href="?demo" target="_blank" rel="noopener">' + svg('alumnas') + '<span>Ver la app como alumna</span></a>');
-    if (tab) return (st.admin && !DB.demo ? ADMIN.concat(VISTAS) : VISTAS).filter(vistaOk).sort((a, b) => rank(a[0]) - rank(b[0])).map(it).join('');
     const onbPrimero = (DB.demo || !st.admin) && st.perfil && !onbHecho();
-    return GRUPOS.map(([g, vs]) => '<div class="sep">' + g + '</div>' + vs.filter(vistaOk).sort((a, b) => (onbPrimero ? (b[0] === 'empieza') - (a[0] === 'empieza') : 0)).map(it).join('')).join('') + (st.admin ? '<div class="sep">Panel de Flor</div>' + ADMIN.map(it).join('') : '');
+    // Celular: las de todas las semanas y «Más» al final. Mientras no terminó el onboarding, Empieza acá va primero.
+    if (tab) {
+      const principales = GRUPOS[0][1].concat(GRUPOS[1][1]).filter(vistaOk);
+      const lista = (onbPrimero ? [['empieza', 'Empieza acá']] : []).concat(principales, [['mas', 'Más']]).sort((a, b) => rank(a[0]) - rank(b[0]));
+      return (st.admin && !DB.demo ? ADMIN : []).concat(lista).map(it).join('');
+    }
+    const grupo = ([g, vs], i) => {
+      let items = vs.filter(vistaOk);
+      if (i === 0 && onbPrimero) items = [['empieza', 'Empieza acá']].concat(items);
+      if (i === 2) {
+        if (onbPrimero) items = items.filter(([id]) => id !== 'empieza');
+        return '<details class="masnav"><summary>' + svg('mas') + '<span>Más</span></summary>' + items.map(it).join('') + '</details>';
+      }
+      return (g ? '<div class="sep">' + g + '</div>' : '') + items.map(it).join('');
+    };
+    return GRUPOS.map(grupo).join('') + (st.admin ? '<div class="sep">Panel de Flor</div>' + ADMIN.map(it).join('') : '');
   }
   // ¿Ya hizo el onboarding? (checklist completo o la primera tarea del camino tildada)
   function onbHecho(p) { p = p || st.perfil || {}; return (p.onboarding || []).length >= onbDe(p).checklist.length || (p.camino_hecho || []).includes('1.1'); }
@@ -407,6 +425,7 @@
     if ((vista === 'lab' && !conLab()) || (['labs', 'atwork', 'contenido', 'micamino'].includes(vista) && !st.admin)) vista = 'semana';
     if (esFlor() && !MENU_FLOR.some(([id]) => id === vista)) vista = 'inicio';
     $$('nav a').forEach((a) => (a.dataset.v === vista ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
+    $$('details.masnav').forEach((d) => { if (MAS.some(([id]) => id === vista)) d.open = true; });
     if ($('#tbt')) $('#tbt').textContent = esFlor() && (MENU_FLOR.find(([id]) => id === vista) || [])[1] ? MENU_FLOR.find(([id]) => id === vista)[1] : vista === 'empieza' && (DB.demo || !st.admin) && onbHecho() ? 'Cómo funciona' : (TITULOS[vista] || '');
     marcarVisto(vista);
     const app = $('#app');
@@ -714,6 +733,15 @@
     return `<div class="stepper">${P.recorrido.map((r, i) => `<div class="${completa(i) ? 'done' : i === e ? 'on' : ''}"><i>${completa(i) ? '✓' : i}</i><b>${esc(r.etapa)}</b><span>${esc(r.cuando)}</span></div>`).join('')}</div>`;
   }
 
+  // «Más» (14/12): lo que no es de todas las semanas, en un solo lugar.
+  V.mas = {
+    html() {
+      const desc = { pronuncia: 'Escucha, repite y grábate con frases del trabajo.', entrena: 'Preguntas cortas para descubrir qué reforzar.', myday: 'Organiza tu día en inglés.', wins: 'Los logros de todas las alumnas.', progreso: 'Todo lo que ya avanzaste.', clases: 'El resumen y el material de cada clase.', empieza: 'Cómo funciona el programa y la app.' };
+      const items = MAS.filter(vistaOk).map(([id, l]) => [id, id === 'empieza' && onbHecho() ? 'Cómo funciona' : l]);
+      return `<div class="head"><div><span class="eyebrow">Todo lo demás</span><h1>Más</h1></div></div>
+<div class="acciones">${items.map(([id, l]) => `<a class="accion" href="#${id}"><b>${esc(l)}</b><span>${desc[id] || ''}</span></a>`).join('')}</div>`;
+    }
+  };
   V.semana = {
     async html() {
       const [tareas, weeklies] = await Promise.all([DB.tareas(), DB.weeklies()]);
@@ -774,6 +802,7 @@ ${sinOnb && !weeklies.length ? `<section class="card feature"><span class="eyebr
   <a class="accion principal" href="#weekly/cargar"><b>${wHoy && wHoy.enviado_en ? 'Actualizar mi weekly report' : 'Subir mi weekly report'}</b><span>${wHoy && wHoy.enviado_en ? 'Ya lo mandaste esta semana ✓' : 'Todos los lunes · 5 a 10 minutos'}</span></a>
   <a class="accion" href="#weekly/anteriores"><b>Ver mis weeklies</b><span>Tus reports y las respuestas de Flor</span></a>
   <a class="accion" href="#feedback"><b>Pedir feedback</b><span>Mándale a Flor una tarea o material real</span></a>
+  <a class="accion" href="#pronuncia"><b>Practicar pronunciación</b><span>Escucha, repite y grábate</span></a>
 </div>
 <div class="kpis">
   <section class="card kpi"><span class="eyebrow">Weekly · constancia</span><div class="kv"><span class="big">${r.actual}</span><span class="muted small">${r.actual === 1 ? 'lunes seguido' : 'lunes seguidos'}<br>Récord: ${r.rec}</span></div>
