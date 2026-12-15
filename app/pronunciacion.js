@@ -1,5 +1,5 @@
 // AT WORK · Practica tu pronunciación (M4 Understand & Be Understood).
-// Escuchar con audio nativo (Oxford, británico y americano), entrenar el oído con pares,
+// Escuchar con audio nativo (Oxford, solo americano), entrenar el oído con pares,
 // decirlo y ver si se entiende (dictado del navegador) y grabarse. Sin servidor: todo en el navegador.
 (function () {
   const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w}--_${v}_1.mp3`;
@@ -84,14 +84,14 @@
   let reproductor = null, sonarN = 0;
   const sonar = (w, v) => new Promise((ok) => {
     try { if (reproductor) reproductor.pause(); } catch (e) {}
-    // Si el audio de un acento no está, prueba con el otro (US ↔ UK), así el botón nunca queda mudo.
-    const v1 = v || (Math.random() < 0.5 ? 'us' : 'gb'), v2 = v1 === 'us' ? 'gb' : 'us';
+    // Solo audio americano en toda la práctica (Flor, 15/12).
+    const v1 = 'us', v2 = 'us';
     const turno = ++sonarN;
     const probar = (vv, ultimo) => {
       if (turno !== sonarN) return ok(); // ya se pidió otra palabra: no reproducir esta tarde
       const a = new Audio(AUD(w.toLowerCase(), vv)); reproductor = a;
       a.onended = () => ok();
-      a.onerror = () => (ultimo || turno !== sonarN ? ok() : probar(v2, true));
+      a.onerror = () => ok();
       a.play().catch((e) => { if (e && e.name === 'NotAllowedError') ok(); });
     };
     probar(v1, false);
@@ -115,7 +115,7 @@
   const limpio = (s) => s.toLowerCase().replace(/[^a-z' ]/g, '').trim();
 
   // ---------- Vistas ----------
-  const pill = (w) => `<span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="gb" aria-label="Escuchar ${esc(w)} en británico">▶ UK</button><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)} en americano">▶ US</button></span>`;
+  const pill = (w) => `<span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span>`;
 
   function inicio() {
     const g = guardado();
@@ -131,7 +131,7 @@ ${mios.length
 ${['Vocales', 'Consonantes'].map((gr) => `<section class="card"><h3>Los sonidos · ${gr}</h3><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
 ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
-<li><b>1 · Escucha</b><span>Toca ▶ UK o ▶ US: es la grabación del diccionario Oxford, en británico y en americano.</span></li>
+<li><b>1 · Escucha</b><span>Toca ▶: es la grabación del diccionario Oxford, en inglés americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
 <li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje. En iPhone: te grabas y te escuchas.</span></li>
 <li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li>
