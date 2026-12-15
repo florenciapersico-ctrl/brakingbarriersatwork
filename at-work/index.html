@@ -759,6 +759,33 @@
   .stickycta span { font-size: 13px; color: var(--on-ink-soft); line-height: 1.3; }
   .stickycta .btn { padding: 13px 18px; font-size: 11.5px; letter-spacing: .08em; background: var(--terracota); color: var(--ink); white-space: nowrap; }
   @media (min-width: 900px) { .stickycta { display: none; } }
+
+  /* datos actuales: método, coaches, casos */
+  .triggers { margin-top: 18px; }
+  .career { margin-top: 44px; padding: 32px 30px; background: var(--cream-warm); border: 1px solid var(--line); border-radius: 3px; }
+  .career h3 { font-size: 24px; margin-bottom: 18px; }
+  .career-quote { margin-top: 24px; font-family: var(--display); font-style: italic; font-size: clamp(20px, 2.6vw, 25px); color: var(--brown); }
+  .section-title .hl { color: var(--terracota); font-style: italic; }
+  .steps4 { list-style: none; display: grid; gap: 14px; margin-top: 40px; counter-reset: s; }
+  @media (min-width: 900px) { .steps4 { grid-template-columns: repeat(4, 1fr); } }
+  .steps4 li { background: var(--cream); border: 1px solid var(--line); border-top: 3px solid var(--terracota); border-radius: 3px; padding: 22px 22px 24px; }
+  .steps4 .n { font-family: var(--display); font-size: 15px; color: var(--terracota); }
+  .steps4 h3 { font-size: 24px; margin: 6px 0 8px; }
+  .steps4 p { font-size: 15px; color: var(--muted); }
+  .tool .idx { font-family: var(--body); font-size: 11px; font-weight: 700; letter-spacing: .2em; }
+  .coaches { display: grid; gap: 14px; margin-top: 30px; }
+  @media (min-width: 700px) { .coaches { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .coaches { grid-template-columns: repeat(5, 1fr); } }
+  .coach { background: var(--cream); border: 1px solid var(--line); border-radius: 3px; padding: 22px 20px; display: flex; flex-direction: column; }
+  .coach h4 { font-size: 21px; margin-bottom: 8px; }
+  .coach p { font-size: 14.5px; color: var(--muted); }
+  .coach .ask { margin-top: auto; padding-top: 14px; font-family: var(--display); font-style: italic; font-size: 16px; color: var(--brown); }
+  .cases { display: grid; gap: 16px; margin-top: 30px; }
+  @media (min-width: 820px) { .cases { grid-template-columns: 1fr 1fr; } }
+  .case { background: var(--cream-warm); border: 1px solid var(--line); border-radius: 3px; padding: 26px 26px 24px; }
+  .case .p-role { display: block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); margin-bottom: 10px; }
+  .case p { font-size: 15.5px; color: var(--muted); }
+  .case blockquote { margin-top: 14px; font-family: var(--display); font-style: italic; font-size: 21px; line-height: 1.35; color: var(--ink); }
 </style>
 </head>
 <body>
@@ -775,7 +802,7 @@
       <div>
         <h1>Sabes lo que quieres decir. En inglés sale <em>una versión más simple.</em></h1>
         <p class="sub">
-          Para profesionales B1–B2 que ya trabajan en inglés. En cinco meses entrenas
+          Para profesionales que ya trabajan en inglés. En cinco meses entrenas
           con tus reuniones reales para que, cuando te toque hablar, se escuche a la
           profesional que ya eres. Sin sumar más años de clases. Sin memorizar guiones.
         </p>
@@ -792,9 +819,9 @@
 
     <div class="facts">
       <div class="fact"><strong>5 meses</strong><span>con tu trabajo como material</span></div>
-      <div class="fact"><strong>1 lab por semana</strong><span>60 min en vivo conmigo</span></div>
-      <div class="fact"><strong>Máx. 8</strong><span>profesionales de tu nivel</span></div>
-      <div class="fact"><strong>1:1 mensual</strong><span>check-in para ajustar tu foco</span></div>
+      <div class="fact"><strong>1:1 semanal</strong><span>60 min conmigo, en horario fijo</span></div>
+      <div class="fact"><strong>Lab los sábados</strong><span>1 hora en grupo chico de tu nivel</span></div>
+      <div class="fact"><strong>Tu app</strong><span>6 módulos y 5 coaches de práctica</span></div>
     </div>
   </div>
 </header>
@@ -836,6 +863,14 @@
       <div class="scene">Escribes bien cuando tienes tiempo de revisar. En vivo, con alguien esperando, no te sale ni la mitad.</div>
       <div class="scene">Entraste a un rol internacional, o tu empresa se volvió global, y de golpe tu jefe, tu equipo o tus clientes son extranjeros.</div>
     </div>
+
+    <h3 class="tools-lead" style="margin-top:56px">Y casi siempre pasa justo cuando algo importante está cambiando.</h3>
+    <ul class="mirror triggers">
+      <li>Te dieron más responsabilidades y ahora te toca liderar reuniones en inglés.</li>
+      <li>Tienes que presentar resultados ante líderes de otros países.</li>
+      <li>Tienes que explicar lo técnico a equipos que no son técnicos, y en inglés.</li>
+      <li>Se viene un ascenso, un rol regional o una entrevista, y no quieres tener que decir «no estoy preparada».</li>
+    </ul>
 
     <p class="scene-close">
       Y lo que más duele no es el error de gramática. Es que en las conversaciones que
@@ -927,8 +962,9 @@
     <span class="eyebrow">Lo que ya probaste</span>
     <h2 class="section-title">No te faltó esfuerzo.<br>Te faltó otro tipo de entrenamiento.</h2>
     <p class="lede">
-      Casi todas llegan con años de inglés encima. Nada de eso fue tiempo perdido:
-      construyó algo real. Pero ninguna de esas opciones entrenaba lo que hoy te frena.
+      Casi todas llegan con años de inglés encima y, como me dijo una alumna, sintiendo que
+      «se trata más de lo mismo». Nada de eso fue tiempo perdido: construyó algo real. Pero
+      ninguna de esas opciones entrenaba lo que hoy te frena.
     </p>
 
     <div class="tried" role="table" aria-label="Lo que ya probaste y por qué no alcanzó">
@@ -990,180 +1026,182 @@
 <!-- ═══════════════ 7 · HOY → AL TERMINAR ═══════════════ -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">¿Quién quieres ser en cinco meses?</span>
-    <h2 class="section-title">Lo que hoy es una excepción,<br>pasa a ser lo normal.</h2>
-    <p class="lede">No son estados de ánimo: son cosas que empiezas a hacer, o que dejas de evitar, en tu trabajo real.</p>
+    <span class="eyebrow">Lo que cambia en 5 meses</span>
+    <h2 class="section-title">Dejas de ser una versión más chica<br>de ti cuando hablas inglés.</h2>
 
     <div class="shift-cols" aria-hidden="true"><span>Hoy</span><span></span><span>Al terminar AT WORK</span></div>
     <div class="shift-table">
-      <div class="shift-row"><div class="today">Dejas pasar las conversaciones y opinas por mail después.</div><div class="arrow">→</div><div class="after">Intervienes en la reunión, opinas y discutes un punto en el momento.</div></div>
-      <div class="shift-row"><div class="today">Sabes inglés, pero no te llega cuando lo necesitas.</div><div class="arrow">→</div><div class="after">Lo que ya sabes aparece cuando lo necesitas, sin frases memorizadas.</div></div>
-      <div class="shift-row"><div class="today">Hablas como sale y lees la slide en voz alta.</div><div class="arrow">→</div><div class="after">Ordenas la idea, pones primero lo importante y explicas la presentación en vez de leerla.</div></div>
-      <div class="shift-row"><div class="today">Te quedas en blanco con la pregunta que no viste venir.</div><div class="arrow">→</div><div class="after">Sostienes la conversación aunque no tengas todo preparado o no te salga una palabra.</div></div>
-      <div class="shift-row"><div class="today">Practicas lo que toca en la unidad 7.</div><div class="arrow">→</div><div class="after">Entrenas con tu propia reunión lo que te está frenando hoy.</div></div>
-      <div class="shift-row"><div class="today">Dependes de tu profesora para saber qué hacer.</div><div class="arrow">→</div><div class="after">Sabes qué mirar, con qué herramienta practicar y cómo llevarlo a tu próxima reunión.</div></div>
-      <div class="shift-row"><div class="today">Pierdes el hilo cuando habla un nativo y esquivas palabras por miedo a pronunciarlas.</div><div class="arrow">→</div><div class="after">Entiendes el inglés hablado real y te siguen sin esfuerzo, sin perseguir un acento perfecto.</div></div>
+      <div class="shift-row"><div class="today">Evitas participar y dejas que hable otra persona.</div><div class="arrow">→</div><div class="after">Participas, das tu opinión y presentas tu parte tú misma.</div></div>
+      <div class="shift-row"><div class="today">Escribes el speech y lo lees.</div><div class="arrow">→</div><div class="after">Hablas sin guion y sostienes la reunión aunque la conversación cambie.</div></div>
+      <div class="shift-row"><div class="today">La pregunta inesperada te desarma.</div><div class="arrow">→</div><div class="after">Respondes, reformulas si hace falta y sigues.</div></div>
+      <div class="shift-row"><div class="today">Te pierdes cuando hablan rápido y te frena tu pronunciación.</div><div class="arrow">→</div><div class="after">Entiendes mejor el inglés real de tus reuniones y te haces entender con claridad.</div></div>
+      <div class="shift-row"><div class="today">Te callas aunque sepas qué decir.</div><div class="arrow">→</div><div class="after">Hablas desde tu experiencia, no desde el miedo a no estar a la altura.</div></div>
+      <div class="shift-row"><div class="today">Necesitas que alguien te diga qué practicar.</div><div class="arrow">→</div><div class="after">Detectas sola qué se rompió y sabes cómo entrenarlo.</div></div>
+    </div>
+
+    <div class="career">
+      <h3>Y en tu carrera</h3>
+      <ul class="mirror">
+        <li>Dejas de decir que no cuando aparece una oportunidad en inglés.</li>
+        <li>Te postulas a ascensos, puestos regionales o empresas internacionales.</li>
+        <li>Lideras reuniones y presentas tus resultados, sin dejárselo al colega que «habla mejor inglés».</li>
+        <li>Recuperas las horas que hoy pasas preparando y ensayando cada reunión.</li>
+      </ul>
+      <p class="career-quote">«Puedo desenvolverme en inglés como la profesional que ya soy.»</p>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════ 8 · MÉTODO ═══════════════ -->
-<section class="band-sand">
+<section class="band-sand" id="metodo">
   <div class="wrap">
-    <span class="eyebrow">El método</span>
-    <h2 class="section-title">Delivery Method&trade;</h2>
+    <span class="eyebrow">Mi método</span>
+    <h2 class="section-title">The Delivery Method&trade;:<br><em class="hl">usar primero, aprender después.</em></h2>
     <p class="lede">
-      Una sola lógica, repetida cada semana: tu trabajo real entra y sale convertido
-      en entrenamiento. No practicas situaciones de manual: practicas la reunión que
-      tienes el jueves.
+      «Delivery» es entregar tu mensaje. Este método no mide cuánto inglés sabes, sino si tu
+      mensaje llega en la reunión real. No empezamos estudiando 20 frases para dar un project
+      update: primero te pido que me des el update como lo darías hoy.
     </p>
 
-    <ol class="cycle" aria-label="Ciclo del Delivery Method">
-      <li><span class="n">01</span> Situación real</li>
-      <li><span class="n">02</span> Produces</li>
-      <li><span class="n">03</span> Analizamos</li>
-      <li><span class="n">04</span> Afinamos</li>
-      <li><span class="n">05</span> Practicas</li>
-      <li><span class="n">06</span> Retry</li>
-      <li><span class="n">07</span> Aplicas</li>
+    <ol class="steps4">
+      <li><span class="n">01</span><h3>Producir</h3><p>Usas tu inglés en una situación real de tu semana, sin esconderte detrás de un guion.</p></li>
+      <li><span class="n">02</span><h3>Detectar</h3><p>Encontramos dónde se rompió la comunicación: en el qué, en el cómo o en el quién.</p></li>
+      <li><span class="n">03</span><h3>Corregir</h3><p>Entrenas solo eso y haces el segundo intento. El primero te dice qué entrenar; el segundo te demuestra que puedes.</p></li>
+      <li><span class="n">04</span><h3>Aplicar</h3><p>Lo llevas a tu reunión real esa misma semana. Y eso se vuelve tu próximo Producir.</p></li>
     </ol>
 
-    <h3 class="tools-lead">Tres herramientas. Y un bot para cada una.</h3>
-    <p class="lede">
-      Cada bot viene configurado con tu contexto, para que entrenes entre labs sin
-      depender de que yo esté del otro lado. Y se quedan contigo cuando termina el programa.
-    </p>
+    <h3 class="tools-lead">La clave es detectar.</h3>
+    <p class="lede">El mismo «me quedo callada» puede venir de tres lugares distintos. Si no sabes cuál es el tuyo, puedes estudiar años y seguir trabándote en el mismo lugar.</p>
 
     <div class="tools">
       <article class="tool">
-        <div class="idx">01</div>
-        <h3>Narrative Flow</h3>
-        <div class="kicker">De dónde viene el error</div>
-        <p>No todos los errores son el mismo error. Sobre tus mails y reuniones reales separamos si es algo que nadie te explicó, algo que te sale mal en automático desde hace años, o una frase que no llegas a armar en el momento.</p>
-        <p>Recién cuando sabemos cuál es, sabemos cómo entrenarlo.</p>
-        <div class="botline">Bot de práctica incluido</div>
+        <div class="idx">QUÉ</div>
+        <h3>Tu mensaje</h3>
+        <div class="kicker">Cinco ideas compiten</div>
+        <p>Belem tenía que dar su update de OKRs y no arrancaba por el punto principal. Lo probó en español y se enredó igual: no era el inglés, era el mensaje.</p>
+        <p>Ordenamos sus ideas en un mapa de cuatro líneas y lo dio sin pantalla: <em>«Much better than the first time.»</em></p>
       </article>
       <article class="tool">
-        <div class="idx">02</div>
-        <h3>Color Method</h3>
-        <div class="kicker">De reconocer a usar</div>
-        <p>El problema nunca fue no conocer palabras: fue no poder usarlas en el momento. Esto mueve el lenguaje de «lo reconozco» a «me sale».</p>
-        <p>Chunks, collocations y lenguaje de alto valor para tu rubro. No listas infinitas.</p>
-        <div class="botline">Bot de práctica incluido</div>
+        <div class="idx">CÓMO</div>
+        <h3>Tu inglés</h3>
+        <div class="kicker">La palabra no aparece</div>
+        <p>Brenda revisó sus propias frases, encontró sola su error y explicó la regla.</p>
+        <p>Si lo encuentras tú, no es falta de base: es un error fosilizado. No hacía falta otra clase de gramática; hacía falta automatizarlo.</p>
       </article>
       <article class="tool">
-        <div class="idx">03</div>
-        <h3>Role Play Method</h3>
-        <div class="kicker">Ensayo con presión real</div>
-        <p>Entrenas la conversación con tu jefe o sobre tu proyecto antes de que pase de verdad: primer intento sin que nadie te corte, presión progresiva, feedback puntual y <em>retry</em>.</p>
-        <p>No memorizas un speech. Entrenas sostener la conversación cuando se desvía.</p>
-        <div class="botline">Bot de práctica incluido</div>
+        <div class="idx">QUIÉN</div>
+        <h3>Tu voz</h3>
+        <div class="kicker">Sabes qué decir y no lo dices</div>
+        <p>Te achicas, te callas, piensas «¿estaré a la altura?». Entrenamos el miedo, el perfeccionismo y el bloqueo.</p>
+        <p>Belem, meses después: <em>«Ha cambiado que ya no me hago como chiquita en las reuniones.»</em></p>
       </article>
     </div>
+
+    <p class="claim">Pruébalo hoy: la próxima vez que te trabes, dilo en español. Si te enredas igual, no era el inglés.</p>
   </div>
 </section>
 
 <!-- ═══════════════ 9 · ROAD MAP ═══════════════ -->
 <section>
   <div class="wrap">
-    <span class="eyebrow">El road map</span>
-    <h2 class="section-title">Cinco etapas.<br>Y siempre sabes en cuál estás.</h2>
-    <p class="lede">Cada etapa termina en un hito concreto, escrito en primera persona porque es tuyo. Toca cada una para ver el detalle.</p>
+    <span class="eyebrow">Tu recorrido en 5 meses</span>
+    <h2 class="section-title">El programa,<br>módulo por módulo.</h2>
+    <p class="lede">Los primeros pasos son iguales para todas. Después, tu diagnóstico decide en qué módulos ponemos el foco: entrenas lo que se rompe en tu caso, no todo. Toca cada módulo para ver el detalle.</p>
 
     <div class="stages">
       <details class="stage">
         <summary>
-          <div><span class="tag">Etapa 01</span><h3>Lead Yourself First</h3></div>
-          <div class="sum-hito">«Sé desde dónde parto, entiendo cómo es el recorrido y qué me toca hacer a mí para avanzar.»</div>
+          <div><span class="tag">Módulo 0</span><h3>Start Here · Onboarding</h3></div>
+          <div class="sum-hito">«Sé desde dónde parto, cómo es el recorrido y qué me toca hacer a mí.»</div>
         </summary>
-        <div class="stage-body">
-          <p class="txt">Antes del idioma, empezamos por el proceso. Me cuentas cómo son tus reuniones, con quién hablas, en qué momentos se te complica y qué cosas evitas decir. Con eso definimos tu punto de partida: no con un test, con tu producción real.</p>
-          <p class="txt">Y acordamos cómo vas a atravesar el programa: acción, exposición progresiva, responsabilidad sobre tu práctica y evidencia de avance que puedas ver.</p>
-        </div>
+        <div class="stage-body"><p class="txt">Grabas tu Starting Point, configuras tus coaches y armas tu sistema semanal. Aprendes el Delivery Method™ y haces tu primer Producir sobre una situación real.</p></div>
       </details>
       <details class="stage">
         <summary>
-          <div><span class="tag">Etapa 02</span><h3>Activate Your English</h3></div>
-          <div class="sum-hito">«Sé cómo usar mis situaciones reales de trabajo para entrenar, y tengo las herramientas para hacerlo sola.»</div>
+          <div><span class="tag">Módulo 1</span><h3>Activate Your English</h3></div>
+          <div class="sum-hito">«Uso mis situaciones reales para entrenar y tengo las herramientas para hacerlo sola.»</div>
         </summary>
-        <div class="stage-body">
-          <p class="txt">El inglés que ya sabes está ahí, guardado: lo lees, lo entiendes, pero no aparece cuando lo necesitas. Esta etapa existe para sacarlo de ahí.</p>
-          <p class="txt">Aprendes a convertir tus situaciones de trabajo en práctica con las tres herramientas. Sales de acá con tu método de entrenamiento funcionando.</p>
-        </div>
+        <div class="stage-body"><p class="txt">My Professional Context, tu sistema de práctica, Role Play, Narrative Flow y Color Method: el inglés que ya sabes empieza a aparecer cuando lo necesitas.</p></div>
       </details>
       <details class="stage">
         <summary>
-          <div><span class="tag">Etapa 03</span><h3>Communicate in Real Time</h3></div>
-          <div class="sum-hito">«Puedo construir y sostener mi mensaje en tiempo real, aunque la conversación cambie de dirección.»</div>
+          <div><span class="tag">Módulo 2</span><h3>Communicate in Real Time</h3></div>
+          <div class="sum-hito">«Armo lo que quiero decir antes de hablar, aunque no lo tenga preparado.»</div>
         </summary>
-        <div class="stage-body">
-          <p class="txt">Todo lo que preparaste te sirve hasta que la conversación se sale del guion: la pregunta que no viste venir, la palabra que no llega, la interrupción que te desarma.</p>
-          <p class="txt">Trabajamos cómo construir el mensaje, ordenarlo rápido para que se entienda a la primera y sostenerlo sin tener todo preparado. Y lo aplicas: presentarte ante un equipo nuevo, dar un update, explicar un problema, disentir, presentar delante de quien decide.</p>
-        </div>
+        <div class="stage-body"><p class="txt">Comunicarte sin tener todo preparado, ordenar tus ideas de manera simple, parafrasear cuando no te sale una palabra, The Message Map y cómo manejar las interrupciones.</p></div>
       </details>
       <details class="stage">
         <summary>
-          <div><span class="tag">Etapa 04</span><h3>Polish Your English</h3></div>
-          <div class="sum-hito">«Entiendo y aplico los patrones del idioma que más aparecen en mi comunicación laboral.»</div>
+          <div><span class="tag">Módulo 3</span><h3>Polish Your English</h3></div>
+          <div class="sum-hito">«Detecto yo misma dónde se rompe mi inglés y lo corrijo en el segundo intento.»</div>
         </summary>
-        <div class="stage-body">
-          <p class="txt">A veces lo que te frena no es la fluidez: es la precisión. Te enseñaron gramática en pedazos, y por eso armas cada frase revisando por dentro si ese tiempo verbal va, mientras la conversación sigue sin ti.</p>
-          <p class="txt">Trabajamos los patrones que aparecen una y otra vez en tus reuniones y en tus mails, explicados de una vez y bien. No un temario enciclopédico: lo tuyo.</p>
-        </div>
+        <div class="stage-body"><p class="txt">The Verb System, verb patterns, dejar de traducir la estructura, sustantivos y artículos, relative clauses y modals: solo los patrones que interfieren con tu claridad.</p></div>
       </details>
       <details class="stage">
         <summary>
-          <div><span class="tag">Etapa 05</span><h3>Understand &amp; Be Understood</h3></div>
-          <div class="sum-hito">«Entiendo mejor el inglés hablado real y me hago entender con más claridad.»</div>
+          <div><span class="tag">Módulo 4</span><h3>Understand &amp; Be Understood</h3></div>
+          <div class="sum-hito">«Entiendo más en reuniones y me entienden a la primera.»</div>
         </summary>
-        <div class="stage-body">
-          <p class="txt">Habla un nativo, encadena las palabras, y se te va la mitad. No es tu oído: es que ese inglés no suena como el que escuchas todos los días en tu equipo.</p>
-          <p class="txt">Trabajamos comprensión del inglés hablado real y pronunciación orientada a inteligibilidad. El objetivo es que te entiendan, no que pierdas tu acento. Tu acento nunca fue el problema.</p>
-        </div>
+        <div class="stage-body"><p class="txt">Cómo suena el inglés real, entrenar el oído en reuniones, pronunciación para la inteligibilidad, tu Key Speaker (la persona que más te cuesta entender) y shadowing.</p></div>
+      </details>
+      <details class="stage">
+        <summary>
+          <div><span class="tag">Módulo 5</span><h3>Own Your Voice</h3></div>
+          <div class="sum-hito">«Hablo aunque no sea perfecto y llevo a mi trabajo lo que antes evitaba.»</div>
+        </summary>
+        <div class="stage-body"><p class="txt">¿No me sale o no me animo? Qué hacer cuando te callas o te quedas en blanco, y cómo hablar sin ser perfecta.</p></div>
       </details>
     </div>
+
+    <p class="claim" style="text-align:left;margin-top:30px">En la semana 20 grabas tu Starting Point de nuevo y lo comparas con el del inicio: ves con evidencia cuánto avanzaste.</p>
   </div>
 </section>
 
 <!-- ═══════════════ 10 · TU SEMANA ═══════════════ -->
-<section class="band-warm">
+<section class="band-warm" id="como-funciona">
   <div class="wrap">
-    <span class="eyebrow">Cómo se vive por dentro</span>
-    <h2 class="section-title">Tu semana en AT WORK.</h2>
+    <span class="eyebrow">Cómo funciona</span>
+    <h2 class="section-title">Lo técnico, a tu ritmo.<br>La práctica, conmigo.</h2>
 
     <div class="week">
       <div class="weekitem">
-        <h4>Antes de arrancar, te conozco a fondo</h4>
-        <p>Vemos en qué está tu inglés hoy y reunimos tu material real (reuniones, presentaciones, transcripts) para configurar tus bots con tu contexto, no con ejemplos genéricos.</p>
+        <h4>Una sesión 1:1 por semana conmigo</h4>
+        <p>60 minutos, en horario fijo. Trabajamos sobre la situación real que traes: diagnóstico, role play, feedback y segundo intento. Si un día no puedes, la reprogramamos avisando con 24 horas.</p>
       </div>
       <div class="weekitem">
-        <h4>Un lab en vivo por semana</h4>
-        <p>Conmigo, máximo 8 profesionales de tu nivel. Llevas tu situación real, produces, recibes feedback y haces el segundo intento. Y una vez por mes, un check-in 1:1 conmigo.</p>
+        <h4>El lab de los sábados</h4>
+        <p>Una hora en vivo, en un grupo chico de profesionales de tu nivel. Cada lab trabaja un tema, lo aplicas a tu trabajo, detectamos qué pasó y haces el segundo intento.</p>
         <table class="sched">
-          <thead><tr><th>Tu país</th><th>Viernes</th><th>Sábado</th></tr></thead>
-          <tbody>
-            <tr><td>Argentina</td><td>13:00</td><td>15:30</td></tr>
-            <tr><td>Colombia · Perú</td><td>11:00</td><td>13:30</td></tr>
-            <tr><td>México · Costa Rica</td><td>10:00</td><td>12:30</td></tr>
-          </tbody>
+          <thead><tr><th>Argentina</th><th>México (CDMX)</th><th>Colombia</th></tr></thead>
+          <tbody><tr><td>15:30 a 16:30</td><td>12:30 a 13:30</td><td>13:30 a 14:30</td></tr></tbody>
         </table>
       </div>
       <div class="weekitem">
-        <h4>Un weekly report con mi feedback</h4>
-        <p>Cómo entrenaste, tus wins, dónde estás trabada. Lo leo y te respondo por escrito, y lo que necesita más trabajo lo llevamos al lab.</p>
+        <h4>Tu Weekly Report, con mi feedback</h4>
+        <p>Cada lunes me cuentas tu win, qué situación quieres entrenar y qué te frena. Lo leo y te devuelvo feedback concreto por escrito: qué corregir, qué mejorar y qué hacer.</p>
       </div>
       <div class="weekitem">
-        <h4>Bloques cortos, varias veces por semana</h4>
-        <p>Como referencia: unas tres prácticas de alrededor de cuarenta minutos, cuando te quede mejor. La plataforma con los módulos grabados y las bibliotecas absorbe la teoría, así el lab queda para practicar.</p>
+        <h4>El programa grabado, en tu app</h4>
+        <p>Los 6 módulos con clases cortas, worksheets y playbooks aplicados al trabajo. La instalas en el celular como cualquier app y tienes todo en un lugar.</p>
       </div>
       <div class="weekitem">
-        <h4>No estás sola con la parte difícil</h4>
-        <p>Muchos bloqueos no son de inglés: son perfeccionismo, autoexigencia, miedo a la exposición. Me lo cuentas en el weekly report, y estoy a un mensaje de WhatsApp para lo puntual.</p>
+        <h4>Dos o tres bloques cortos de práctica</h4>
+        <p>Como referencia, de unos 30 minutos, con tus coaches y tu propio material, cuando te quede mejor.</p>
       </div>
       <div class="weekitem">
-        <h4>Una comunidad que celebra cada avance</h4>
-        <p>Cada semana, en el grupo, cada una comparte su win. Ver a otra animarse en su reunión te empuja a animarte en la tuya.</p>
+        <h4>No lo haces sola</h4>
+        <p>Comunidad de alumnas en WhatsApp, de lunes a viernes en horario laboral, para lo puntual y para celebrar cada win.</p>
       </div>
+    </div>
+
+    <h3 class="tools-lead">Tus 5 coaches de práctica</h3>
+    <p class="lede">Para entrenar entre sesiones con tu propio material, con mi criterio y mi método. Y se quedan contigo cuando termina el programa.</p>
+    <div class="coaches">
+      <article class="coach"><h4>Flor AI</h4><p>Empieza aquí. Te dice dónde estás en tu proceso, te da un primer feedback y te manda al coach justo.</p><span class="ask">«¿Qué me toca esta semana?»</span></article>
+      <article class="coach"><h4>Role Play</h4><p>Ensaya la reunión, presentación, entrevista o llamada antes de que pase. Hace de la otra persona y no te corrige durante la escena.</p><span class="ask">«Mañana tengo una reunión con mi jefe, quiero practicarla.»</span></article>
+      <article class="coach"><h4>Narrative Flow</h4><p>Te muestra tus errores de gramática en textos reales, como tus mails, y te guía para que los corrijas tú.</p><span class="ask">«Revisa este mail que escribí.»</span></article>
+      <article class="coach"><h4>Color Method</h4><p>Sube el nivel de tu vocabulario: verbos de impacto, expresiones de negocios y vocabulario de tu industria.</p><span class="ask">«Quiero que esto suene más profesional.»</span></article>
+      <article class="coach"><h4>Pronunciation</h4><p>Pronunciación y claridad con frases reales de tu trabajo. Para que te entiendan, no para borrar tu acento.</p><span class="ask">«¿Cómo se dice esto?»</span></article>
     </div>
   </div>
 </section>
@@ -1208,25 +1246,26 @@
       <div class="car-nav"><button type="button" class="car-btn" data-dir="-1" aria-label="Anterior">←</button><button type="button" class="car-btn" data-dir="1" aria-label="Siguiente">→</button></div>
     </div>
 
-    <div class="quotes quotes-2">
-      <article class="quote">
-        <img class="qmark" src="img/comillas.webp" alt="" width="111" height="80" loading="lazy">
-        <p>No se siente como una clase genérica «para cumplir»: realmente hay un objetivo detrás.</p>
-        <p>Cada vez me doy más cuenta de que sí entiendo, y que hay muchas situaciones cotidianas que puedo abordar de manera simple, con estructura, sin enredarme tanto.</p>
-        <p>Siento que he ganado más confianza. Me has ayudado a entender que sí puedo, que solo tengo que arriesgarme más y hacerlo.</p>
-        <div class="attr">
-          <span class="name">Lina</span>
-          <span class="role">Ingeniera aeronáutica · Colombia</span>
-        </div>
+    <div class="cases">
+      <article class="case">
+        <span class="p-role">Gaby · Senior Manager de IT</span>
+        <p>En una reunión real pidió ayuda de forma directa, reformuló cuando hizo falta y hasta hizo un chiste en inglés. Después de otro update me escribió:</p>
+        <blockquote>«Not perfect, but the message was delivered.»</blockquote>
       </article>
-      <article class="quote">
-        <img class="qmark" src="img/comillas.webp" alt="" width="111" height="80" loading="lazy">
-        <p>I had my first interview in English, with Tesla, and I felt good. I could share my point of view and I felt comfortable and confident.</p>
-        <p>Posta que funcionó.</p>
-        <div class="attr">
-          <span class="name">Moni</span>
-          <span class="role">HR Professional · México</span>
-        </div>
+      <article class="case">
+        <span class="p-role">Brenda · Product Supply e Innovación</span>
+        <p>Su jefe le ofreció presentar su parte por ella. Le dijo que no y la presentó ella.</p>
+        <blockquote>«My participation wasn't the best, but it was the first one.»</blockquote>
+      </article>
+      <article class="case">
+        <span class="p-role">Moni · Recursos Humanos</span>
+        <p>En su primera entrevista en inglés, con Tesla, dio su punto de vista sintiéndose cómoda y segura. Sin respuestas memorizadas: siendo ella.</p>
+        <blockquote>«I feel more comfortable and confident when I speak.»</blockquote>
+      </article>
+      <article class="case">
+        <span class="p-role">Lina · Ingeniera aeronáutica, Colombia</span>
+        <p>«No se siente como una clase genérica "para cumplir": realmente hay un objetivo detrás.»</p>
+        <blockquote>«Me has ayudado a entender que sí puedo, que solo tengo que arriesgarme más y hacerlo.»</blockquote>
       </article>
     </div>
   </div>
@@ -1240,32 +1279,30 @@
         <img class="bioshot" src="img/flor-cafe.webp" alt="Flor Pérsico" width="410" height="566" loading="lazy">
         <div class="plate">
           <div class="sig">Flor Pérsico</div>
-          <div class="sigrole">Creadora del método Breaking Barriers</div>
+          <div class="sigrole">Creadora del Delivery Method™</div>
           <ul>
-            <li>Alumnas en México, Colombia, Perú, Costa Rica y Argentina</li>
-            <li>Managers, gerentas y directoras de operaciones, IT, finanzas, HR y compliance</li>
-            <li>Trabajo sobre transcripts reales, no sobre material de manual</li>
-            <li>Un número limitado de alumnas: el programa se arma sobre el material de cada una</li>
+            <li>Traductora pública y profesora con más de 18 años de experiencia</li>
+            <li>Formación en liderazgo ejecutivo y neurociencias</li>
+            <li>Alumnas en operaciones, finanzas, RR. HH., compliance, IT, banca, tecnología y consultoría</li>
+            <li>En Latinoamérica, España y Estados Unidos</li>
           </ul>
         </div>
       </div>
       <div class="text">
-        <span class="eyebrow">Quién te acompaña</span>
-        <h2 class="section-title" style="font-size:clamp(28px,4.4vw,40px)">No enseño inglés.<br>Intervengo tu comunicación.</h2>
+        <span class="eyebrow">Por qué sé lo que te pasa</span>
+        <h2 class="section-title" style="font-size:clamp(28px,4.4vw,40px)">Yo también lo viví.</h2>
         <p>
-          Trabajo con mujeres profesionales que ya saben inglés y que, aun así, salen de
-          sus reuniones con la sensación de haber sonado como una versión más chica de
-          sí mismas. Ese hueco entre lo que piensas y lo que logras decir bajo presión
-          es lo único que me interesa cerrar.
+          Soy Flor, traductora y English coach. Aprendí inglés de chica y me convertí en «la que
+          sabe inglés»: a los quince, en Madrid, el colegio abrió un curso de Proficiency solo para mí.
         </p>
         <p>
-          Por eso el método no empieza en un libro. Empieza en tu transcript: en lo que
-          realmente dijiste el martes a las nueve, en qué error repetiste sin darte
-          cuenta y en qué estructura evitaste porque no te salía.
+          Y a los veintiún años, viviendo en Londres, no me animé a ir a una entrevista para trabajar
+          de camarera. Sentía que no iba a entender. Tenía el conocimiento, pero nunca lo había
+          entrenado para aparecer bajo presión.
         </p>
         <p>
-          Y trabajo con un número limitado de alumnas a la vez, porque necesito conocer
-          tu contexto y seguir de cerca cómo estás aplicando el método.
+          <strong>No era solo el inglés: era mi relación con el inglés.</strong> De ahí nació Breaking
+          Barriers. Por eso no enseño inglés: intervengo tu comunicación.
         </p>
       </div>
     </div>
@@ -1283,8 +1320,8 @@
       <div class="deal-col">
         <h3>Lo que pones tú</h3>
         <ul>
-          <li>Un lab de 60 minutos por semana</li>
-          <li>Unas tres prácticas cortas por semana con tus bots</li>
+          <li>Tu sesión 1:1 semanal y, cuando puedas, el lab de los sábados</li>
+          <li>Dos o tres bloques cortos de práctica con tus coaches</li>
           <li>Tu material real: reuniones, mails, presentaciones</li>
           <li>Tu weekly report, con lo bueno y lo que te trabó</li>
           <li>Animarte a probar en tus reuniones de verdad</li>
@@ -1295,9 +1332,9 @@
         <ul>
           <li>Un road map claro: siempre sabes en qué etapa estás</li>
           <li>Feedback sobre tu producción real, por escrito y en vivo</li>
-          <li>Tres herramientas con bots configurados con tu contexto</li>
-          <li>Un check-in 1:1 por mes para ajustar tu foco</li>
-          <li>WhatsApp entre semana para lo que no puede esperar</li>
+          <li>Cinco coaches de práctica con mi criterio y mi método</li>
+          <li>Una hora 1:1 por semana enfocada solo en tu trabajo</li>
+          <li>La comunidad, de lunes a viernes</li>
         </ul>
       </div>
       <div class="deal-col no">
@@ -1322,21 +1359,21 @@
       <div class="card-yes">
         <h3>Es para ti si…</h3>
         <ul class="mirror">
-          <li>Eres profesional B1–B2 y ya trabajas en inglés todos los días.</li>
-          <li>Llevas años de inglés encima y aun así traduces en la cabeza antes de hablar.</li>
-          <li>Sabes que el inglés te está frenando la carrera, no porque no lo sepas, sino porque no te sale cuando importa.</li>
-          <li>Quieres entrenar con tus situaciones reales, no con la unidad 7 de un libro.</li>
-          <li>Estás dispuesta a practicar entre labs y a exponerte de a poco.</li>
+          <li>Ya trabajas en inglés o te preparas para tu próximo paso profesional en inglés.</li>
+          <li>Entiendes casi todo, pero al hablar traduces, tardas o simplificas lo que querías decir.</li>
+          <li>Empezaste un rol nuevo, te viene un ascenso o te toca liderar reuniones.</li>
+          <li>Ya probaste academias o conversación y sentiste que fue más de lo mismo.</li>
+          <li>Quieres un método y estás dispuesta a practicar con tu propio material.</li>
         </ul>
       </div>
       <div class="card-no">
         <h3>No es para ti si…</h3>
         <ul class="mirror no">
-          <li>Eres B1–B2 pero todavía no trabajas en inglés.</li>
-          <li>Tu inglés ya fluye sin esfuerzo y solo buscas pulir detalles: te vas a aburrir.</li>
-          <li>Buscas clases de gramática tradicionales o preparación para exámenes.</li>
-          <li>No vas a practicar entre labs y esperas resultados sin implementar.</li>
-          <li>Esperas que tu coach haga el proceso por ti.</li>
+          <li>Empiezas desde cero o necesitas las bases del idioma.</li>
+          <li>Quieres preparar un examen internacional o buscas inglés general.</li>
+          <li>Esperas memorizar respuestas para repetirlas.</li>
+          <li>Quieres que alguien haga el proceso por ti.</li>
+          <li>Necesitas hablar perfecto antes de animarte a hablar.</li>
         </ul>
       </div>
     </div>
@@ -1352,22 +1389,19 @@
     <div class="offer-grid">
       <div>
         <ul class="includes">
-          <li>Un lab en vivo por semana conmigo <span>· viernes o sábado, 60 minutos, máximo 8 profesionales de tu nivel</span></li>
-          <li>Un check-in 1:1 por mes <span>· de 30 a 45 minutos, para revisar tu avance y ajustar tu foco</span></li>
-          <li>El Delivery Method™ <span>· el sistema para convertir tus reuniones reales en entrenamiento</span></li>
-          <li>Narrative Flow, Color Method y Role Play Method <span>· cada una con su bot configurado con tu contexto</span></li>
-          <li>Plataforma con los cinco módulos grabados <span>· del Lead Yourself First al Understand &amp; Be Understood</span></li>
-          <li>Workplace Practice Library <span>· guías de situaciones reales de trabajo, con vocabulario, expresiones y role play</span></li>
-          <li>Precision Library <span>· para cuando te trabas con algo puntual</span></li>
-          <li>Listening &amp; Pronunciation Practice Library <span>· para el inglés hablado real y tu inteligibilidad</span></li>
-          <li>Weekly Report <span>· tu registro de la semana, con mi feedback por escrito</span></li>
-          <li>WhatsApp entre semana y la comunidad del grupo</li>
-          <li>Los bots se quedan contigo <span>· funcionan en Claude, así que sigues entrenando cuando el programa termina</span></li>
+          <li>Una sesión 1:1 por semana conmigo <span>· 60 minutos en horario fijo, sobre tu situación real</span></li>
+          <li>El lab de los sábados <span>· una hora en vivo, en grupo chico de tu nivel</span></li>
+          <li>Los 6 módulos grabados, en tu app <span>· clases cortas, worksheets y playbooks aplicados al trabajo</span></li>
+          <li>5 coaches de práctica <span>· Flor AI, Role Play, Narrative Flow, Color Method y Pronunciation</span></li>
+          <li>Weekly Report con mi feedback <span>· cada lunes, por escrito</span></li>
+          <li>Tu Starting Point <span>· grabado al inicio y comparado en la semana 20</span></li>
+          <li>Comunidad de alumnas <span>· en WhatsApp, de lunes a viernes</span></li>
+          <li>Tus coaches se quedan contigo <span>· para seguir entrenando cuando termina el programa</span></li>
         </ul>
       </div>
       <div>
         <div class="price best proposal">
-          <span class="flag">Grupos de máximo 8</span>
+          <span class="flag">Lugares limitados</span>
           <div class="plan">Tu propuesta</div>
           <div class="amount" style="font-size:34px">A tu medida</div>
           <div class="terms">
@@ -1424,74 +1458,47 @@
     <div class="faq">
       <details>
         <summary>Ya probé academias, profes y apps. ¿Por qué esto sería distinto?</summary>
-        <div class="answer">
-          <p>Porque no te voy a enseñar más inglés del que ya tienes: vamos a entrenar cómo usarlo bajo presión. Lo que probaste antes seguía un temario. Acá el material es tu reunión de esta semana, y cada error lo diagnosticamos para saber si es algo que no sabes, algo automatizado mal o una frase que no llegas a armar en el momento.</p>
-          <p>Y no dependes de que surja algo en clase: hay un road map, tres herramientas con sus bots y un weekly report donde veo cómo vas cada semana.</p>
-        </div>
+        <div class="answer"><p>Por eso no te propongo más de lo mismo. Primero detectamos dónde se rompe tu comunicación (en el qué, en el cómo o en el quién) y entrenamos solo eso, con tus situaciones reales.</p></div>
       </details>
       <details>
-        <summary>¿Cuánto tiempo necesito por semana?</summary>
-        <div class="answer">
-          <p>Un lab en vivo de 60 minutos por semana, más tu práctica autónoma: como referencia, unas tres prácticas de alrededor de cuarenta minutos. El método se apoya en la repetición corta y sostenida, no en sesiones largas y espaciadas.</p>
-        </div>
+        <summary>¿Son clases de inglés?</summary>
+        <div class="answer"><p>No es inglés general: entrenamos con lo que te pasa en tu trabajo. La teoría está en el programa grabado; el tiempo conmigo es para practicar lo tuyo.</p></div>
       </details>
       <details>
-        <summary>¿Qué pasa si no puedo ir a un lab o se me complica una temporada?</summary>
-        <div class="answer">
-          <p>Si hay lugar, vienes al lab del otro día de esa semana, y te comparto la guía del lab para que hagas la práctica igual. Si hace falta, también puede quedar grabado.</p>
-          <p>Y si aparece un viaje de trabajo o una temporada imposible, se conversa y se pausa: prefiero eso a que pagues un mes que no vas a poder aprovechar.</p>
-        </div>
+        <summary>¿Cómo sé si tengo el nivel?</summary>
+        <div class="answer"><p>Si entiendes casi todo en tus reuniones pero te cuesta hablar en el momento, probablemente sí. Lo confirmamos en nuestra charla antes de que entres.</p></div>
       </details>
       <details>
-        <summary>¿Vale la pena la inversión?</summary>
-        <div class="answer">
-          <p>Depende de lo que te está costando hoy no resolverlo. Si las reuniones en inglés son parte de tu trabajo, cada mes sin entrenar esto es otro mes de opinar por mail después, de dejar que otra persona presente lo tuyo o de decir que no a una oportunidad.</p>
-          <p>Si tu duda es financiera, escríbeme y lo hablamos con honestidad. Y si es otra cosa que no quedó clara, también: prefiero que decidas con toda la información.</p>
-        </div>
+        <summary>¿Cuánto tiempo le tengo que dedicar?</summary>
+        <div class="answer"><p>Tu sesión 1:1 de 60 minutos, el lab de los sábados cuando puedas y dos o tres bloques de unos 30 minutos por semana con tus coaches, más tu Weekly Report de los lunes.</p></div>
       </details>
       <details>
-        <summary>¿En qué se diferencia de una profesora particular?</summary>
-        <div class="answer">
-          <p>Una clase particular adapta el contenido a ti: se trabaja lo que surja ese día y te corrigen. Eso acá también pasa, pero es el piso, no la diferencia.</p>
-          <p>La diferencia es el sistema completo: un road map de cinco etapas, el Delivery Method™, tres herramientas con sus bots, bibliotecas de práctica, labs en vivo con tu material y un weekly report. Cuando el programa termina, ese sistema sigue siendo tuyo.</p>
-        </div>
+        <summary>¿Y si un día no puedo ir?</summary>
+        <div class="answer"><p>Tu sesión 1:1 la reprogramamos avisando con al menos 24 horas. Y si un sábado no puedes conectarte al lab, recibes la guía de ese lab para hacer la práctica igual.</p></div>
       </details>
       <details>
-        <summary>¿Y si no estoy segura de tener nivel B1–B2?</summary>
-        <div class="answer">
-          <p>Lo vemos antes de que pagues nada. No evalúo por tu puesto ni por lo que creas de tu inglés: evalúo tu producción real.</p>
-          <p>Si estás por debajo, arrancar sin la base te frustraría. Y si estás por encima, te aburrirías. En los dos casos te lo digo.</p>
-        </div>
+        <summary>¿Cuánto cuesta?</summary>
+        <div class="answer"><p>Te lo cuento en tu propuesta, después de conocer tu caso, para que tengas todo junto: qué vamos a trabajar, cómo y la inversión. Se puede pagar mes a mes o en un único pago.</p></div>
       </details>
       <details>
-        <summary>¿Trabajamos gramática y pronunciación, o solo conversación?</summary>
-        <div class="answer">
-          <p>Se trabajan las dos, y también listening y vocabulario. Hay una etapa entera para los patrones que interfieren con tu claridad y otra para comprensión del inglés real y pronunciación. Lo que no hacemos es recorrer un temario completo por si acaso.</p>
-        </div>
+        <summary>¿Puede pagarlo mi empresa?</summary>
+        <div class="answer"><p>Sí. Emito factura y te preparo una propuesta formal.</p></div>
       </details>
       <details>
-        <summary>¿Me sirve para entrevistas de trabajo?</summary>
-        <div class="answer">
-          <p>Sí: es una de las situaciones que puedes entrenar con Role Play antes de que pase. Moni tuvo su primera entrevista en inglés, con Tesla, estando en el programa.</p>
-        </div>
+        <summary>¿Me sirve si estoy preparando una entrevista en inglés?</summary>
+        <div class="answer"><p>Sí. Entrenamos con tu experiencia, tu CV y el puesto al que aplicas. Moni tuvo su primera entrevista en inglés, con Tesla, estando en el programa.</p></div>
       </details>
       <details>
         <summary>¿Voy a dejar de cometer errores?</summary>
-        <div class="answer">
-          <p>No. Y si alguien te promete eso, desconfía. Lo que sí va a pasar es que vas a producir con más consistencia como la profesional que ya eres: con errores que no te frenan, en vez de errores que te dejan en silencio.</p>
-        </div>
+        <div class="answer"><p>No, y si alguien te promete eso, desconfía. Lo que sí va a pasar es que vas a producir con más consistencia como la profesional que ya eres: con errores que no te frenan, en vez de errores que te dejan en silencio.</p></div>
       </details>
       <details>
         <summary>¿Trabajas mi acento?</summary>
-        <div class="answer">
-          <p>Trabajo tu inteligibilidad, que no es lo mismo. El objetivo es que te entiendan sin esfuerzo y que tú entiendas el inglés real, con su habla conectada. Tu acento no es el problema. Nunca lo fue.</p>
-        </div>
+        <div class="answer"><p>Trabajo tu inteligibilidad, que no es lo mismo: que te entiendan sin esfuerzo y que tú entiendas el inglés real, con su habla conectada. Clear, not native. Tu acento no es el problema.</p></div>
       </details>
       <details>
-        <summary>¿Qué pasa con el acceso cuando terminan los cinco meses?</summary>
-        <div class="answer">
-          <p>El programa grabado y las bibliotecas están disponibles durante los cinco meses. Los bots se quedan contigo: funcionan en Claude, con tu propia cuenta, y ya están configurados con tu contexto.</p>
-        </div>
+        <summary>¿Qué pasa cuando terminan los 5 meses?</summary>
+        <div class="answer"><p>Comparas tu producción con tu Starting Point y te llevas tu plan, tus coaches y tu propio Delivery Method™ para seguir entrenando sola. Si quieres seguir puliendo, puedes renovar por 5 meses más, como hacen muchas alumnas.</p></div>
       </details>
     </div>
   </div>
@@ -1511,7 +1518,7 @@
       <li><span class="n">01</span><span>Me escribes <strong>READY</strong> a @ysi_speakenglish.</span></li>
       <li><span class="n">02</span><span>Te hago unas preguntas cortas: tu rol, cómo usas el inglés hoy y qué es lo que más te está costando.</span></li>
       <li><span class="n">03</span><span>Si veo que realmente te puedo ayudar, te mando tu propuesta con todo lo que necesitas para decidir.</span></li>
-      <li><span class="n">04</span><span>Reservas tu lugar en el lab que te quede mejor.</span></li>
+      <li><span class="n">04</span><span>Reservas tu lugar y elegimos juntas tu horario fijo.</span></li>
     </ol>
 
     <div class="cta-stack">
