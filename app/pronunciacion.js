@@ -112,6 +112,20 @@
       r.start();
     });
   }
+  // Para frases: escucha seguido y no corta en las pausas; termina cuando ella toca «Ya terminé» (Flor, 15/12).
+  let srLargo = null;
+  function escucharLargo() {
+    return new Promise((ok, mal) => {
+      if (!SR) return mal(new Error('sin-dictado'));
+      const r = new SR(); r.lang = 'en-US'; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
+      let finales = [], parcial = '', error = null; srLargo = r;
+      r.onresult = (e) => { finales = []; parcial = ''; for (const x of e.results) { if (x.isFinal) finales.push(x[0].transcript.trim()); else parcial += x[0].transcript; } };
+      r.onerror = (e) => { if (e.error !== 'no-speech' && e.error !== 'aborted') error = e.error; };
+      r.onend = () => { clearTimeout(corte); srLargo = null; const t = (finales.join(' ') + ' ' + parcial).trim(); t ? ok([t]) : mal(new Error(error || 'silencio')); };
+      const corte = setTimeout(() => { try { r.stop(); } catch (e) {} }, 30000);
+      r.start();
+    });
+  }
   const limpio = (s) => s.toLowerCase().replace(/[^a-z' ]/g, '').trim();
 
   // ---------- Vistas ----------
@@ -160,10 +174,11 @@ ${pares.length ? '</details>' : ''}
 <section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Con cada palabra del trabajo: escucha el modelo, grábate y escúchate. Repite las veces que quieras. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
 ${s.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span><button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}</section>
 ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila lento, después normal y después rápido: grábate en cada velocidad y escúchate. Que se escuchen bien las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>` : esc(p))).join(' ')}</p>
+<p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>` : esc(p))).join(' ')}</p>
+<div class="row"><button type="button" class="btn ghost sm t-oirfrase">▶ Escuchar la frase</button><span class="small muted">o toca cada palabra subrayada</span></div>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
 ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<div class="niveles" id="t-niv"></div><p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><button type="button" class="btn ghost grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
+<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn ghost sm t-oirfrase">▶ Escuchar la frase</button><span class="small muted">o toca cada palabra subrayada</span></div><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><button type="button" class="btn ghost grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
@@ -263,6 +278,13 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
       ronda();
     };
     if (rz) $('#r-empezar').onclick = ruleta;
+    // «Escuchar la frase»: cada palabra con su audio real de Oxford, una tras otra (sin voces sintéticas).
+    $$('.t-oirfrase').forEach((b) => (b.onclick = async () => {
+      if (b._sonando) { b._sonando = false; return; }
+      b._sonando = true; b.textContent = '■ Parar';
+      for (const w of TRAMPA[s.id][0].split(' ').map(limpio).filter(Boolean)) { if (!b._sonando) break; await sonar(w, 'us'); }
+      b._sonando = false; b.textContent = '▶ Escuchar la frase';
+    }));
     const tf = $('#t-frase');
     if (tf) {
       const [frase, claves] = TRAMPA[s.id];
@@ -276,9 +298,10 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
       pintar();
       $('#t-mic').onclick = async () => {
         const m = $('#t-mic'), res = $('#t-res');
-        m.disabled = true; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]}.</span>`;
+        if (srLargo) { try { srLargo.stop(); } catch (e) {} return; } // segundo toque: «Ya terminé»
+        m.textContent = '■ Ya terminé'; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]} y toca «Ya terminé» cuando acabes.</span>`;
         try {
-          const alts = await escuchar();
+          const alts = await escucharLargo();
           const oido = limpio(alts[0] || '').split(' ');
           falta = claves.filter((k) => !oido.includes(k));
           if (!falta.length) {
@@ -289,7 +312,7 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
         } catch (e) {
           res.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y di la frase completa.';
         }
-        m.disabled = false; pintar();
+        m.textContent = '🎤 Decirla'; pintar();
       };
     }
     const mic = $('#d-mic');
