@@ -177,8 +177,8 @@ ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow"
 <p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>` : esc(p))).join(' ')}</p>
 <p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
-${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Elige la velocidad, toca «Decirla», dila entera y toca «Ya terminé»: te grabas y el dictado te dice qué palabras entendió. Cuando la digas rápida y clara, grábala y mándala a la comunidad.</p>
-<div class="niveles" id="t-niv"></div><p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><audio id="t-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
+${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Elige la velocidad, léela en voz alta con «Decirla» y toca «Ya terminé»: te dice qué palabras se entendieron y puedes escucharte. Cuando la digas rápida y clara, grábala y mándala a la comunidad.</p>
+<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><audio id="t-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
