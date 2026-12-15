@@ -203,6 +203,8 @@
     }
     st.programa = st.programa || {};
     st.admin = st.perfil.rol === 'admin';
+    // Para la práctica a medida (practica-alumnas.js): Entrena y descubre y Pronunciación saben quién entró.
+    window.ATW_YO = DB.demo ? null : { id: st.perfil.id };
     // Dada de baja (Flor, 09/12): aunque tenga la sesión abierta, ya no entra.
     if (!st.admin && !DB.demo && st.perfil.activa === false) {
       root.innerHTML = '<div class="auth"><div class="card"><h2>Tu acceso a AT WORK terminó</h2><p class="muted">Gracias por todo el camino que hiciste. Si crees que es un error, escríbele a Flor.</p><button class="btn" id="out">Salir</button></div></div>';

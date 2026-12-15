@@ -133,13 +133,18 @@
 
   function inicio() {
     const g = guardado();
-    const mios = (g.mios || []).map((id) => POR_ID[id]).filter(Boolean);
-    const tarjeta = (s) => `<a class="sonido${(g.mios || []).includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`;
+    // Práctica a medida (practica-alumnas.js): si no hizo el test, arranca con los sonidos que vio con Flor (15/12).
+    const yo = window.ATW_YO, propio = (yo && window.ATW_ALUMNAS && window.ATW_ALUMNAS[yo.id] || {}).pron;
+    const misIds = g.mios || (propio && propio.sonidos) || [];
+    const mios = misIds.map((id) => POR_ID[id]).filter(Boolean);
+    const tarjeta = (s) => `<a class="sonido${misIds.includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`;
     return `<div class="head"><div><span class="eyebrow">Módulo 4 · Understand &amp; Be Understood</span><h1>Practica tu pronunciación</h1></div></div>
 <p class="muted intro">La teoría está en tus clases del Módulo 4. Acá practicas: escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
-<section class="card feature"><span class="eyebrow">${mios.length ? 'Tus sonidos para practicar' : 'Empieza por acá · 5 minutos'}</span>
+${propio && propio.palabras ? `<section class="card feature" id="mis-pal"><span class="eyebrow">${esc(propio.titulo || 'Lo que vimos con Flor')}</span><h2>Tus palabras de clase</h2><p class="muted small">${esc(propio.texto || '')}</p>
+${propio.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span><button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}</section>` : ''}
+<section class="card feature"><span class="eyebrow">${mios.length ? (g.mios ? 'Tus sonidos para practicar' : 'Los sonidos que vimos con Flor') : 'Empieza por acá · 5 minutos'}</span>
 ${mios.length
-    ? `<h2>Estos son tus 3 sonidos</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">Volver a hacer el test de oído</a></div>`
+    ? `<h2>${g.mios ? 'Estos son tus 3 sonidos' : 'Empieza por estos 3 sonidos'}</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">${g.mios ? 'Volver a hacer el test de oído' : 'Hacer el test de oído'}</a></div>`
     : `<h2>Test de oído: ¿qué sonidos te cuestan?</h2><p class="muted">Escuchas una palabra por cada sonido (${TEST.length} en total, vocales y consonantes) y eliges cuál fue. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
 </section>
 ${['Vocales', 'Consonantes'].map((gr) => `<section class="card"><h3>Los sonidos · ${gr}</h3><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
@@ -232,6 +237,18 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 
   function montar(s) {
     if (!window.__atwPronClick) { window.__atwPronClick = 1; document.addEventListener('click', (e) => { const b = e.target.closest('.pa, .oir-w'); if (b) sonar(b.dataset.w, b.dataset.v); }); }
+    // «⇄ Comparar»: suena el modelo y enseguida su grabación, para escuchar las dos seguidas (Flor, 15/12).
+    if (!window.__atwCmp) { window.__atwCmp = 1; document.addEventListener('click', async (e) => {
+      const b = e.target.closest('.grab-cmp'); if (!b) return;
+      const a = b.parentElement.querySelector('audio'); if (!a || !a.src) return;
+      b.disabled = true; b.textContent = '▶ Modelo…';
+      await sonar(b.dataset.w, 'us');
+      b.textContent = '▶ Tú…'; a.currentTime = 0;
+      await new Promise((ok) => { a.onended = ok; a.play().catch(ok); });
+      b.disabled = false; b.textContent = '⇄ Comparar';
+    }); }
+    // Inicio con práctica a medida: sus palabras de clase para grabarse.
+    $$('#mis-pal .grab-rec').forEach((rec) => grabador(rec, rec.parentElement.querySelector('.grab-audio')));
     if (!s) return;
     const jz = $('#juego-zona');
     const empezar = () => {
@@ -340,16 +357,6 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
     const oirM = $('#d-oir');
     if (oirM) oirM.onclick = () => sonar($('#d-pal').value, 'us');
     $$('.grab-rec').forEach((rec) => grabador(rec, rec.parentElement.querySelector('.grab-audio')));
-    // «⇄ Comparar»: suena el modelo y enseguida su grabación, para escuchar las dos seguidas (Flor, 15/12).
-    if (!window.__atwCmp) { window.__atwCmp = 1; document.addEventListener('click', async (e) => {
-      const b = e.target.closest('.grab-cmp'); if (!b) return;
-      const a = b.parentElement.querySelector('audio'); if (!a || !a.src) return;
-      b.disabled = true; b.textContent = '▶ Modelo…';
-      await sonar(b.dataset.w, 'us');
-      b.textContent = '▶ Tú…'; a.currentTime = 0;
-      await new Promise((ok) => { a.onended = ok; a.play().catch(ok); });
-      b.disabled = false; b.textContent = '⇄ Comparar';
-    }); }
   }
 
   function montarTest() {

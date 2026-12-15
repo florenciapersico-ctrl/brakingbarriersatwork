@@ -13,7 +13,7 @@
   const POR_RONDA = 2;
 
   // tema: [nombre, clase del programa, preguntas: [frase, opciones (la primera es la correcta), por qué]]
-  const T = {
+  let T = {
     tiempos: ['Tiempos verbales', 'M3 · The Verb System (Partes 1 a 4)', [
       ['I ___ in this company since 2021.', ['have worked', 'work', 'am working', 'worked'], 'Desde un momento del pasado hasta hoy: present perfect (have worked).'],
       ['We ___ the report yesterday afternoon.', ['finished', 'have finished', 'finish', 'were finish'], 'Momento terminado del pasado (yesterday): past simple.'],
@@ -214,7 +214,15 @@
     ['We postponed the launch ___ the client\'s request.', ['due to', 'because', 'although', 'so'], 'due to + sustantivo; because + frase.'],
     ['We need more data ___ we can make a decision.', ['so that', 'so as', 'in order', 'for to'], 'Finalidad con una frase: so that.']
   ]];
-  const IDS = Object.keys(T);
+  let IDS = Object.keys(T);
+  // Práctica a medida (practica-alumnas.js): si la alumna conectada tiene su propio banco, entrena con ese (Flor, 15/12).
+  const BASE = { T, IDS };
+  let PROPIO = null;
+  function elegir() {
+    const yo = window.ATW_YO, p = yo && window.ATW_ALUMNAS && window.ATW_ALUMNAS[yo.id];
+    PROPIO = p && p.entrena ? p : null;
+    T = PROPIO ? PROPIO.entrena : BASE.T; IDS = PROPIO ? Object.keys(T) : BASE.IDS;
+  }
 
   function armarRonda() {
     const r = [];
@@ -226,7 +234,7 @@
     const h = hist(), ult = h.ultimo;
     const reforzar = ult ? ult.reforzar || [] : [];
     return `<div class="head"><div><span class="eyebrow">Tu práctica</span><h1>Entrena y descubre qué reforzar</h1></div></div>
-<p class="muted intro">Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.</p>
+<p class="muted intro">${PROPIO ? esc(PROPIO.intro) + ' No es un examen ni una nota: es para que descubras qué te falta reforzar.' : 'Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.'}</p>
 <section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Después de cada respuesta ves la correcta y por qué, y al final, qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
 ${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
 ${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}</section>` : ''}
@@ -298,7 +306,7 @@ ${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforza
   }
 
   window.ATW_ENTRENA = {
-    html(a, b) { if (a === 'ronda') return ronda(); if (a === 'refuerzo' && T[b]) return refuerzo(b); return inicio(); },
-    mount(a, b) { if (a === 'ronda') return montarRonda(); if (a === 'refuerzo' && T[b]) return montarRefuerzo(b); }
+    html(a, b) { elegir(); if (a === 'ronda') return ronda(); if (a === 'refuerzo' && T[b]) return refuerzo(b); return inicio(); },
+    mount(a, b) { elegir(); if (a === 'ronda') return montarRonda(); if (a === 'refuerzo' && T[b]) return montarRefuerzo(b); }
   };
 })();
