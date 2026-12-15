@@ -742,3 +742,5 @@ main{overflow-wrap:break-word}
 .grab-pal audio{height:36px;max-width:240px}
 .grab-rec.grabando{background:#b4533e;border-color:#b4533e}
 .grab-cmp[hidden],#r-marca[hidden]{display:none!important}
+.trampa u.oir-w{cursor:pointer}
+.trampa u.oir-w:hover{opacity:.75}

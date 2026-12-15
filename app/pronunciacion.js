@@ -160,10 +160,10 @@ ${pares.length ? '</details>' : ''}
 <section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Con cada palabra del trabajo: escucha el modelo, grábate y escúchate. Repite las veces que quieras. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
 ${s.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span><button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}</section>
 ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila lento, después normal y después rápido: grábate en cada velocidad y escúchate. Que se escuchen bien las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u>${esc(p)}</u>` : esc(p))).join(' ')}</p>
+<p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>` : esc(p))).join(' ')}</p>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
 ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button></div><p id="t-res" class="small"></p></section>` : ''}`;
+<div class="niveles" id="t-niv"></div><p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><button type="button" class="btn ghost grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
@@ -216,7 +216,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
   }
 
   function montar(s) {
-    if (!window.__atwPronClick) { window.__atwPronClick = 1; document.addEventListener('click', (e) => { const b = e.target.closest('.pa'); if (b) sonar(b.dataset.w, b.dataset.v); }); }
+    if (!window.__atwPronClick) { window.__atwPronClick = 1; document.addEventListener('click', (e) => { const b = e.target.closest('.pa, .oir-w'); if (b) sonar(b.dataset.w, b.dataset.v); }); }
     if (!s) return;
     const jz = $('#juego-zona');
     const empezar = () => {
@@ -270,7 +270,7 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
       let max = prog[s.id] || 0, nivel = Math.min(max, 2), falta = null;
       const pintar = () => {
         $('#t-niv').innerHTML = NIVELES.map((n, k) => `<button type="button" class="btn ghost" data-n="${k}" aria-pressed="${k === nivel}" ${k > max ? 'disabled' : ''}>${n}</button>`).join('');
-        tf.innerHTML = frase.split(' ').map((p) => { const k = limpio(p); return claves.includes(k) ? `<u class="${falta ? (falta.includes(k) ? 'no' : 'si') : ''}">${esc(p)}</u>` : esc(p); }).join(' ');
+        tf.innerHTML = frase.split(' ').map((p) => { const k = limpio(p); return claves.includes(k) ? `<u class="oir-w ${falta ? (falta.includes(k) ? 'no' : 'si') : ''}" role="button" tabindex="0" data-w="${esc(k)}" data-v="us">${esc(p)}</u>` : esc(p); }).join(' ');
         $$('#t-niv [data-n]').forEach((b) => (b.onclick = () => { nivel = +b.dataset.n; falta = null; $('#t-res').textContent = ''; pintar(); }));
       };
       pintar();
