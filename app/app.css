@@ -741,3 +741,4 @@ main{overflow-wrap:break-word}
 .grab-pal .pw{min-width:130px}
 .grab-pal audio{height:36px;max-width:240px}
 .grab-rec.grabando{background:#b4533e;border-color:#b4533e}
+.grab-cmp[hidden],#r-marca[hidden]{display:none!important}
