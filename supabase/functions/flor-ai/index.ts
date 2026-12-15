@@ -665,15 +665,23 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
     if (!Deno.env.get("ANTHROPIC_API_KEY")) throw new Error("FALTA_CLAVE");
     const [sist, prog, ctx0, conApp, hoyClase, hist] = await Promise.all([prompt("borrador.md"), programaVigente(admin), imp ? Promise.resolve(ctxImp) : contexto(admin, admin, alumnaId), alumnasConApp(admin), tabla === "pedidos" && !sinClase ? claseDeHoy(admin, alumnaId) : Promise.resolve(""), alumnaId ? historialAlumna(admin, alumnaId, tabla === "pedidos" ? [ref, ...hermanos].map(Number) : []) : Promise.resolve("")]);
     const ctx = hist ? `${ctx0}\n\n${hist}` : ctx0;
-    const r = await ia().messages.create({
+    // Con varias entregas, o un weekly que trae entregas sin responder, el razonamiento «alto» se comía los 16.000 tokens
+    // y no escribía nada (25/11 y 15/12): medio en esos casos, y si igual se corta, reintento en «bajo» con el mismo material.
+    const mucho = hermanos.length || material.length > 8000;
+    const pedirIA = (effort: string, timeout?: number) => ia().messages.create({
       model: MODEL,
       max_tokens: 16000,
-      // Con varias entregas el razonamiento «alto» se comía los 16.000 tokens y no escribía nada (25/11): medio, y bajo en el reintento.
-      output_config: { effort: opts.rapido ? "low" : hermanos.length ? "medium" : "high" },
+      output_config: { effort },
       system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
       messages: [{ role: "user", content: adjuntos.length ? [...adjuntos, { type: "text", text: `${ctx}\n\n${material}` }] : `${ctx}\n\n${material}` }],
     // deno-lint-ignore no-explicit-any
-    } as any, opts.tiempoIA ? { timeout: opts.tiempoIA, maxRetries: 0 } : undefined);
+    } as any, timeout ? { timeout, maxRetries: 0 } : undefined);
+    let r = await pedirIA(opts.rapido ? "low" : mucho ? "medium" : "high", opts.tiempoIA);
+    // deno-lint-ignore no-explicit-any
+    if (r.stop_reason === "max_tokens" && !opts.rapido && !/RESPUESTA:/i.test(r.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join(""))) {
+      console.error("max_tokens: reintento en low", tabla, ref);
+      r = await pedirIA("low", Math.max(20000, 140000 - (Date.now() - inicioBorrador)));
+    }
     if (r.stop_reason === "refusal") throw new Error("La IA no pudo armar este borrador. Escríbelo a mano.");
     // deno-lint-ignore no-explicit-any
     let texto = r.content.filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
