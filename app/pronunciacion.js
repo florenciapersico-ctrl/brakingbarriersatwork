@@ -185,9 +185,12 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
         const acierto = b.dataset.w === ok;
         if (acierto) bien++; else errores.push(r);
         b.classList.add(acierto ? 'si' : 'no');
-        $('#z-fb', zona).innerHTML = acierto ? '✓ ¡Bien!' : `Era <b>${esc(ok)}</b>. Escúchalas de nuevo: ${pill(r.a)} ${pill(r.b)}`;
         i++;
-        setTimeout(ronda, acierto ? 900 : 2600);
+        if (acierto) { $('#z-fb', zona).innerHTML = '✓ ¡Bien!'; setTimeout(ronda, 900); return; }
+        // Si se equivoca, el feedback queda fijo debajo de los audios hasta que ella decida seguir (Flor, 15/12).
+        const ultima = i >= rondas.length;
+        $('#z-fb', zona).innerHTML = `Era <b>${esc(ok)}</b>. Escúchalas de nuevo: ${pill(r.a)} ${pill(r.b)}<span class="row"><button type="button" class="btn sm" id="z-sig">${ultima ? 'Ver mi resultado' : 'Siguiente →'}</button></span>`;
+        $('#z-sig', zona).onclick = ronda;
       }));
     };
     ronda();
