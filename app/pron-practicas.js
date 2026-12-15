@@ -162,10 +162,10 @@
       items: () => mezclar(VIBRA).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { ox: w }, op: ['No vibra (sordo)', 'Vibra (sonoro)'], ok, exp: ok ? 'Termina en un sonido sonoro: vibra.' : 'Termina en un sonido sordo: no vibra.' })), preg: '¿El último sonido vibra?' },
     ed: { grupo: 'La palabra', titulo: 'La -ED', sub: '/t/, /d/ o /ɪd/', ej: 'worked · called · needed',
       teoria: `<p>La -ED tiene tres sonidos y casi nunca suena «ed».</p><p><span class="k">/ɪd/</span> (una sílaba más) si el verbo termina en t o d: <i>started, needed</i>.<br><span class="k">/t/</span> si termina en un sonido sordo: <i>worked, stopped, fixed</i>.<br><span class="k">/d/</span> si termina en un sonido sonoro: <i>called, planned, agreed</i>.</p>`,
-      items: () => mezclar(ED.filter(([w]) => OX_OK.has(w))).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w }, op: ['/t/', '/d/', '/ɪd/'], ok, exp: ['Termina en sonido sordo: /t/, sin sílaba extra.', 'Termina en sonido sonoro: /d/, sin sílaba extra.', 'Termina en t o d: /ɪd/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -ED?' },
+      elige: ED, items: (son) => mezclar(son ? ED.filter(([w]) => OX_OK.has(w)) : ED).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w, mudo: !son }, op: ['/t/', '/d/', '/ɪd/'], ok, exp: ['Termina en sonido sordo: /t/, sin sílaba extra.', 'Termina en sonido sonoro: /d/, sin sílaba extra.', 'Termina en t o d: /ɪd/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -ED?' },
     es: { grupo: 'La palabra', titulo: 'La -S y la -ES', sub: '/s/, /z/ o /ɪz/', ej: 'reports · meetings · changes',
       teoria: `<p>La -S del plural, de la tercera persona y del posesivo tiene tres sonidos.</p><p><span class="k">/ɪz/</span> (una sílaba más) después de s, z, sh, ch, j: <i>changes, offices, boxes</i>.<br><span class="k">/s/</span> después de un sonido sordo: <i>reports, cups, months</i>.<br><span class="k">/z/</span> después de un sonido sonoro: <i>meetings, plans, calls</i>.</p>`,
-      items: () => mezclar(ES).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w }, op: ['/s/', '/z/', '/ɪz/'], ok, exp: ['Después de un sonido sordo: /s/.', 'Después de un sonido sonoro: /z/, vibra.', 'Después de s, z, sh, ch o j: /ɪz/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -S?' },
+      elige: ES, items: (son) => mezclar(son ? ES.filter(([w]) => OX_OK.has(w)) : ES).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w, mudo: !son }, op: ['/s/', '/z/', '/ɪz/'], ok, exp: ['Después de un sonido sordo: /s/.', 'Después de un sonido sonoro: /z/, vibra.', 'Después de s, z, sh, ch o j: /ɪz/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -S?' },
     sufijos: { grupo: 'La palabra', titulo: 'Los sufijos', sub: '-tion, -ture, -age, -ous…', ej: 'information · future',
       teoria: `<p>Los finales de palabra en inglés casi nunca suenan como se escriben, y casi nunca llevan la fuerza. Eso es lo que más delata el español.</p><p>-tion /ʃən/ · -sion /ʒən/ o /ʃən/ · -ture /tʃə/ · -sure /ʒə/ · -age /ɪdʒ/ · -ous /əs/ · -ible /əbl/ · -cial y -tial /ʃəl/ · -al /əl/ · -ism /ɪzəm/</p>`,
       items: () => mezclar(SUF).map(([w, s, ok, mal, exp]) => { const op = mezclar([ok, mal]); return { txt: `<b>${esc(w)}</b> <span class="muted small">(${esc(s)})</span>`, oir: { ox: w }, op, ok: op.indexOf(ok), exp }; }), preg: '¿Cómo suena el final?' },
@@ -239,11 +239,17 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
       ? `<section class="card"><span class="eyebrow">Escucha, escribe y repite</span><div id="pz"></div></section>`
       : m.tipo === 'tap'
         ? `<section class="card"><span class="eyebrow">Practica</span><h3>Toca las palabras que llevan fuerza</h3><div id="pz"></div></section>`
-        : `<section class="card"><span class="eyebrow">Practica</span><h3>${esc(m.preg)}</h3><div id="pz"><div class="row"><button type="button" class="btn" id="pz-go">Empezar</button></div></div></section>`;
+        : `<section class="card"><span class="eyebrow">Practica</span><h3>${esc(m.preg)}</h3><div id="pz">${eleccion(m)}</div></section>`;
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">${esc(m.grupo)} · Módulo 4</span><h1>${esc(m.titulo)}</h1></div></div>
 <section class="card"><span class="eyebrow">Cómo funciona</span>${m.teoria}</section>${zona}`;
   }
 
+  // La -ED y la -S: la alumna elige practicar con sonido (solo palabras con audio real) o sin sonido (todas) (Flor, 15/12).
+  const eleccion = (m) => {
+    if (!m.elige) return '<div class="row"><button type="button" class="btn" id="pz-go">Empezar</button></div>';
+    const con = m.elige.filter(([w]) => OX_OK.has(w)).length;
+    return `<p class="muted small">¿Cómo quieres practicar?</p><div class="row">${con >= 5 ? `<button type="button" class="btn" id="pz-son">🔊 Con sonido · ${con} palabras</button>` : ''}<button type="button" class="btn${con >= 5 ? ' ghost' : ''}" id="pz-go">Sin sonido · ${m.elige.length} palabras</button></div>`;
+  };
   function quiz(zona, items) {
     let i = 0, bien = 0;
     const ronda = () => {
@@ -253,7 +259,7 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
         return;
       }
       const it = items[i];
-      const ox = it.oir.ox || (it.oir.tts && OX_OK.has(it.oir.tts.toLowerCase()) ? it.oir.tts : null);
+      const ox = it.oir.mudo ? null : (it.oir.ox || (it.oir.tts && OX_OK.has(it.oir.tts.toLowerCase()) ? it.oir.tts : null));
       const oir = ox ? play(ox) : '';
       zona.innerHTML = `<p class="small muted">${i + 1} de ${items.length}</p><p class="pz-txt">${it.txt} ${oir}</p><div class="opciones">${it.op.map((o, k) => `<button type="button" class="btn ghost op" data-k="${k}">${esc(o)}</button>`).join('')}</div><p class="small" id="pz-fb"></p>`;
       if (ox) oxford(ox);
@@ -333,7 +339,8 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
     if (m.tipo === 'acentos') return acentosMount();
     if (m.tipo === 'dictado') return dictado(zona);
     if (m.tipo === 'tap') return tap(zona);
-    $('#pz-go').onclick = () => quiz(zona, m.items());
+    if ($('#pz-go')) $('#pz-go').onclick = () => quiz(zona, m.items(false));
+    if ($('#pz-son')) $('#pz-son').onclick = () => quiz(zona, m.items(true));
   }
 
   window.ATW_PRAC = { tiene: (id) => !!M[id] && id !== 'connected' && id !== 'acentos', html, mount, cards, palabras: () => [...new Set(VIBRA.map((x) => x[0]).concat(SUF.map((x) => x[0]), MUDAS.map((x) => x[0]), ACENTO.map((x) => x[0].split('·').join(''))))] };
