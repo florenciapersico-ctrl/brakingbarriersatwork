@@ -266,11 +266,10 @@ proponele cómo sumarlo a `ejemplos-de-feedback.md`. Así el filtro cada vez se 
 
 ## Voz de Flor (weekly, tareas y resúmenes)
 
-- Saludo "Hola <apodo>! cómo estás?" y cierre con el día concreto de la próxima clase ("Nos vemos el viernes!", "Nos vemos hoy!", "Nos vemos mañana en clase!", "Nos vemos esta semana!"); a veces en inglés ("You're doing great <nombre>! See you in class 🙂"). Firma "Flor". (visto 25 veces, última 08/12)
-- Abre el win con entusiasmo y corto, pegado al saludo ("Me encantó tu win:", "Me gustó mucho tu win:", "siiii, que bueno lo de…!!") y le da el mérito a la alumna ("eso lo pusiste vos", "muestra todo lo que ya tienes incorporado"); pide "manteneme al tanto" en vez de preguntarle en detalle cómo le fue. (visto 6 veces, última 08/12)
+- Saludo "Hola <apodo>! cómo estás?" y cierre con el día concreto de la próxima clase ("Nos vemos el viernes!", "Nos vemos hoy!", "Nos vemos mañana en clase!", "Nos vemos esta semana!"); a veces en inglés ("You're doing great <nombre>! See you in class 🙂"). Firma "Flor". (visto 28 veces, última 14/12)
+- Abre el win con entusiasmo y corto, pegado al saludo ("Me encantó tu win:", "Me gustó mucho tu win:", "siiii, que bueno lo de…!!") y le da el mérito a la alumna ("eso lo pusiste vos", "muestra todo lo que ya tienes incorporado"); pide "manteneme al tanto" en vez de preguntarle en detalle cómo le fue. (visto 8 veces, última 14/12)
 - En vez de un párrafo que explica el método, cierra corto y cálido: "Vienes súper bien", "como venimos haciendo!!!", "congratulations!!!". (visto 3 veces, última 24/11)
-- Tono suelto y cercano: "estuve viendo todo lo que subiste", "una vez que le agarras la mano es super simple", "jaja"; suaviza los errores con "todavía a veces se te escapa"; ofrece ayuda concreta ("¿o necesitás ayuda con eso?"); baja la exigencia sin culpa ("hacé hasta donde llegues y mandámelo"); cierra pidiendo "Contame si te sirvió!". (visto 5 veces, última 30/11)
-- Si la alumna se va de viaje o de vacaciones, la despedida es efusiva, con "!!!" y emojis ("Buen viajeeee!!!", "seguimos a tu vuelta!!!"). (visto 1 vez, última 01/12)
+- Tono suelto y cercano: "estuve viendo todo lo que subiste", "una vez que le agarras la mano es super simple", "jaja"; a un logro fuera del inglés (un deporte nuevo, por ejemplo) reacciona con humor y complicidad ("bienvenida al clan jajajaja") en vez de un "qué bueno" seco; si la alumna se va de viaje, despedida efusiva ("Buen viajeeee!!!", "seguimos a tu vuelta!!!"); suaviza los errores con "todavía a veces se te escapa"; ofrece ayuda concreta ("¿o necesitás ayuda con eso?"); baja la exigencia sin culpa ("hacé hasta donde llegues y mandámelo"); cierra pidiendo "Contame si te sirvió!". (visto 7 veces, última 14/12)
 - Antes de corregir, cita textual las frases que a la alumna le salieron bien. (visto 4 veces, última 08/12)
 - Correcciones como "Dos cositas chiquitas de lo que escribiste, para que suene todavía más natural:" y después frase de la alumna → frase corregida + un porqué de una línea; si son varias, las agrupa con un título corto en mayúsculas por tipo de error. (visto 3 veces, última 12/11)
 - Al material de la clase lo llama "la hoja" o "tu playbook", no "worksheet". (visto 2 veces, última 08/12)
@@ -287,8 +286,7 @@ proponele cómo sumarlo a `ejemplos-de-feedback.md`. Así el filtro cada vez se 
 - No saber cuándo es la clase: escribir "la clase del miércoles", "la próxima clase" o "el martes me contás" cuando la clase es hoy o mañana, o pedirle que mande sus dudas por escrito cuando tiene clase (o recuperación) esa misma semana: las dudas se llevan a la clase. Revisar también "hoy" vs "ayer", y no despedirse con "buen viaje" si todavía hay clase antes. Lo mismo con eventos de la alumna: no escribir en futuro una presentación o reunión que ya pasó. (visto 9 veces, última 08/12)
 - Dar por pendiente algo que la alumna ya tiene o ya hizo en clase, o prometer gestionar algo que hace ella sola (como agendar su 1:1 con su link). (visto 3 veces, última 25/11)
 - Olvidar las correcciones del texto que escribió la alumna (weekly o tarea): Flor siempre suma algunas. (visto 3 veces, última 12/11)
-- Foco, tareas o ejemplos de corrección que no salen del texto real de ESTA alumna en ESTE weekly (contextos, temas o áreas de trabajo de otra alumna o de otra semana). (visto 3 veces, última 08/12)
-- Armar un plan de entrenamiento con días y coaches para una semana en que la alumna está de vacaciones: revisar el weekly y lo hablado en clase antes de asignar tareas. (visto 1 vez, última 01/12)
+- Foco, tareas o ejemplos de corrección que no salen del texto real de ESTA alumna en ESTE weekly (contextos, temas o áreas de trabajo de otra alumna o de otra semana), o un plan con días y coaches para una semana en que está de vacaciones: revisar el weekly y lo hablado en clase antes de asignar tareas. (visto 4 veces, última 08/12)
 
 ## Cómo decide Flor (ejemplos de criterio, no reglas)
 
@@ -302,6 +300,8 @@ proponele cómo sumarlo a `ejemplos-de-feedback.md`. Así el filtro cada vez se 
 - Cuando la alumna se iba de vacaciones, sacó el plan de la semana y le dio permiso para desconectar (01/12); cuando estaba en pleno viaje de trabajo con reuniones importantes en curso, no le dio tareas preparadas: le pidió que le cuente cómo le fue y le mande notas o grabaciones reales para definir juntas el entrenamiento (01/12).
 - Cuando la alumna tenía clase al día siguiente, poco tiempo libre y una duda de gramática concreta, validó su plan chico tal cual y le pidió anotar 2 o 3 preguntas reales en las que dudó para trabajarlas en clase (la clase del módulo, opcional), en vez de una lista de tareas con links (08/12).
 - Cuando la alumna mandó un playbook la misma semana que su weekly, respondió todo junto en el weekly y centró la corrección en el tema del playbook, mostrándole un contraste entre dos ejercicios suyos ("no es que no sepas la regla, todavía no te sale automático"); el tema nuevo que pedía lo dejó para arrancar en clase (08/12).
+- Cuando la alumna arrancaba un módulo nuevo y decía no tener una situación puntual para practicar, le propuso un tema abierto y reflexivo (que Role Play le pregunte para analizar el año que termina y planear el próximo con el tema gramatical) en vez de atar la práctica a frases de la clase anterior (14/12).
+- Cuando la alumna ya traía un plan claro y bien armado para la semana, sacó el tip extra sobre otro tema que sumaba el borrador y dejó el mail enfocado en ese plan (14/12).
 
 
 ===== ANEXO references/color-method-reglas.md =====
