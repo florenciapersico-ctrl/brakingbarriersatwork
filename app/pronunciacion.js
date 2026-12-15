@@ -133,7 +133,7 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶: es la grabación del diccionario Oxford, en inglés americano.</span></li>
 <li><b>2 · Entrena el oído</b><span>Escuchas una palabra de un par y eliges cuál fue. Si tu oído no lo distingue, tu boca tampoco lo va a producir.</span></li>
-<li><b>3 · Dilo</b><span>La app te tira una palabra al azar, la dices y el dictado tiene que adivinar cuál fue. Diez rondas, con puntaje. En iPhone: te grabas y te escuchas.</span></li>
+<li><b>3 · Dilo</b><span>La app te tira una palabra al azar: te grabas, te escuchas al lado del modelo y pruebas las veces que quieras.</span></li>
 <li><b>4 · Grábate</b><span>Te grabas y te escuchas al lado del modelo, desde la conciencia y no desde la exigencia.</span></li>
 <li><b>5 · La frase trampa</b><span>Una frase de trabajo llena del sonido, en lento, normal y rápido. Pasas de nivel cuando el dictado la entiende entera. En iPhone: te grabas en cada velocidad y te escuchas.</span></li></ul></section>`;
   }
@@ -147,16 +147,18 @@ ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que camb
 <section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voz americana.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
 <section class="card"><span class="eyebrow">Tus palabras del trabajo</span><div class="pares">${s.palabras.map(pill).join('')}</div></section>
 <section class="card" id="decir"><span class="eyebrow">3 · Dilo y mira si se entiende</span>
-${SR ? `${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app te tira una palabra al azar. La dices y el dictado tiene que adivinar cuál fue. Diez rondas: si te entiende 8, se entiende claro.</p>
+${pares.length ? `<h3>¿Cuál dijiste?</h3><p class="muted small">La app te tira una palabra al azar. Escucha el modelo, grábate diciéndola y escúchate: puedes probar las veces que quieras. Cuando te suene clara, márcala y sigue. Diez palabras.</p>
 <div id="r-zona"><div class="row"><button type="button" class="btn" id="r-empezar">Empezar</button></div></div>
-<details class="libre"><summary class="small">Práctica libre: elige tú la palabra</summary>` : '<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>'}
-<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>${pares.length ? '</details>' : ''}`
+<details class="libre"><summary class="small">Práctica libre: elige tú la palabra</summary>` : ''}
+${SR ? `<p class="muted small">Elige una palabra, toca el micrófono y dila en voz alta. El dictado te muestra qué entendió.</p>
+<div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn" id="d-mic">🎤 Decirla</button></div><div id="d-res" class="small"></div>`
     : `<p class="muted small">Elige una palabra, escucha el modelo, grábate diciéndola y escúchate. ¿Suena igual? Si no, vuelve al paso 1 y prueba otra vez.</p>
 <div class="row"><select id="d-pal">${lista.map((w) => `<option>${esc(w)}</option>`).join('')}</select><button type="button" class="btn ghost" id="d-oir">▶ Modelo</button></div>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div>`}
+${pares.length ? '</details>' : ''}
 </section>
-<section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Escucha el modelo, grábate diciendo las palabras del trabajo y escúchate. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
-<div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>
+<section class="card" id="grabar"><span class="eyebrow">4 · Grábate y compárate</span><p class="muted small">Con cada palabra del trabajo: escucha el modelo, grábate y escúchate. Repite las veces que quieras. Tu grabación no se guarda ni se envía: queda solo en tu celular mientras estás en esta página.</p>
+${s.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span><button type="button" class="btn sm grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}</section>
 ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila lento, después normal y después rápido: grábate en cada velocidad y escúchate. Que se escuchen bien las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
 <p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u>${esc(p)}</u>` : esc(p))).join(' ')}</p>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
@@ -167,6 +169,22 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
   function test() {
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Test de oído · ${TEST.length} sonidos</span><h1>¿Qué sonidos te cuestan?</h1></div></div>
 <section class="card" id="t-zona"><p class="muted">Usa auriculares si puedes. Toca «Escuchar» (las veces que quieras) y elige la palabra que oíste. No hay apuro.</p><div class="row"><button type="button" class="btn" id="t-empezar">Empezar</button></div></section>`;
+  }
+
+  // Grabarse y escucharse (funciona en todos los celulares, iPhone incluido). La grabación no se guarda ni se envía.
+  function grabador(rec, audio, alGrabar) {
+    if (!navigator.mediaDevices || !window.MediaRecorder) { rec.disabled = true; rec.textContent = 'Tu navegador no permite grabar'; return; }
+    let mr = null, partes = [];
+    rec.onclick = async () => {
+      if (mr && mr.state === 'recording') { mr.stop(); return; }
+      try {
+        const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mr = new MediaRecorder(st); partes = [];
+        mr.ondataavailable = (e) => partes.push(e.data);
+        mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); audio.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); audio.hidden = false; rec.textContent = '● Grabarme de nuevo'; rec.classList.remove('grabando'); if (alGrabar) alGrabar(); };
+        mr.start(); rec.textContent = '■ Terminar'; rec.classList.add('grabando');
+      } catch (e) { rec.textContent = 'Activa el micrófono para grabarte'; }
+    };
   }
 
   // Mismo «Siguiente →» que en las prácticas de la -ED, la -S, etc.
@@ -215,30 +233,31 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
       const marcas = [];
       const ronda = () => {
         if (i >= 10) {
-          rz.innerHTML = `<h3>${bien} de 10</h3><p class="muted small">${bien >= 8 ? '¡Se entiende claro! Grábate (paso 4) o llévalo a una frase.' : 'Tranquila, es normal. Mira cómo se hace (paso 1), escucha los pares y vuelve a jugar.'}</p><div class="row"><button type="button" class="btn ghost" id="r-otra">Jugar otra vez</button></div>`;
+          rz.innerHTML = `<h3>${bien} de 10 se entienden</h3><p class="muted small">${bien >= 8 ? '¡Se entiende claro! Llévalo a una frase del trabajo.' : 'Tranquila, es normal. Mira cómo se hace (paso 1), escucha los pares y vuelve a jugar.'}</p><div class="row"><button type="button" class="btn ghost" id="r-otra">Jugar otra vez</button></div>`;
           $('#r-otra').onclick = ruleta; return;
         }
         const [a, b] = s.pares[Math.floor(Math.random() * s.pares.length)];
         const w = Math.random() < 0.5 ? a : b, otra = w === a ? b : a;
+        // Cada palabra: grabarse y escucharse todas las veces que quiera; el dictado es opcional y también repetible (Flor, 15/12).
         rz.innerHTML = `<p class="small muted">${i + 1} de 10</p><div class="dots">${Array.from({ length: 10 }, (_, k) => `<i class="${k < marcas.length ? (marcas[k] ? 'si' : 'no') : ''}"></i>`).join('')}</div>
-<p class="tirada">${esc(w)}</p><div class="row"><button type="button" class="btn" id="r-mic">🎤 Decirla</button><button type="button" class="pa btn ghost" data-w="${esc(w)}" data-v="us">▶ Escuchar</button></div><p id="r-fb" class="small"></p>`;
-        $('#r-mic').onclick = async () => {
-          const m = $('#r-mic'), fb = $('#r-fb');
+<p class="tirada">${esc(w)}</p><div class="row"><button type="button" class="pa btn ghost" data-w="${esc(w)}" data-v="us">▶ Escuchar el modelo</button></div>
+<div class="row"><button type="button" class="btn" id="r-rec">● Grabarme</button><audio id="r-audio" controls hidden></audio></div>
+${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">🎤 Probar con el dictado</button></div>' : ''}<p id="r-fb" class="small"></p>
+<div class="row" id="r-marca" hidden><button type="button" class="btn sm" id="r-si">✓ Se entiende · Siguiente</button><button type="button" class="btn ghost sm" id="r-no">Todavía no · Siguiente</button></div>`;
+        const fb = $('#r-fb'), marca = $('#r-marca');
+        const seguir = (ok) => { if (ok) bien++; marcas.push(ok); i++; ronda(); };
+        $('#r-si').onclick = () => seguir(true); $('#r-no').onclick = () => seguir(false);
+        grabador($('#r-rec'), $('#r-audio'), () => { marca.hidden = false; fb.innerHTML = '<span class="muted">Escúchate y compárala con el modelo. Puedes grabarte de nuevo las veces que quieras.</span>'; });
+        const m = $('#r-mic');
+        if (m) m.onclick = async () => {
           m.disabled = true; fb.innerHTML = '<span class="muted">Te escucho… di <b>' + esc(w) + '</b></span>';
-          let alts;
-          try { alts = await escuchar(); } catch (e) {
-            fb.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y dila un poco más fuerte.';
-            m.disabled = false; return;
-          }
-          const top = limpio(alts[0] || '').split(' ');
-          const ok = top.includes(limpio(w));
-          if (ok) bien++;
-          marcas.push(ok); i++;
-          fb.innerHTML = ok ? '✓ ¡Te entendió! Súper.'
-            : top.includes(limpio(otra)) ? `Entendió <b>${esc(otra)}</b>. Nos pasa a todas: escucha las dos ${pill(w)} ${pill(otra)}`
-            : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo ${pill(w)}.`;
-          fb.innerHTML += sig(i >= 10);
-          $('#pz-sig', rz).onclick = ronda;
+          try {
+            const alts = await escuchar(), top = limpio(alts[0] || '').split(' ');
+            fb.innerHTML = top.includes(limpio(w)) ? '✓ ¡Te entendió! Súper.'
+              : top.includes(limpio(otra)) ? `Entendió <b>${esc(otra)}</b>. Nos pasa a todas: escucha las dos ${pill(w)} ${pill(otra)} y prueba otra vez.`
+              : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo y prueba otra vez.`;
+          } catch (e) { fb.innerHTML = 'El dictado no te escuchó. Grábate y escúchate: eso funciona siempre.'; }
+          m.disabled = false; m.textContent = '🎤 Probar otra vez con el dictado'; marca.hidden = false;
         };
       };
       ronda();
@@ -289,21 +308,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
     };
     const oirM = $('#d-oir');
     if (oirM) oirM.onclick = () => sonar($('#d-pal').value, 'us');
-    $$('.grab-rec').forEach((rec) => {
-      const audio = rec.parentElement.querySelector('.grab-audio');
-      if (!navigator.mediaDevices || !window.MediaRecorder) { rec.disabled = true; rec.textContent = 'Tu navegador no permite grabar'; return; }
-      let mr = null, partes = [];
-      rec.onclick = async () => {
-        if (mr && mr.state === 'recording') { mr.stop(); return; }
-        try {
-          const st = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mr = new MediaRecorder(st); partes = [];
-          mr.ondataavailable = (e) => partes.push(e.data);
-          mr.onstop = () => { st.getTracks().forEach((t) => t.stop()); audio.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); audio.hidden = false; rec.textContent = '● Grabarme de nuevo'; };
-          mr.start(); rec.textContent = '■ Terminar';
-        } catch (e) { rec.textContent = 'Activa el micrófono para grabarte'; }
-      };
-    });
+    $$('.grab-rec').forEach((rec) => grabador(rec, rec.parentElement.querySelector('.grab-audio')));
   }
 
   function montarTest() {

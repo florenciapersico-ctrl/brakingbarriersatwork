@@ -735,3 +735,9 @@ main{overflow-wrap:break-word}
 .akey .pill{white-space:nowrap}
 .err-det{margin-top:10px}
 .err-det summary{cursor:pointer;font-weight:600}
+
+/* Paso 4 de Pronunciación: una fila por palabra (escuchar, grabarse, escucharse) */
+.grab-pal{align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.06)}
+.grab-pal .pw{min-width:130px}
+.grab-pal audio{height:36px;max-width:240px}
+.grab-rec.grabando{background:#b4533e;border-color:#b4533e}
