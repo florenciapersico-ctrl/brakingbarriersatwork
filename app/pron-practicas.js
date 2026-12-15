@@ -100,6 +100,7 @@
 
   // ---------- Contenido ----------
   const VIBRA = [['stop', 0], ['call', 1], ['work', 0], ['plan', 1], ['check', 0], ['change', 1], ['laugh', 0], ['love', 1], ['price', 0], ['size', 1], ['wish', 0], ['need', 1], ['help', 0], ['agree', 1], ['fix', 0], ['job', 1]];
+  // En la práctica de la -ED solo van las que tienen audio real de Oxford (OX_OK): sin voces sintéticas (Flor, 15/12).
   const ED = [['worked', 0], ['called', 1], ['needed', 2], ['stopped', 0], ['planned', 1], ['started', 2], ['helped', 0], ['agreed', 1], ['decided', 2], ['fixed', 0], ['changed', 1], ['reported', 2], ['finished', 0], ['delivered', 1], ['updated', 2], ['asked', 0], ['explained', 1], ['wanted', 2], ['discussed', 0], ['closed', 1]];
   const ES = [['meetings', 1], ['reports', 0], ['changes', 2], ['cups', 0], ['plans', 1], ['emails', 1], ['budgets', 0], ['offices', 2], ['works', 0], ['calls', 1], ['boxes', 2], ['clients', 0], ['goals', 1], ['processes', 2], ['months', 0], ['days', 1], ['wishes', 2], ['helps', 0], ['pages', 2], ['agrees', 1]];
   // palabra, terminación, opción correcta, opción incorrecta, explicación
@@ -161,7 +162,7 @@
       items: () => mezclar(VIBRA).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { ox: w }, op: ['No vibra (sordo)', 'Vibra (sonoro)'], ok, exp: ok ? 'Termina en un sonido sonoro: vibra.' : 'Termina en un sonido sordo: no vibra.' })), preg: '¿El último sonido vibra?' },
     ed: { grupo: 'La palabra', titulo: 'La -ED', sub: '/t/, /d/ o /ɪd/', ej: 'worked · called · needed',
       teoria: `<p>La -ED tiene tres sonidos y casi nunca suena «ed».</p><p><span class="k">/ɪd/</span> (una sílaba más) si el verbo termina en t o d: <i>started, needed</i>.<br><span class="k">/t/</span> si termina en un sonido sordo: <i>worked, stopped, fixed</i>.<br><span class="k">/d/</span> si termina en un sonido sonoro: <i>called, planned, agreed</i>.</p>`,
-      items: () => mezclar(ED).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w }, op: ['/t/', '/d/', '/ɪd/'], ok, exp: ['Termina en sonido sordo: /t/, sin sílaba extra.', 'Termina en sonido sonoro: /d/, sin sílaba extra.', 'Termina en t o d: /ɪd/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -ED?' },
+      items: () => mezclar(ED.filter(([w]) => OX_OK.has(w))).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w }, op: ['/t/', '/d/', '/ɪd/'], ok, exp: ['Termina en sonido sordo: /t/, sin sílaba extra.', 'Termina en sonido sonoro: /d/, sin sílaba extra.', 'Termina en t o d: /ɪd/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -ED?' },
     es: { grupo: 'La palabra', titulo: 'La -S y la -ES', sub: '/s/, /z/ o /ɪz/', ej: 'reports · meetings · changes',
       teoria: `<p>La -S del plural, de la tercera persona y del posesivo tiene tres sonidos.</p><p><span class="k">/ɪz/</span> (una sílaba más) después de s, z, sh, ch, j: <i>changes, offices, boxes</i>.<br><span class="k">/s/</span> después de un sonido sordo: <i>reports, cups, months</i>.<br><span class="k">/z/</span> después de un sonido sonoro: <i>meetings, plans, calls</i>.</p>`,
       items: () => mezclar(ES).map(([w, ok]) => ({ txt: `<b>${esc(w)}</b>`, oir: { tts: w }, op: ['/s/', '/z/', '/ɪz/'], ok, exp: ['Después de un sonido sordo: /s/.', 'Después de un sonido sonoro: /z/, vibra.', 'Después de s, z, sh, ch o j: /ɪz/, una sílaba más.'][ok] })), preg: '¿Cómo suena la -S?' },

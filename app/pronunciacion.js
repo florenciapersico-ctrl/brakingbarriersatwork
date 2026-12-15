@@ -169,6 +169,9 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 <section class="card" id="t-zona"><p class="muted">Usa auriculares si puedes. Toca «Escuchar» (las veces que quieras) y elige la palabra que oíste. No hay apuro.</p><div class="row"><button type="button" class="btn" id="t-empezar">Empezar</button></div></section>`;
   }
 
+  // Mismo «Siguiente →» que en las prácticas de la -ED, la -S, etc.
+  const sig = (ultima) => ` <button type="button" class="linkbtn small" id="pz-sig">${ultima ? 'Ver mi resultado →' : 'Siguiente →'}</button>`;
+
   // ---------- Juegos ----------
   function juego(zona, rondas, alTerminar) {
     let i = 0, bien = 0, errores = [];
@@ -186,11 +189,9 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
         if (acierto) bien++; else errores.push(r);
         b.classList.add(acierto ? 'si' : 'no');
         i++;
-        if (acierto) { $('#z-fb', zona).innerHTML = '✓ ¡Bien!'; setTimeout(ronda, 900); return; }
-        // Si se equivoca, el feedback queda fijo debajo de los audios hasta que ella decida seguir (Flor, 15/12).
-        const ultima = i >= rondas.length;
-        $('#z-fb', zona).innerHTML = `Era <b>${esc(ok)}</b>. Escúchalas de nuevo: ${pill(r.a)} ${pill(r.b)}<span class="row"><button type="button" class="btn sm" id="z-sig">${ultima ? 'Ver mi resultado' : 'Siguiente →'}</button></span>`;
-        $('#z-sig', zona).onclick = ronda;
+        // El feedback queda a la vista hasta que la alumna toca «Siguiente», como en la -ED (Flor, 15/12).
+        $('#z-fb', zona).innerHTML = (acierto ? '✓ ¡Bien!' : `Era <b>${esc(ok)}</b>. Escúchalas de nuevo: ${pill(r.a)} ${pill(r.b)}`) + sig(i >= rondas.length);
+        $('#pz-sig', zona).onclick = ronda;
       }));
     };
     ronda();
@@ -235,8 +236,9 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
           marcas.push(ok); i++;
           fb.innerHTML = ok ? '✓ ¡Te entendió! Súper.'
             : top.includes(limpio(otra)) ? `Entendió <b>${esc(otra)}</b>. Nos pasa a todas: escucha las dos ${pill(w)} ${pill(otra)}`
-            : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo ${pill(w)} y sigue.`;
-          setTimeout(ronda, ok ? 1100 : 2800);
+            : `Entendió <b>${esc(alts[0] || '…')}</b>. Escucha el modelo ${pill(w)}.`;
+          fb.innerHTML += sig(i >= 10);
+          $('#pz-sig', rz).onclick = ronda;
         };
       };
       ronda();
