@@ -744,3 +744,4 @@ main{overflow-wrap:break-word}
 .grab-cmp[hidden],#r-marca[hidden]{display:none!important}
 .trampa u.oir-w{cursor:pointer}
 .trampa u.oir-w:hover{opacity:.75}
+#t-mic.grabando{background:#b4533e;border-color:#b4533e}

@@ -175,10 +175,10 @@ ${pares.length ? '</details>' : ''}
 ${s.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span><button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}</section>
 ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Dila lento, después normal y después rápido: grábate en cada velocidad y escúchate. Que se escuchen bien las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
 <p class="trampa">${TRAMPA[s.id][0].split(' ').map((p) => (TRAMPA[s.id][1].includes(limpio(p)) ? `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>` : esc(p))).join(' ')}</p>
-<div class="row"><button type="button" class="btn ghost sm t-oirfrase">▶ Escuchar la frase</button><span class="small muted">o toca cada palabra subrayada</span></div>
+<p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p>
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
-${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Solo pasas de nivel si el dictado escucha todas las palabras subrayadas. Cuando llegues a rápido, grábala y mándala a la comunidad.</p>
-<div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn ghost sm t-oirfrase">▶ Escuchar la frase</button><span class="small muted">o toca cada palabra subrayada</span></div><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><button type="button" class="btn ghost grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
+${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Elige la velocidad, toca «Decirla», dila entera y toca «Ya terminé»: te grabas y el dictado te dice qué palabras entendió. Cuando la digas rápida y clara, grábala y mándala a la comunidad.</p>
+<div class="niveles" id="t-niv"></div><p class="small muted">🔊 Toca cada palabra subrayada para escucharla.</p><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><audio id="t-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
   }
 
   function test() {
@@ -278,41 +278,49 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
       ronda();
     };
     if (rz) $('#r-empezar').onclick = ruleta;
-    // «Escuchar la frase»: cada palabra con su audio real de Oxford, una tras otra (sin voces sintéticas).
-    $$('.t-oirfrase').forEach((b) => (b.onclick = async () => {
-      if (b._sonando) { b._sonando = false; return; }
-      b._sonando = true; b.textContent = '■ Parar';
-      for (const w of TRAMPA[s.id][0].split(' ').map(limpio).filter(Boolean)) { if (!b._sonando) break; await sonar(w, 'us'); }
-      b._sonando = false; b.textContent = '▶ Escuchar la frase';
-    }));
     const tf = $('#t-frase');
     if (tf) {
       const [frase, claves] = TRAMPA[s.id];
       const prog = guardado().trampa || {};
       let max = prog[s.id] || 0, nivel = Math.min(max, 2), falta = null;
       const pintar = () => {
-        $('#t-niv').innerHTML = NIVELES.map((n, k) => `<button type="button" class="btn ghost" data-n="${k}" aria-pressed="${k === nivel}" ${k > max ? 'disabled' : ''}>${n}</button>`).join('');
+        $('#t-niv').innerHTML = NIVELES.map((n, k) => `<button type="button" class="btn ghost" data-n="${k}" aria-pressed="${k === nivel}">${n}</button>`).join('');
         tf.innerHTML = frase.split(' ').map((p) => { const k = limpio(p); return claves.includes(k) ? `<u class="oir-w ${falta ? (falta.includes(k) ? 'no' : 'si') : ''}" role="button" tabindex="0" data-w="${esc(k)}" data-v="us">${esc(p)}</u>` : esc(p); }).join(' ');
         $$('#t-niv [data-n]').forEach((b) => (b.onclick = () => { nivel = +b.dataset.n; falta = null; $('#t-res').textContent = ''; pintar(); }));
       };
       pintar();
+      // Un solo botón: graba y, a la vez, el dictado escucha. Termina cuando ella toca «Ya terminé» (Flor, 15/12).
+      let mr = null;
       $('#t-mic').onclick = async () => {
-        const m = $('#t-mic'), res = $('#t-res');
-        if (srLargo) { try { srLargo.stop(); } catch (e) {} return; } // segundo toque: «Ya terminé»
-        m.textContent = '■ Ya terminé'; res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]} y toca «Ya terminé» cuando acabes.</span>`;
-        try {
-          const alts = await escucharLargo();
+        const m = $('#t-mic'), res = $('#t-res'), au = $('#t-audio');
+        if (srLargo || (mr && mr.state === 'recording')) { try { srLargo && srLargo.stop(); } catch (e) {} try { mr && mr.state === 'recording' && mr.stop(); } catch (e) {} return; }
+        m.textContent = '■ Ya terminé'; m.classList.add('grabando'); au.hidden = true; falta = null; pintar();
+        res.innerHTML = `<span class="muted">Te escucho… dila ${['despacio, sosteniendo cada sonido', 'a tu ritmo normal', 'rápido, como en una reunión'][nivel]} y toca «Ya terminé» cuando acabes.</span>`;
+        // grabación (para escucharse)
+        const grabado = (async () => {
+          if (!navigator.mediaDevices || !window.MediaRecorder) return;
+          try {
+            const st = await navigator.mediaDevices.getUserMedia({ audio: true }), partes = [];
+            mr = new MediaRecorder(st); mr.ondataavailable = (e) => partes.push(e.data);
+            await new Promise((ok) => { mr.onstop = ok; mr.start(); });
+            st.getTracks().forEach((t) => t.stop());
+            au.src = URL.createObjectURL(new Blob(partes, { type: mr.mimeType })); au.hidden = false;
+          } catch (e) {}
+        })();
+        let alts = null, err = null;
+        try { alts = await escucharLargo(); } catch (e) { err = e; }
+        try { if (mr && mr.state === 'recording') mr.stop(); } catch (e) {}
+        await grabado;
+        m.textContent = '🎤 Decirla de nuevo'; m.classList.remove('grabando');
+        if (alts) {
           const oido = limpio(alts[0] || '').split(' ');
           falta = claves.filter((k) => !oido.includes(k));
           if (!falta.length) {
-            if (nivel < 2) { max = Math.max(max, nivel + 1); nivel++; res.innerHTML = '✓ ¡Perfecta! Pasaste al siguiente nivel.'; }
-            else res.innerHTML = '✓ Rápida y clarísima. Ahora grábala y mándala a la comunidad. Te reto.';
-            prog[s.id] = max; guardar({ trampa: prog });
-          } else res.innerHTML = `Entendió: <i>${esc(alts[0] || '…')}</i><br>Las palabras en rojo no las escuchó. Dilas sueltas, despacio, y prueba otra vez.`;
-        } catch (e) {
-          res.innerHTML = e.message === 'not-allowed' ? 'El dictado no funciona en este navegador. Usa «Grabarme» (paso 4) para escucharte.' : 'No te escuché. Toca el micrófono y di la frase completa.';
-        }
-        m.textContent = '🎤 Decirla'; pintar();
+            max = Math.max(max, Math.min(nivel + 1, 2)); prog[s.id] = max; guardar({ trampa: prog });
+            res.innerHTML = nivel < 2 ? `✓ ¡Perfecta! Se entendió todo. Escúchate y prueba en <b>${NIVELES[nivel + 1]}</b>.` : '✓ Rápida y clarísima. Escúchate, y grábala para mandarla a la comunidad. Te reto.';
+          } else res.innerHTML = `Entendió: <i>${esc(alts[0] || '…')}</i><br>Las palabras en rojo no las escuchó. Escúchate, toca esas palabras para oír el modelo y prueba otra vez.`;
+        } else res.innerHTML = err && err.message === 'not-allowed' ? 'El dictado no funciona en este navegador, pero te grabó: escúchate abajo.' : 'El dictado no te escuchó bien, pero te grabó: escúchate y prueba otra vez.';
+        pintar();
       };
     }
     const mic = $('#d-mic');
