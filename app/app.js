@@ -1520,15 +1520,31 @@ ${P.camino.map((m) => { const pm = pctMes(m); if (!pm.t) return ''; return `<det
     ['Color Method', 'color-method-chatgpt.zip', 'Tengo un texto de mi trabajo para analizar.']
   ];
   // ---------- Entrena y descubre qué reforzar: vive en diagnostico.js ----------
+  // «Practicar como…» (Flor, 15/12): desde su panel, Flor ve la práctica a medida de una alumna sin entrar a su cuenta.
+  const COMO = 'atw-practicar-como';
+  const comoId = () => { try { return localStorage.getItem(COMO) || ''; } catch (e) { return ''; } };
+  function aplicarComo() { if (esFlor()) window.ATW_YO = comoId() ? { id: comoId() } : null; }
+  async function comoBar() {
+    if (!esFlor()) return '';
+    const ids = Object.keys(window.ATW_ALUMNAS || {});
+    if (!ids.length) return '';
+    let al = []; try { al = await DB.alumnas(); } catch (e) { /* sin lista: solo la general */ }
+    const op = ids.map((id) => [id, (al.find((x) => x.id === id) || {}).nombre || 'Alumna']);
+    return `<section class="card como-bar"><label class="small"><b>Practicar como</b> <select id="como-sel"><option value="">Práctica general (todas)</option>${op.map(([id, n]) => `<option value="${esc(id)}"${id === comoId() ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select></label><span class="small muted">Ves su práctica a medida, desde tu usuario. Su progreso queda en este navegador.</span></section>`;
+  }
+  function montarComo() {
+    const s = $('#como-sel'); if (!s) return;
+    s.onchange = () => { try { s.value ? localStorage.setItem(COMO, s.value) : localStorage.removeItem(COMO); } catch (e) { /* */ } aplicarComo(); ruta(); };
+  }
   V.entrena = {
-    html: (...a) => (window.ATW_ENTRENA ? window.ATW_ENTRENA.html(...a) : '<p class="muted">Cargando…</p>'),
-    mount: (...a) => window.ATW_ENTRENA && window.ATW_ENTRENA.mount(...a)
+    html: async (...a) => { aplicarComo(); return (await comoBar()) + (window.ATW_ENTRENA ? window.ATW_ENTRENA.html(...a) : '<p class="muted">Cargando…</p>'); },
+    mount: (...a) => { montarComo(); return window.ATW_ENTRENA && window.ATW_ENTRENA.mount(...a); }
   };
 
   // ---------- Practica tu pronunciación (M4): vive en pronunciacion.js ----------
   V.pronuncia = {
-    html: (id) => (window.ATW_PRON ? window.ATW_PRON.html(id) : '<p class="muted">Cargando…</p>'),
-    mount: (id) => window.ATW_PRON && window.ATW_PRON.mount(id)
+    html: async (id) => { aplicarComo(); return (await comoBar()) + (window.ATW_PRON ? window.ATW_PRON.html(id) : '<p class="muted">Cargando…</p>'); },
+    mount: (id) => { montarComo(); return window.ATW_PRON && window.ATW_PRON.mount(id); }
   };
 
   V.coaches = {
