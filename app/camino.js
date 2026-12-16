@@ -39,6 +39,8 @@
   const M1 = (p) => AW + 'd4a20ab8-90e2-427a-814b-bd9c6c045091/posts/' + p;
   const M2 = (p) => AW + '686e786a-3975-437e-98a7-b60a7f115798/posts/' + p;
   const M3 = (p) => AW + '3aa37c22-88dd-460b-bbc6-bb5a22c0e9eb/posts/' + p;
+  // Módulo 4 (dic 2026): cada clase abre la primera lección de su sección en la academia.
+  const M4 = (m, l) => 'https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/' + m + '/lessons/' + l;
   const ONB = {
     LAB: (p) => 'https://academy.breakingbarriers.site/courses/products/cfc2ef98-b6eb-4b49-a29c-1907b6682342/categories/0fd14824-786f-4dbe-b2d2-bb2c1824de22/posts/' + p,
     '1:1': (p) => 'https://academy.breakingbarriers.site/courses/products/600ef15e-1eaf-472a-82f9-f1f9c3138273/categories/1c10e04a-271d-428a-89c0-fe3b8cc1eac1/posts/' + p
@@ -48,16 +50,6 @@
     '1:1': { curso: ONB['1:1']('e096e38e-8550-4c9b-a8b4-ce33e1be5e6c'), metodo: ONB['1:1']('cf00b0b4-6117-460e-8783-212393c40bf3') }
   };
 
-
-  // Phonetastic (pedido de Flor, 21/11): el curso de fonética de la academia, para profundizar el Módulo 4.
-  const PHC = (c) => 'https://academy.breakingbarriers.site/courses/products/d4351307-951a-4fa1-b31e-7049248ee740/categories/' + c;
-  const PH = {
-    ipa: { t: 'Welcome to Phonetastic · IPA', u: PHC('c57e857d-069e-41c2-94d8-87a956c00dbd'), d: 'el alfabeto fonético para leer cómo suena cada palabra' },
-    vow: { t: 'Vowel Sounds', u: PHC('22192cb2-561e-41ac-8844-e5395d7ad911'), d: 'las vocales largas y cortas, una por una' },
-    suf: { t: 'Suffixes', u: PHC('f019efac-0dcf-4891-bfdb-ea7ca158ad4b'), d: '-ED, -AL, -TION/-SION, -OUS, -TURE: cómo suenan y dónde va la fuerza' },
-    con: { t: 'Consonants', u: PHC('f683ca66-866c-4764-9ff0-e0f4f2d981a7'), d: 'cómo se producen: lugar y modo de articulación' }
-  };
-  const ph = (...k) => ({ cb: k.map((x) => PH[x]), cbNombre: 'Phonetastic', cbIntro: 'Para profundizar: si quieres trabajar los sonidos uno por uno, aquí tienes las lecciones de Phonetastic que tratan este tema.' });
 
   // Clarity Bank (pedido de Flor, 20/11): material de consulta para profundizar la gramática de cada clase.
   // Cada clase lleva  cb: [...]  con las lecciones del Clarity Bank que tratan el mismo tema.
@@ -176,16 +168,28 @@
       ] }
     ] },
     { n: 4, titulo: 'Understand & Be Understood', logro: 'Entiendes más en reuniones y te entienden a la primera.', semanas: [
-      { s: [13], titulo: 'Tu oído', tareas: [
-        T('13.1', 'M4 · How English Really Sounds', 'clase', 'Módulo 4', Object.assign({ ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }, ph('ipa', 'vow'))),
-        T('13.2', 'M4 · Train Your Ear in Meetings', 'clase', 'Módulo 4', Object.assign({ ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }, ph('vow', 'con')))
+      { s: [13], titulo: 'Los sonidos: las vocales', tareas: [
+        T('m4c1', 'M4 · Clase 1 · Bienvenida y el alfabeto fonético', 'clase', 'Módulo 4', { link: M4('75f22103-eac4-4967-b4ca-141d000cdf1d', '54a6cda1-3653-4cfb-93c6-3b6d166c77ce') }),
+        T('m4c2', 'M4 · Clase 2 · Las vocales', 'clase', 'Módulo 4', { link: M4('51c56e66-f03a-4704-bd9b-9f91be61c8c4', 'd48d872f-9a9c-4538-a675-6e403860b91e') }),
+        T('m4c2p', 'Practica las vocales en la app: test de oído, pares y la frase trampa', 'practica', 'Pronunciación', { ir: '#pronuncia' })
       ] },
-      { s: [14], titulo: 'Que te entiendan a la primera', tareas: [
-        T('14.1', 'M4 · Pronunciation for Intelligibility · Parte 1', 'clase', 'Módulo 4', Object.assign({ ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }, ph('suf', 'con', 'vow'))),
-        T('14.2', 'M4 · Pronunciation for Intelligibility · Parte 2', 'clase', 'Módulo 4', Object.assign({ ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }, ph('suf', 'ipa')))
+      { s: [14], titulo: 'Los sonidos: las consonantes', tareas: [
+        T('m4c3', 'M4 · Clase 3 · Las consonantes', 'clase', 'Módulo 4', { link: M4('aa21118c-0d65-4676-afce-0ae079b57894', '649532aa-88a3-4c82-9c81-1966a9bc6857') }),
+        T('m4c3p', 'Practica las consonantes en la app: ¿vibra o no vibra? y los sonidos uno por uno', 'practica', 'Pronunciación', { ir: '#pronuncia/vibra' })
       ] },
-      { s: [15, 16], titulo: 'Llevarlo a tus reuniones', tareas: [
-        T('14.3', 'M4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', Object.assign({ ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }, ph('vow', 'con'))),
+      { s: [15], titulo: 'La palabra', tareas: [
+        T('m4c4', 'M4 · Clase 4 · La palabra: la -ED y la -S', 'clase', 'Módulo 4', { link: M4('88d39d66-7908-4968-b944-1a72f01aede6', 'de9c60a9-cfd4-49d9-bf55-836fb8dbb68a') }),
+        T('m4c4p', 'Practica la -ED en la app (y la -S)', 'practica', 'Pronunciación', { ir: '#pronuncia/ed' }),
+        T('m4c5', 'M4 · Clase 5 · Los sufijos', 'clase', 'Módulo 4', { link: M4('9487b1b1-e41b-477f-a1d0-c0ec705ee056', 'dee5e3f7-4d6f-4679-8fc5-e30e501a84de') }),
+        T('m4c5p', 'Practica los sufijos en la app', 'practica', 'Pronunciación', { ir: '#pronuncia/sufijos' })
+      ] },
+      { s: [16], titulo: 'Llevarlo a tus reuniones', tareas: [
+        T('m4c6', 'M4 · Clase 6 · Letras mudas y sílaba fuerte', 'clase', 'Módulo 4', { pronto: true }),
+        T('13.1', 'M4 · How English Really Sounds', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }),
+        T('13.2', 'M4 · Train Your Ear in Meetings', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }),
+        T('14.1', 'M4 · Pronunciation for Intelligibility · Parte 1', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
+        T('14.2', 'M4 · Pronunciation for Intelligibility · Parte 2', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
+        T('14.3', 'M4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', { ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }),
         T('16.3', 'Escuchar una reunión real y anotar lo que no entendiste', 'practica', 'Tu trabajo'),
         T('16.4', 'Shadowing con frases de tu trabajo y la prueba del dictado', 'practica', 'Coaches', { coaches: true }),
         T('cierre4', 'Cierre del Módulo 4: tus wins y lo que aprendiste', 'cierre', 'Comunidad', { comunidad: true, nota: 'Ya terminaste las clases del Módulo 4. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.' })

@@ -7,6 +7,9 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const LS = 'atw-pron-v1';
+  // La teoría de cada grupo en la academia (Módulo 4 de AT WORK, dic 2026).
+  const M4L = (m, l) => 'https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/' + m + '/lessons/' + l;
+  const CLASE_M4 = { Vocales: M4L('51c56e66-f03a-4704-bd9b-9f91be61c8c4', 'd48d872f-9a9c-4538-a675-6e403860b91e'), Consonantes: M4L('aa21118c-0d65-4676-afce-0ae079b57894', '649532aa-88a3-4c82-9c81-1966a9bc6857') };
   const guardado = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
   const guardar = (o) => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(guardado(), o))); } catch (e) {} };
 
@@ -161,7 +164,7 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
   function sonido(s) {
     const pares = s.pares.length ? s.pares : [];
     const lista = [...new Set(pares.flat().concat(s.palabras))];
-    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Todos los sonidos</a></p><span class="eyebrow">${esc(s.grupo)} · Módulo 4</span><h1><span class="ipa big">${esc(s.ipa)}</span> ${esc(s.nombre)}</h1></div></div>
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Todos los sonidos</a>${CLASE_M4[s.grupo] ? ` · <a class="linkbtn small" href="${CLASE_M4[s.grupo]}" target="_blank" rel="noopener">Ver la clase: ${esc(s.grupo)} ↗</a>` : ''}</p><span class="eyebrow">${esc(s.grupo)} · Módulo 4</span><h1><span class="ipa big">${esc(s.ipa)}</span> ${esc(s.nombre)}</h1></div></div>
 <section class="card"><span class="eyebrow">1 · Cómo se hace</span><p>${esc(s.como)}</p><p class="small muted">Ejemplo: ${pill(s.ej)}</p></section>
 ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que cambian el mensaje</span><div class="pares">${pares.map(([a, b]) => `<div class="par">${pill(a)}<span class="muted">·</span>${pill(b)}</div>`).join('')}</div></section>
 <section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voz americana.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
