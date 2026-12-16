@@ -291,7 +291,7 @@
         ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
         ['Entendí cómo se usa la app de AT WORK y todas sus secciones', [['Ir a Mi camino', '#camino']]],
         ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
-        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1yUzdLNGqW4AhyuX1Sj69yk-pOCO3NqRv/view'], ['Abrir mi carpeta', 'carpeta']]],
+        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1sI7Ha_WP43pSZLkWeXOu8Deqce4sdoX6/view'], ['Abrir mi carpeta', 'carpeta']]],
         ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3')], ['Abrir mi carpeta', 'carpeta']]],
         ['Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)', [['Abrir mi carpeta', 'carpeta']]],
         'Reservé 2 o 3 bloques de 30 minutos por semana en mi calendario',
