@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta para Sury · AT WORK</title>
+<meta name="description" content="Mi propuesta para ti: AT WORK, 5 meses para mostrar en inglés a la profesional que ya eres.">
+<meta name="theme-color" content="#3F1E0D">
+<meta property="og:title" content="Propuesta para Sury · AT WORK">
+<meta property="og:description" content="Mi propuesta para ti: cómo trabajamos, el plan, casos reales y tu inversión.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://florenciapersico-ctrl.github.io/brakingbarriersatwork/at-work/img/og-at-work.png">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/webp" href="../img/tilde.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg: #F3ECE1; --paper: #FFFDF9; --ink: #3F1E0D; --soft: #6B4A38;
+    --brand: #C68C6C; --brand-dk: #A3623F; --brand-lt: #F6E7DC; --line: #E8DCCB;
+    --ok: #4E7A52; --no: #A3463A;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  .doc { max-width: 760px; margin: 32px auto 120px; background: var(--paper); border-radius: 22px; box-shadow: 0 18px 50px rgba(63,30,13,.08); padding: 56px 64px; }
+  @media (max-width: 720px) { .doc { margin: 0 0 90px; border-radius: 0; padding: 36px 22px; box-shadow: none; } body { font-size: 16px; } }
+
+  .meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--soft); border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 34px; }
+  .meta img { width: 132px; background: var(--ink); padding: 7px 12px; border-radius: 12px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-dk); }
+  h1, h2, h3 { font-family: "Crimson Pro", Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(38px, 6vw, 54px); margin: 10px 0 18px; }
+  h1 em, h2 em { font-style: italic; color: var(--brand-dk); }
+  h2 { font-size: clamp(28px, 4.2vw, 36px); margin: 8px 0 16px; }
+  h3 { font-size: 22px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; }
+  .firma { font-family: "Crimson Pro", serif; font-style: italic; font-size: 22px; color: var(--brand-dk); }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  section.first { border-top: 0; padding-top: 0; }
+  .num { font-size: 12px; font-weight: 700; color: var(--brand); letter-spacing: .12em; }
+  ul.clean { list-style: none; padding: 0; margin: 0; }
+  ul.clean li { padding: 9px 0 9px 30px; position: relative; border-bottom: 1px dashed var(--line); }
+  ul.clean li:last-child { border-bottom: 0; }
+  ul.clean li::before { content: "→"; position: absolute; left: 0; color: var(--brand-dk); font-weight: 700; }
+  ul.si li::before { content: "✓"; color: var(--ok); }
+  ul.no li::before { content: "✕"; color: var(--no); }
+
+  .box { background: var(--brand-lt); border-radius: 16px; padding: 22px 24px; margin: 18px 0; }
+  .box.dark { background: var(--ink); color: #FBF2E8; }
+  .box.dark em { color: #EBC1A6; }
+  .fork { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .fork div { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .fork div:last-child { background: var(--ink); color: #FBF2E8; border-color: var(--ink); }
+  .fork b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; opacity: .75; }
+  @media (max-width: 560px) { .fork { grid-template-columns: 1fr; } }
+
+  table.old { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 10px; }
+  table.old td { padding: 11px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  table.old td:first-child { font-weight: 600; width: 34%; }
+  @media (max-width: 560px) { table.old td { display: block; width: 100% !important; padding: 2px 0; border: 0; } table.old tr { display: block; padding: 10px 0; border-top: 1px solid var(--line); } }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0; counter-reset: s; }
+  .steps div { background: var(--brand-lt); border-radius: 14px; padding: 14px; font-size: 14px; line-height: 1.45; }
+  .steps b { display: block; font-family: "Crimson Pro", serif; font-size: 20px; margin-bottom: 4px; }
+  .steps b::before { counter-increment: s; content: "0" counter(s) " "; color: var(--brand-dk); font-family: Inter, sans-serif; font-size: 12px; vertical-align: 3px; }
+  @media (max-width: 620px) { .steps { grid-template-columns: 1fr 1fr; } }
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .layers div { border: 1px solid var(--line); border-radius: 14px; padding: 14px; font-size: 14px; }
+  .layers b { color: var(--brand-dk); letter-spacing: .08em; font-size: 12px; }
+  @media (max-width: 620px) { .layers { grid-template-columns: 1fr; } }
+
+  .fase { display: grid; grid-template-columns: 46px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .fase:first-of-type { border-top: 0; }
+  .fase .n { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #FBF2E8; display: grid; place-items: center; font-family: "Crimson Pro", serif; font-size: 22px; font-weight: 600; }
+  .fase small { color: var(--brand-dk); font-weight: 600; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .fase .sale { font-size: 15px; color: var(--soft); margin: 0; }
+
+  .quote { font-family: "Crimson Pro", serif; font-style: italic; font-size: 22px; line-height: 1.35; margin: 0 0 6px; }
+  .who { font-size: 13px; color: var(--soft); }
+  .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .cases > div { border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .cases .quote { font-size: 19px; }
+  @media (max-width: 620px) { .cases { grid-template-columns: 1fr; } }
+  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 2px 14px; margin-top: 16px; }
+  .shots img { height: 250px; max-width: 86vw; object-fit: cover; object-position: top; width: auto; border-radius: 14px; scroll-snap-align: start; box-shadow: 0 6px 18px rgba(63,30,13,.12); flex: none; }
+
+  .video { position: relative; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; background: #000; margin: 16px 0 6px; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .promo { background: var(--ink); color: #FBF2E8; border-radius: 16px; padding: 20px 22px; margin: 18px 0; }
+  .promo strong { color: #EBC1A6; }
+  .count { display: flex; gap: 8px; margin-top: 12px; }
+  .count span { background: rgba(255,255,255,.1); border-radius: 10px; padding: 6px 10px; font-size: 13px; text-align: center; min-width: 64px; }
+  .count b { display: block; font-size: 22px; font-family: "Crimson Pro", serif; }
+  .incl { columns: 2; column-gap: 24px; font-size: 15px; margin: 12px 0 22px; padding-left: 18px; }
+  .incl li { break-inside: avoid; margin-bottom: 6px; }
+  @media (max-width: 560px) { .incl { columns: 1; } }
+  .prices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 560px) { .prices { grid-template-columns: 1fr; } }
+  .price { position: relative; display: block; text-decoration: none; color: var(--ink); border: 2px solid var(--line); border-radius: 18px; padding: 22px; background: #fff; transition: border-color .2s, transform .2s; }
+  .price:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .price.best { border-color: var(--brand); }
+  .price .lbl { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 600; }
+  .price .amt { font-family: "Crimson Pro", serif; font-size: 44px; font-weight: 600; line-height: 1; margin: 8px 0; }
+  .price .amt small { font-size: 18px; font-weight: 400; }
+  .price p { font-size: 14px; color: var(--soft); margin: 0 0 16px; }
+  .price .go { display: block; text-align: center; background: var(--ink); color: #FBF2E8; border-radius: 999px; padding: 12px; font-weight: 600; font-size: 15px; }
+  .price.best .go { background: var(--brand-dk); }
+  .flag { position: absolute; top: -12px; right: 16px; background: var(--ok); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .note { font-size: 14px; color: var(--soft); margin-top: 14px; }
+  a.inline { color: var(--brand-dk); font-weight: 600; }
+
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-right: 28px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: -2px; font-size: 22px; color: var(--brand-dk); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--soft); font-size: 15.5px; }
+
+  .cta { text-align: center; }
+  .btn { display: inline-block; background: var(--brand-dk); color: #fff; text-decoration: none; border-radius: 999px; padding: 15px 26px; font-weight: 600; margin: 6px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+  ol.next { text-align: left; max-width: 520px; margin: 22px auto 0; padding-left: 20px; font-size: 15px; }
+  ol.next li { margin-bottom: 8px; }
+
+  .sticky { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); background: var(--ink); color: #FBF2E8; text-decoration: none; border-radius: 999px; padding: 13px 22px; font-weight: 600; font-size: 15px; box-shadow: 0 10px 30px rgba(63,30,13,.3); transition: opacity .25s; z-index: 10; white-space: nowrap; }
+  .sticky.off { opacity: 0; pointer-events: none; }
+  footer { text-align: center; font-size: 13px; color: var(--soft); margin-top: 30px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main class="doc">
+
+  <div class="meta">
+    <img src="../img/logo.webp" alt="Breaking Barriers at Work" onerror="this.replaceWith(document.createTextNode('Breaking Barriers at Work'))">
+    <span>Propuesta personal · AT WORK</span>
+  </div>
+
+  <!-- 1. Titular · 2. Contexto -->
+  <section class="first">
+    <span class="tag">Propuesta para Sury</span>
+    <h1>Muestra en inglés a la profesional que <em>ya eres</em>.</h1>
+    <p class="lead">Hola, Sury. Por lo que me contaste, ya tengo claro el momento en el que estás. Esta es mi propuesta: cómo trabajaríamos juntas, el plan de los 5 meses, casos reales de mis alumnas y tu inversión. Léela con calma y con intención; al final tienes todo para decidir.</p>
+    <p class="firma">— Flor</p>
+    <div class="box"><strong>Importante:</strong> el precio de inscripción de diciembre (USD 250 por mes) es válido <strong>hasta el viernes 18 de diciembre</strong>. Desde el sábado 19 pasa a USD 300 por mes. <a class="inline" href="#inversion">Ver tu inversión ↓</a></div>
+  </section>
+
+  <!-- 3. Identidad aspiracional -->
+  <section>
+    <span class="num">01 · TU MOMENTO</span>
+    <h2>¿Seguir siendo la que <em>se queda callada</em>, o la que se escucha?</h2>
+    <p>Entiendes toda la reunión. Sabes exactamente qué aportar. Y cuando te toca, sale una versión más chica de ti, o no sale nada. Después repasas lo que tendrías que haber dicho.</p>
+    <div class="fork">
+      <div><b>Hoy</b>Escribes el speech y lo lees. La pregunta inesperada te desarma. Dejas que hable la colega que «habla mejor inglés».</div>
+      <div><b>En 5 meses</b>Participas, das tu opinión y presentas tu parte tú misma. Respondes, reformulas si hace falta y sigues.</div>
+    </div>
+  </section>
+
+  <!-- 4. Historia -->
+  <section>
+    <span class="num">02 · POR QUÉ SÉ LO QUE TE PASA</span>
+    <h2>Yo también lo viví.</h2>
+    <p>Aprendí inglés de chica y me convertí en «la que sabe inglés». Y a los veintiún años, viviendo en Londres, no me animé a ir a una entrevista para trabajar de camarera: sentía que no iba a entender. Tenía el conocimiento, pero nunca lo había entrenado para aparecer bajo presión.</p>
+    <p>No era solo el inglés: era mi relación con el inglés. Hoy soy traductora pública y English coach con más de 18 años de experiencia, y acompaño a profesionales de finanzas, RR. HH., IT, operaciones y tecnología en Latinoamérica, España y Estados Unidos. Por eso no enseño inglés: <strong>intervengo tu comunicación</strong>.</p>
+  </section>
+
+  <!-- 5. Objetivo · 6. Problema -->
+  <section>
+    <span class="num">03 · EL OBJETIVO</span>
+    <h2>Que te desenvuelvas en inglés como la profesional que ya eres, <em>sin volver a empezar de cero</em> con otro curso.</h2>
+    <p>Lo que ya probaste no fue tiempo perdido: construyó tu base. Pero ninguna de esas opciones entrenaba lo que hoy te frena.</p>
+    <table class="old">
+      <tr><td>Academia por niveles</td><td>Sigue el índice de un libro, no tu reunión del jueves. Sabes la regla, pero en vivo no aparece.</td></tr>
+      <tr><td>Business English</td><td>Frases memorizadas que se caen apenas la conversación se sale del guion.</td></tr>
+      <tr><td>Profe particular</td><td>Se trabaja lo que surge ese día. Sin un sistema detrás, los mismos errores vuelven cada semana.</td></tr>
+      <tr><td>Apps, series y podcasts</td><td>Te exponen al idioma, pero no te hacen producir bajo presión, que es justo donde te trabas.</td></tr>
+    </table>
+    <div class="box dark" style="margin-top:22px"><p style="margin:0">El problema no es que te falte inglés. Es que nunca entrenaste cómo usar el que ya tienes cuando sube la presión. Lo llamo <em>Visibility Gap</em>: la distancia entre la profesional que eres y lo que logras proyectar en esa reunión.</p></div>
+  </section>
+
+  <!-- 7. La oportunidad -->
+  <section>
+    <span class="num">04 · LA FORMA NUEVA</span>
+    <h2>The Delivery Method™: <em>usar primero</em>, aprender después.</h2>
+    <p>No empezamos estudiando 20 frases para dar un project update. Primero me das el update como lo darías hoy, y entrenamos a partir de ahí, con tu trabajo como material.</p>
+    <div class="steps">
+      <div><b>Producir</b>Usas tu inglés en una situación real de tu semana.</div>
+      <div><b>Detectar</b>Encontramos dónde se rompió la comunicación.</div>
+      <div><b>Corregir</b>Entrenas solo eso y haces el segundo intento.</div>
+      <div><b>Aplicar</b>Lo llevas a tu reunión real esa misma semana.</div>
+    </div>
+    <p>La clave es detectar. El mismo «me quedo callada» puede venir de tres lugares distintos:</p>
+    <div class="layers">
+      <div><b>QUÉ · tu mensaje</b><br>Cinco ideas compiten y no sabes por cuál empezar.</div>
+      <div><b>CÓMO · tu inglés</b><br>La palabra o la estructura no aparece a tiempo.</div>
+      <div><b>QUIÉN · tu voz</b><br>Sabes qué decir y no lo dices: te achicas.</div>
+    </div>
+    <p style="margin-top:18px">Si quieres verlo explicado con más calma, este video es de 12 minutos:</p>
+    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/cvuYpFZoego?rel=0&amp;modestbranding=1&amp;playsinline=1" title="No era el inglés" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  </section>
+
+  <!-- 8-9. Para quién -->
+  <section>
+    <span class="num">05 · PARA QUIÉN ES</span>
+    <h2>Seamos honestas antes de seguir.</h2>
+    <h3>Es para ti si…</h3>
+    <ul class="clean si">
+      <li>Ya usas el inglés en tu trabajo (reuniones, presentaciones, mails) y entiendes casi todo, pero no logras mostrar todo lo que sabes.</li>
+      <li>Ya hiciste academia, profe o Business English y sientes que «se trata más de lo mismo».</li>
+      <li>Tienes algo en juego: un ascenso, un rol regional, una entrevista o un equipo global.</li>
+      <li>Quieres entrenar con tus situaciones reales, no con ejemplos de libro.</li>
+      <li>Estás dispuesta a probar en tus reuniones de verdad, aunque no salga perfecto.</li>
+    </ul>
+    <h3 style="margin-top:24px">No es para ti si…</h3>
+    <ul class="clean no">
+      <li>Estás empezando con el inglés desde cero.</li>
+      <li>Buscas sonar nativa o perder tu acento.</li>
+      <li>Quieres resultados sin practicar entre sesiones.</li>
+      <li>Esperas que alguien haga el proceso por ti.</li>
+    </ul>
+  </section>
+
+  <!-- 10. Plan · 11. Lo que construimos · 12. Primer resultado -->
+  <section>
+    <span class="num">06 · EL PLAN</span>
+    <h2>Tres fases, <em>cinco meses</em>.</h2>
+    <div class="fase"><div class="n">1</div><div><small>Primeras semanas</small><h3>Tu punto de partida</h3><p>Onboarding, tu Starting Point grabado y tu primer diagnóstico: qué se rompe en tu qué, tu cómo y tu quién.</p><p class="sale">Sales con: tu sistema semanal y tus coaches configurados.</p></div></div>
+    <div class="fase"><div class="n">2</div><div><small>El corazón del programa</small><h3>Entrenas lo tuyo</h3><p>Los módulos que tu diagnóstico pide (comunicar en tiempo real, pulir tu inglés, entender y que te entiendan, ocupar tu voz), cada semana con una situación real de tu trabajo.</p><p class="sale">Sales con: tu inglés disponible en tus reuniones.</p></div></div>
+    <div class="fase"><div class="n">3</div><div><small>Semana 20</small><h3>Ves cuánto avanzaste</h3><p>Grabas tu Starting Point de nuevo y lo comparas con el del inicio: ves con evidencia tu cambio.</p><p class="sale">Sales con: tu plan para seguir entrenando sola.</p></div></div>
+
+    <h3 style="margin-top:26px">Lo que vamos a construir juntas</h3>
+    <ul class="clean">
+      <li>Tu propio Delivery Method™: saber qué se rompió y cómo entrenarlo.</li>
+      <li>Participar, dar tu opinión y presentar tu parte tú misma.</li>
+      <li>Responder la pregunta inesperada, reformular y seguir.</li>
+      <li>Entender mejor el inglés real de tus reuniones y hacerte entender a la primera.</li>
+      <li>Hablar desde tu experiencia, no desde el miedo a no estar a la altura.</li>
+    </ul>
+    <div class="box"><strong>Tu primer win:</strong> desde la primera semana practicas sobre la reunión que tienes de verdad. No esperas al módulo 4 para usar lo que aprendes.</div>
+  </section>
+
+  <!-- 13. Entrega y soporte -->
+  <section>
+    <span class="num">07 · CÓMO TE ACOMPAÑO</span>
+    <h2>Lo técnico, a tu ritmo. <em>La práctica, conmigo.</em></h2>
+    <ul class="clean">
+      <li><strong>Una sesión 1:1 por semana conmigo</strong>: 60 minutos en horario fijo, sobre la situación real que traes.</li>
+      <li><strong>El lab de los sábados</strong>: una hora en vivo, en grupo chico de tu nivel.</li>
+      <li><strong>Tu Weekly Report</strong> cada lunes, con mi feedback por escrito.</li>
+      <li><strong>Tu app</strong> con los 6 módulos grabados, worksheets y playbooks aplicados al trabajo.</li>
+      <li><strong>5 coaches de práctica</strong> (Flor AI, Role Play, Narrative Flow, Color Method y Pronunciation) para entrenar entre sesiones con tu propio material. Se quedan contigo cuando termina el programa.</li>
+      <li><strong>Comunidad de alumnas</strong> en WhatsApp, de lunes a viernes.</li>
+    </ul>
+  </section>
+
+  <!-- 16. Prueba social (antes del precio, para que el valor quede claro) -->
+  <section>
+    <span class="num">08 · ELLAS YA LO ESTÁN HACIENDO</span>
+    <h2>En <em>sus</em> palabras.</h2>
+    <div class="cases">
+      <div><p class="quote">«Not perfect, but the message was delivered.»</p><p class="who"><strong>Gaby</strong> · Senior Manager de IT. Pidió ayuda de forma directa en una reunión, reformuló cuando hizo falta y hasta hizo un chiste en inglés.</p></div>
+      <div><p class="quote">«My participation wasn't the best, but it was the first one.»</p><p class="who"><strong>Brenda</strong> · Product Supply e Innovación. Su jefe le ofreció presentar su parte por ella. Le dijo que no y la presentó ella.</p></div>
+      <div><p class="quote">«I feel more comfortable and confident when I speak.»</p><p class="who"><strong>Moni</strong> · Recursos Humanos. En su primera entrevista en inglés, con Tesla, dio su punto de vista sin respuestas memorizadas.</p></div>
+      <div><p class="quote">«Ha cambiado que ya no me hago como chiquita en las reuniones.»</p><p class="who"><strong>Belem</strong> · ordenó su update de OKRs en un mapa de cuatro líneas y lo dio sin pantalla.</p></div>
+    </div>
+    <div class="shots" aria-label="Mensajes de alumnas">
+      <img src="../img/wins/virginia-lideres.webp" alt="Virginia: reunión de líderes 100% en inglés" loading="lazy">
+      <img src="../img/wins/sol-alemania.webp" alt="Sol: viaje de trabajo a Alemania" loading="lazy">
+      <img src="../img/wins/jefa.webp" alt="Alumna después de una presentación" loading="lazy">
+      <img src="../img/wins/gaby-es.webp" alt="Gaby dio su punto de vista en la reunión" loading="lazy">
+      <img src="../img/wins/alejandra.webp" alt="Alejandra explicó un proyecto a un equipo técnico" loading="lazy">
+      <img src="../img/wins/lourdes.webp" alt="Lourdes compartió sus ideas en la reunión" loading="lazy">
+    </div>
+    <p class="note">Desliza para ver más mensajes. Así llegaron al grupo, sin editar.</p>
+  </section>
+
+  <!-- 14. Inversión -->
+  <section id="inversion">
+    <span class="num">09 · TU INVERSIÓN</span>
+    <h2>AT WORK · 5 meses. <em>Tú eliges cómo pagar.</em></h2>
+    <p>No sé exactamente en qué reunión te vas a encontrar el próximo mes. Pero si quieres el método, la práctica conmigo y el acompañamiento para dejar de achicarte cuando hablas inglés, puedes trabajar conmigo durante cinco meses con estas opciones:</p>
+
+    <div class="promo" data-promo="on">
+      <div>Precio de inscripción de diciembre: <strong>USD 250 por mes</strong> durante los 5 meses, si te inscribes hasta el <strong>viernes 18 de diciembre</strong>. Desde el sábado 19, pasa a USD 300 por mes.</div>
+      <div class="count" data-count><span><b data-d>–</b>días</span><span><b data-h>–</b>horas</span><span><b data-m>–</b>min</span></div>
+    </div>
+
+    <h3>Todo lo que incluye</h3>
+    <ul class="incl">
+      <li>Una sesión 1:1 por semana conmigo</li>
+      <li>El lab de los sábados</li>
+      <li>Los 6 módulos grabados, en tu app</li>
+      <li>5 coaches de práctica</li>
+      <li>Weekly Report con mi feedback</li>
+      <li>Tu Starting Point, inicio y semana 20</li>
+      <li>Comunidad de alumnas</li>
+      <li>Tus coaches se quedan contigo</li>
+    </ul>
+
+    <div class="prices">
+      <a class="price best" data-promo="on" href="https://buy.stripe.com/5kQ7sMec97gB4Rj8ki8k81l" target="_blank" rel="noopener noreferrer" data-pay>
+        <span class="lbl">5 cuotas · hasta el 18/12</span>
+        <div class="amt">USD 250 <small>/mes</small></div>
+        <p>Cinco pagos mensuales con tarjeta. Total USD 1.250. Desde el 19/12: USD 300/mes.</p>
+        <span class="go">Reservar mi lugar →</span>
+      </a>
+      <a class="price" data-promo="off" hidden href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">
+        <span class="lbl">5 cuotas</span>
+        <div class="amt">USD 300 <small>/mes</small></div>
+        <p>Cinco pagos mensuales con tarjeta. Total USD 1.500.</p>
+        <span class="go">Escríbeme «cuotas» y te mando el link →</span>
+      </a>
+      <a class="price" href="https://buy.stripe.com/fZu14o9VT1Wh6Zrasq8k80Z" target="_blank" rel="noopener noreferrer" data-pay>
+        <span class="flag" data-ahorro>Ahorras USD 139</span>
+        <span class="lbl">Pago único</span>
+        <div class="amt">USD 1.111</div>
+        <p>Un solo pago con tarjeta por los cinco meses completos.</p>
+        <span class="go">Reservar mi lugar →</span>
+      </a>
+    </div>
+    <p class="note">Sé que no es poco dinero. Si quieres trabajar conmigo pero el cálculo está ajustado, o necesitas otra forma de pago, escríbeme <a class="inline" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">«estoy lista»</a> y vemos qué podemos hacer funcionar para ti. ¿Lo paga tu empresa? Emito factura.</p>
+  </section>
+
+  <!-- 15. FAQ -->
+  <section>
+    <span class="num">10 · ANTES DE DECIDIR</span>
+    <h2>Lo que suelen preguntarme.</h2>
+    <details><summary>Ya probé academias, profes y apps. ¿Por qué esto sería distinto?</summary><p>Porque no te propongo más de lo mismo. Primero detectamos dónde se rompe tu comunicación (en el qué, en el cómo o en el quién) y entrenamos solo eso, con tus situaciones reales de trabajo.</p></details>
+    <details><summary>¿Cuánto tiempo necesito por semana?</summary><p>Tu sesión 1:1 de una hora, el lab de los sábados cuando puedas y dos o tres bloques cortos de práctica, de unos 30 minutos, con tus coaches y tu propio material.</p></details>
+    <details><summary>¿Y si un día no puedo ir?</summary><p>La sesión 1:1 se reprograma avisando con 24 horas. Si un sábado no puedes ir al lab, recibes la guía para hacer la práctica igual.</p></details>
+    <details><summary>¿Qué nivel necesito?</summary><p>Que ya uses el inglés en tu trabajo y entiendas casi todo. AT WORK no es para empezar de cero: es para que el inglés que ya tienes aparezca cuando lo necesitas.</p></details>
+    <details><summary>¿Me sirve para una entrevista o un ascenso?</summary><p>Sí. Entrenamos con la situación que tengas en juego: entrevistas, presentaciones, reuniones con tu jefe o con equipos globales.</p></details>
+    <details><summary>¿Voy a dejar de cometer errores?</summary><p>No te lo prometo, y desconfía de quien sí. Vas a tener errores que ya no te frenan. El objetivo es que te entiendan y que te escuchen, no hablar perfecto.</p></details>
+    <details><summary>¿Qué pasa cuando termina el programa?</summary><p>Te quedas con tu sistema de entrenamiento y tus 5 coaches, para seguir practicando sola con tu material.</p></details>
+  </section>
+
+  <!-- 17. CTA -->
+  <section class="cta">
+    <span class="num">11 · TU PRÓXIMO PASO</span>
+    <h2>Si sientes que esto es para ti, <em>reserva tu lugar</em>.</h2>
+    <p>El precio de USD 250 por mes vale hasta el viernes 18 de diciembre.</p>
+    <a class="btn" href="#inversion">Elegir cómo pagar</a>
+    <a class="btn ghost" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">Escribirme «estoy lista»</a>
+    <ol class="next">
+      <li>Eliges cómo pagar. El primer pago reserva tu lugar.</li>
+      <li>Te escribo para darte la bienvenida y el acceso a tu app.</li>
+      <li>Haces el onboarding a tu ritmo y grabas tu Starting Point.</li>
+      <li>Elegimos juntas tu horario fijo para la sesión 1:1.</li>
+    </ol>
+    <p class="firma" style="margin-top:26px">Ya es hora de que la sala te conozca, Sury.</p>
+  </section>
+
+  <footer>Breaking Barriers at Work · Flor Pérsico · <a href="../terminos/">Términos y condiciones</a></footer>
+</main>
+
+<a class="sticky" href="#inversion" data-sticky>Ver mi inversión</a>
+
+<script>
+(function () {
+  var FIN = Date.parse('2026-12-19T02:59:59Z'); // viernes 18/12, 23:59 hora de Argentina
+  function tick() {
+    var left = FIN - Date.now(), promo = left > 0;
+    document.querySelectorAll('[data-promo]').forEach(function (el) {
+      el.hidden = (el.getAttribute('data-promo') === 'on') !== promo;
+    });
+    var ah = document.querySelector('[data-ahorro]');
+    if (ah) ah.textContent = promo ? 'Ahorras USD 139' : 'Ahorras USD 389';
+    if (promo) {
+      var m = Math.floor(left / 60000);
+      document.querySelector('[data-d]').textContent = Math.floor(m / 1440);
+      document.querySelector('[data-h]').textContent = Math.floor(m / 60) % 24;
+      document.querySelector('[data-m]').textContent = m % 60;
+    }
+  }
+  tick(); setInterval(tick, 30000);
+
+  var sticky = document.querySelector('[data-sticky]');
+  var inv = document.getElementById('inversion');
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      sticky.classList.toggle('off', e[0].isIntersecting || e[0].boundingClientRect.top < 0);
+    }).observe(inv);
+  }
+  document.querySelectorAll('[data-pay]').forEach(function (a) {
+    a.addEventListener('click', function () { if (typeof window.fbq === 'function') window.fbq('track', 'InitiateCheckout'); });
+  });
+})();
+</script>
+</body>
+</html>
