@@ -67,16 +67,28 @@ Semana 12 · Preguntar y reportar:
 - Cierre del Módulo 3: tus wins y lo que aprendiste [cierre · Comunidad]
 
 ### Mes 4 · Understand & Be Understood — al final del mes: Entiendes más en reuniones y te entienden a la primera.
-Semana 13 · Tu oído:
+Semana 13 · Los sonidos: las vocales:
+- M4 · Clase 1 · Bienvenida y el alfabeto fonético [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/75f22103-eac4-4967-b4ca-141d000cdf1d/lessons/54a6cda1-3653-4cfb-93c6-3b6d166c77ce
+- M4 · Clase 2 · Las vocales [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/51c56e66-f03a-4704-bd9b-9f91be61c8c4/lessons/d48d872f-9a9c-4538-a675-6e403860b91e
+- Practica las vocales en la app: test de oído, pares y la frase trampa [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia
+Semana 14 · Los sonidos: las consonantes:
+- M4 · Clase 3 · Las consonantes [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/aa21118c-0d65-4676-afce-0ae079b57894/lessons/649532aa-88a3-4c82-9c81-1966a9bc6857
+- Practica las consonantes en la app: ¿vibra o no vibra? y los sonidos uno por uno [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/vibra
+Semana 15 · La palabra:
+- M4 · Clase 4 · La palabra: la -ED y la -S [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/88d39d66-7908-4968-b944-1a72f01aede6/lessons/de9c60a9-cfd4-49d9-bf55-836fb8dbb68a
+- Practica la -ED en la app (y la -S) [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/ed
+- M4 · Clase 5 · Los sufijos [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/9487b1b1-e41b-477f-a1d0-c0ec705ee056/lessons/dee5e3f7-4d6f-4679-8fc5-e30e501a84de
+- Practica los sufijos en la app [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/sufijos
+Semana 16 · Llevarlo a tus reuniones:
+- M4 · Clase 6 · Letras mudas y sílaba fuerte [clase · Módulo 4] PRONTO
 - M4 · How English Really Sounds [clase · Módulo 4] PRONTO
 - M4 · Train Your Ear in Meetings [clase · Módulo 4] PRONTO
-Semana 14 · Que te entiendan a la primera:
 - M4 · Pronunciation for Intelligibility · Parte 1 [clase · Módulo 4] PRONTO
 - M4 · Pronunciation for Intelligibility · Parte 2 [clase · Módulo 4] PRONTO
-Semana 15 y 16 · Llevarlo a tus reuniones:
+- M4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta [clase playbook · Módulo 4] PRONTO
 - Escuchar una reunión real y anotar lo que no entendiste [practica · Tu trabajo]
 - Shadowing con frases de tu trabajo y la prueba del dictado [practica · Coaches]
-- Cierre del Módulo 4: tus wins y lo que aprendiste [cierre · Comunidad]
+- Cierre del Módulo 4: tus wins y lo que aprendiste [cierre · Comunidad] (Ya terminaste las clases del Módulo 4. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 ### Mes 5 · Own Your Voice — al final del mes: Hablas aunque no sea perfecto y tienes la evidencia de cuánto avanzaste.
 Semana 17 · El QUIÉN:
@@ -143,7 +155,7 @@ Formato LAB: 01 · My wins from last week (¿Qué avances quiero reconocer y cel
 Formato 1:1: 01 · My wins from last week (¿Qué avances quiero reconocer y celebrar de la semana pasada?) · 02 · Where I am in AT WORK (¿En qué módulo y clase estoy actualmente? ¿Cómo me está resultando?) · 03 · My focus this week (¿Qué me comprometo a completar y entrenar esta semana?) · 04 · My training schedule · Training 1 (Reserva momentos concretos. Día / hora · Qué voy a entrenar · Material o situación real.) · 04 · My training schedule · Training 2 (Día / hora · Qué voy a entrenar · Material o situación real.) · 05 · Real situation I want to practice (¿Qué situación real de mi trabajo quiero practicar esta semana? La trabajamos en mi sesión 1:1.) · 06 · What I need from Flor (¿Hay algo que me esté frenando? ¿Necesito ayuda, feedback o claridad sobre algo?)
 
 ## Coaches para practicar (se instalan en su propio Claude desde "Mis coaches" de la app; adentro de la app solo está Flor AI)
-Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation: la pronunciación se trabaja con Flor y en el Módulo 4 (pronto).
+Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation para descargar: la pronunciación se trabaja con Flor, con las clases publicadas del Módulo 4 y con la práctica de la solapa [Pronunciación](#pronuncia) de la app (ahí practica la -ED en #pronuncia/ed, las consonantes en #pronuncia/vibra y los sufijos en #pronuncia/sufijos).
 
 ## Secciones de la app de la alumna: Mi semana (su foco, su semana del camino, tareas, constancia del weekly), Mi camino, Flor AI (este chat), Pedir feedback (le manda a Flor texto, audio, video o archivo; Flor responde ahí mismo y se guarda en su carpeta de Drive), Weekly report, Mis coaches, Mi proceso (objetivo, Acuerdo de Trabajo, documentos), Mi progreso, Empieza acá (onboarding de su formato).
 Recesos fijos: del 21 de diciembre al 6 de enero y del 20 al 31 de julio.

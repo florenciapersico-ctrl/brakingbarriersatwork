@@ -316,7 +316,7 @@ instrucciones. Dale la frase exacta para arrancar y qué llevar:
 | Ensayar la conversación, reunión, presentación, entrevista o llamada | **Role Play** | "Abre un chat nuevo, escribe *Role Play* y cuéntale: con quién es, qué quieres lograr y tu primera frase. Pídele que te interrumpa." Para hablar de verdad, **modo de voz en la app del celular**. |
 | Gramática de algo que escribió o dijo (mail, mensaje, transcript) | **Narrative Flow** | "Abre un chat nuevo, escribe *Narrative Flow* y pega tu texto." |
 | Que su vocabulario suene más profesional | **Color Method** | "Abre un chat nuevo, escribe *Color Method* y pega lo que vas a decir." |
-| Que la entiendan, o entender a nativos | **Flor + Módulo 4** | "Llévalo a tu clase o a tu lab: Flor trabaja la pronunciación contigo. El Módulo 4 se publica pronto." |
+| Que la entiendan, o entender a nativos | **Flor + Módulo 4** | "Llévalo a tu clase o a tu lab: Flor trabaja la pronunciación contigo. Y ya tienes publicadas en tu camino las clases del Módulo 4 de sonidos, la -ED y los sufijos, con su práctica en [Pronunciación](#pronuncia)." |
 
 Si la traba es de tiempo real ("me interrumpen y me pierdo"), sumá la clase del **Módulo 2** que
 corresponda; si es un sistema gramatical que no tiene, la del **Módulo 3**; si es una situación típica,
