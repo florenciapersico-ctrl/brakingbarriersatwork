@@ -2366,23 +2366,35 @@ ${contenidoApp(hoyI, lun)}
     const [lat, cAyer] = await Promise.all([DB.latidos ? DB.latidos() : null, DB.clasesDe ? DB.clasesDe(ayI) : []]);
     const hh = (iso) => new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
     const nom = (t) => esc(String(t || '').split(' ')[0]);
-    const exento = (x) => /vacaciones|no vino|no mandar/i.test(x.estado || '');
+    // Sin resumen a propósito (18/12): vacaciones, «No vino», llamadas con quien no es alumna, o clases que se sacaron del Calendar.
+    const exento = (x) => /vacaciones|no vino|no mandar|no es alumna|no lleva resumen|ya no figura en tu calendar/i.test(x.estado || '');
     const rojos = [], amarillos = [], paraVos = [];
     // Los resúmenes quedan como borrador y los manda Flor (24/11): si ya está el borrador, no es una falla, le toca a ella.
-    const borrador = (x) => /BORRADOR/i.test(x.estado || '');
+    // Desde el 25/11 se revisan en la app: «Resumen listo para revisar… (Bandeja › Resúmenes)» también es «le toca a ella» (18/12).
+    const borrador = (x) => /BORRADOR|listo para revisar/i.test(x.estado || '');
+    const nota = (x) => { const m = String(x.estado || '').match(/Ojo:.*$/s); return m ? ' · ' + esc(m[0]) : ''; };
     const det = (x) => (x.estado ? ' ' + esc(x.estado) : '');
     // Clases de hoy que ya terminaron hace más de 90 minutos y no tienen el resumen enviado
     (hoyD || []).filter((x) => x.tipo === 'clase' && x.inicio && !x.enviado_en && !exento(x) && Date.now() - new Date(x.inicio) > 150 * 60e3)
-      .forEach((x) => (borrador(x) ? paraVos.push(`Clase de ${nom(x.titulo)} (${hh(x.inicio)})`) : rojos.push(`Clase de ${nom(x.titulo)} (${hh(x.inicio)}): todavía sin resumen.${det(x)}`)));
+      .forEach((x) => (borrador(x) ? paraVos.push(`Clase de ${nom(x.titulo)} (${hh(x.inicio)})${nota(x)}`) : rojos.push(`Clase de ${nom(x.titulo)} (${hh(x.inicio)}): todavía sin resumen.${det(x)}`)));
     (cAyer || []).filter((x) => !x.enviado_en && !exento(x))
-      .forEach((x) => (borrador(x) ? paraVos.push(`Clase de ayer de ${nom(x.titulo)}`) : rojos.push(`Clase de ayer de ${nom(x.titulo)}: todavía sin resumen.${det(x)}`)));
+      .forEach((x) => (borrador(x) ? paraVos.push(`Clase de ayer de ${nom(x.titulo)}${nota(x)}`) : rojos.push(`Clase de ayer de ${nom(x.titulo)}: todavía sin resumen.${det(x)}`)));
     if (hoy.getDay() !== 0 && hoy.getHours() >= 9 && !(hoyD || []).some((x) => x.tipo !== 'clase' || x.clave.startsWith('clase:'))) rojos.push('Tu día de hoy no se cargó (clases y contenido).');
     if (lat) {
       const porK = {}; lat.forEach((l) => (porK[l.clave] = l));
       LATIDOS.forEach(([k, n]) => {
         const l = porK[k];
         if (!l) return; // todavía no dejó su primera marca
-        if (!l.ok) return rojos.push(`${n}: ${esc(l.mensaje || 'falló')} (${fecha(l.cuando, { weekday: 'short' })} ${hh(l.cuando)})`);
+        if (!l.ok) {
+          // 18/12: lo de «sin resumen» ya sale arriba, clase por clase y al día; acá no se repite (quedaba en rojo aunque ya estuviera resuelto).
+          let m = String(l.mensaje || 'falló');
+          if (k === 'control' || k === 'mantenimiento') m = m.split(/(?<=[.)])\s+/).filter((f) => !/sin resumen|lista para revisar/i.test(f)).join(' ').trim();
+          if (!m) return;
+          const cuando = ` (${fecha(l.cuando, { weekday: 'short' })} ${hh(l.cuando)})`;
+          // Si la tarea igual hizo su trabajo por otro camino, o lo único que falló fueron los conectores, es amarillo, no rojo.
+          if (/camino propio|no cargaron|no cargó|sin herramientas/i.test(m)) return amarillos.push(`${n}: ${esc(m)}${cuando}`);
+          return rojos.push(`${n}: ${esc(m)}${cuando}`);
+        }
         const horas = (Date.now() - new Date(l.cuando)) / 36e5;
         if (horas > (hoy.getDay() === 1 ? 54 : 30)) amarillos.push(`${n}: no corre desde el ${fecha(l.cuando, { weekday: 'long', day: 'numeric' })}.`);
       });
@@ -2394,9 +2406,9 @@ ${contenidoApp(hoyI, lun)}
   ${verde ? '<p class="muted small">Clases con su resumen, Tu día cargado y todas las tareas corrieron.</p>' : ''}
   ${fallas ? `<ul class="neg small">${rojos.map((t) => `<li>🔴 ${t}</li>`).join('')}${amarillos.map((t) => `<li>🟡 ${t}</li>`).join('')}</ul>
   <p class="small">No tenés que hacer nada: «🔁 Reintentos» lo vuelve a correr solo a las 13:13 y a las 19:13 (también las clases de hoy y de ayer que siguen sin resumen), y a las 22:43 el control de clases da una última vuelta. Si a la noche sigue en rojo, te llega un aviso.${lat == null ? '<br><span class="muted">(Falta activar la tabla del semáforo.)</span>' : ''}</p>` : ''}
-  ${paraVos.length ? `<p class="small" style="margin:${fallas ? '12px' : '6px'} 0 2px"><b>✉️ Resumen listo como borrador: leelo y, si está ok, mandalo</b></p>
+  ${paraVos.length ? `<p class="small" style="margin:${fallas ? '12px' : '6px'} 0 2px"><b>✉️ Resúmenes listos: leelos y, si están ok, mandalos</b></p>
   <ul class="neg small">${paraVos.map((t) => `<li>${t}</li>`).join('')}</ul>
-  <p class="small muted">Está en tu Gmail, en la etiqueta «AT WORK/Feedback para revisar». Cuando lo mandás, esto se pone verde solo.</p>` : ''}
+  <p class="small muted">Están en Bandeja › Resúmenes. Cuando mandás uno, sale solo de esta lista.</p>` : ''}
 </section>`;
   }
 
