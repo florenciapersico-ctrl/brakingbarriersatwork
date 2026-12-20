@@ -1144,7 +1144,10 @@ Deno.serve(async (req) => {
           : (horario ? `Nos vemos en tu primera clase, el ${e(horario)} (hora de Argentina).` : "Nos vemos en tu primera clase, en el día y horario que acordamos.");
         const html = `<div style="font-family:'Open Sans',Arial,sans-serif;font-size:15px;color:#2C1F0E;line-height:1.55;max-width:560px">
 <p>Hola ${e(apodo)}!</p>
-<p>Qué alegría que empieces AT WORK. Para arrancar son tres pasos:</p>
+<p>Qué alegría que empieces AT WORK.</p>
+<p><b>Antes que nada, mira este video (10 minutos).</b> Te muestro cómo usar tu plataforma y dónde encuentras cada cosa. Así los pasos de abajo te van a resultar mucho más fáciles.</p>
+${btn("https://youtu.be/XEjWve9IzLM", "▶ Ver el video de bienvenida")}
+<p>Después, para arrancar son tres pasos:</p>
 <p><b>1. Entra a tu app de AT WORK.</b> Ahí está todo tu programa: lo que te toca cada semana, tus clases, tus tareas y cómo hablar conmigo.</p>
 ${btn(app, "Entrar a mi app")}
 <p>Tu usuario: ${e(email)}<br>Tu contraseña provisoria: <b>${e(String(body.password))}</b> (la puedes cambiar adentro)<br>Instálala en tu celular: así la tienes siempre a mano.</p>
