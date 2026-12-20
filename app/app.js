@@ -2527,6 +2527,8 @@ ${contenidoApp(hoyI, lun)}
   };
 
   // ---------- Empieza acá (onboarding LAB o Private) ----------
+  const VIDEO_EMPIEZA = 'https://www.youtube-nocookie.com/embed/XEjWve9IzLM';
+  const vidEmpieza = () => `<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:var(--surface-2);margin-top:12px"><iframe src="${VIDEO_EMPIEZA}" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" title="Video: cómo usar tu plataforma de AT WORK"></iframe></div>`;
   V.empieza = {
     html() {
       const o = onbDe(st.perfil), f = fmt(st.perfil), hechos = st.perfil.onboarding || [];
@@ -2536,12 +2538,15 @@ ${contenidoApp(hoyI, lun)}
 <section class="card feature"><span class="eyebrow">Ya terminaste tu onboarding</span><h2>Esto ya lo hiciste</h2>
   <p class="muted">Esta página queda como guía para consultar cuando quieras: tus links, cómo es tu semana, dónde está cada cosa y las preguntas frecuentes. Lo que te toca ahora está en Mi semana.</p>
   <div class="row"><a class="btn" href="#semana">Ir a Mi semana</a><button class="btn ghost" type="button" data-ask="¿Qué me toca hacer esta semana?">Preguntarle a Flor AI qué me toca</button></div></section>
+<section class="card"><span class="eyebrow">Para volver a ver</span><h3>Cómo usar tu plataforma (video, 10 min)</h3>${vidEmpieza()}</section>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>` : `<div class="head"><div><span class="eyebrow">Tu primera semana · ${esc(o.nombre)}</span><h1>Empieza acá</h1></div><span class="pill" id="onbCount"></span></div>
 <p class="note small">¿Entraste con una contraseña provisoria que te mandó Flor? <button type="button" class="linkbtn" id="clave2">Crea tu propia contraseña acá</button>.</p>
 <p class="note small"><b>Instálala en tu celular:</b> en iPhone, abre esta página en Safari, toca compartir y elige «Agregar a inicio». En Android, en Chrome, toca los tres puntitos y «Instalar app». En la compu, guárdala en favoritos. <a href="instalar.html" target="_blank" rel="noopener">Ver el instructivo paso a paso, con imágenes</a></p>
 <section class="card feature"><span class="eyebrow">Bienvenida a AT WORK</span>
   <h2>Todo lo que necesitas para empezar está en esta página</h2>
   <p class="muted">Tómate el onboarding con calma: entender cómo funciona todo lleva una o dos semanas, y es normal.</p>
+  <p class="muted"><b>Antes de empezar, mira este video (10 minutos):</b> te muestro cómo usar la plataforma y dónde encuentras cada cosa.</p>
+  ${vidEmpieza()}
 </section>
 ${o.nota ? `<p class="note">${esc(o.nota)}</p>` : ''}
 <section class="card"><span class="eyebrow">Tu onboarding paso a paso</span><h2>Empecemos tu onboarding</h2>
