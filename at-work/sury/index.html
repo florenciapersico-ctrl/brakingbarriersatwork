@@ -114,6 +114,32 @@
   .note { font-size: 14px; color: var(--soft); margin-top: 14px; }
   a.inline { color: var(--brand-dk); font-weight: 600; }
 
+  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; margin-top: 10px; }
+  table.cmp th, table.cmp td { padding: 11px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  table.cmp thead th { border-top: 0; font-family: "Crimson Pro", serif; font-size: 20px; }
+  table.cmp .hi { background: var(--brand-lt); }
+  table.cmp thead .hi { border-radius: 12px 12px 0 0; }
+  table.cmp td:not(:first-child) { text-align: center; width: 30%; }
+  table.hours { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  table.hours td { padding: 9px 4px; border-top: 1px solid var(--line); }
+  table.hours td:last-child { text-align: right; font-weight: 600; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
+  .plan { position: relative; border: 2px solid var(--line); border-radius: 18px; padding: 24px 20px 18px; background: #fff; display: flex; flex-direction: column; }
+  .plan.best { border-color: var(--brand); }
+  .plan .lbl { font-family: "Crimson Pro", serif; font-size: 26px; font-weight: 600; }
+  .plan .pitch { font-size: 14px; color: var(--soft); margin: 4px 0 12px; }
+  .plan ul { padding-left: 18px; font-size: 14.5px; margin: 0 0 16px; flex: 1; }
+  .plan li { margin-bottom: 5px; }
+  .pay { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-decoration: none; color: var(--ink); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 8px; transition: border-color .2s; }
+  .pay:hover { border-color: var(--brand); }
+  .pay > span:first-child { white-space: nowrap; }
+  .pay b { font-family: "Crimson Pro", serif; font-size: 26px; }
+  .pay.main { background: var(--ink); color: #FBF2E8; border-color: var(--ink); }
+  .plan.best .pay.main { background: var(--brand-dk); border-color: var(--brand-dk); }
+  .pay .save { background: var(--ok); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+  .pay .tot { font-size: 13px; opacity: .8; white-space: nowrap; }
+  .plan .how { font-size: 13px; color: var(--soft); margin: 10px 0 0; text-align: center; }
   details { border-top: 1px solid var(--line); padding: 14px 0; }
   details:last-of-type { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; font-weight: 600; list-style: none; position: relative; padding-right: 28px; }
@@ -148,7 +174,7 @@
     <h1>Muestra en inglés a la profesional que <em>ya eres</em>.</h1>
     <p class="lead">Hola, Sury. Por lo que me contaste, ya tengo claro el momento en el que estás. Esta es mi propuesta: cómo trabajaríamos juntas, el plan de los 5 meses, casos reales de mis alumnas y tu inversión. Léela con calma y con intención; al final tienes todo para decidir.</p>
     <p class="firma">— Flor</p>
-    <div class="box"><strong>Importante:</strong> el precio de inscripción de diciembre (USD 250 por mes) es válido <strong>hasta el viernes 18 de diciembre</strong>. Desde el sábado 19 pasa a USD 300 por mes. <a class="inline" href="#inversion">Ver tu inversión ↓</a></div>
+    <div class="box">Te propongo dos formas de trabajar juntas: <strong>AT WORK Private</strong>, con una sesión 1:1 conmigo cada semana, y <strong>AT WORK Lab</strong>, con el lab en grupo chico y una sesión 1:1 al mes. <a class="inline" href="#inversion">Ver las dos opciones ↓</a></div>
   </section>
 
   <!-- 3. Identidad aspiracional -->
@@ -246,17 +272,38 @@
   </section>
 
   <!-- 13. Entrega y soporte -->
-  <section>
+  <section id="formatos">
     <span class="num">07 · CÓMO TE ACOMPAÑO</span>
     <h2>Lo técnico, a tu ritmo. <em>La práctica, conmigo.</em></h2>
-    <ul class="clean">
-      <li><strong>Una sesión 1:1 por semana conmigo</strong>: 60 minutos en horario fijo, sobre la situación real que traes.</li>
-      <li><strong>El lab de los sábados</strong>: una hora en vivo, en grupo chico de tu nivel.</li>
-      <li><strong>Tu Weekly Report</strong> cada lunes, con mi feedback por escrito.</li>
+    <p>Las dos opciones tienen el mismo método, el mismo programa y las mismas herramientas. La diferencia es cuánto tiempo 1:1 conmigo tienes.</p>
+    <table class="cmp">
+      <thead><tr><th></th><th>AT WORK Lab</th><th class="hi">AT WORK Private</th></tr></thead>
+      <tbody>
+        <tr><td>Sesiones 1:1 conmigo</td><td><strong>Una por mes</strong></td><td class="hi"><strong>Una por semana</strong>, 60 min en horario fijo</td></tr>
+        <tr><td>Lab de los sábados en vivo</td><td>✓</td><td class="hi">✓</td></tr>
+        <tr><td>Weekly Report con mi feedback</td><td>✓</td><td class="hi">✓</td></tr>
+        <tr><td>Los 6 módulos en tu app</td><td>✓</td><td class="hi">✓</td></tr>
+        <tr><td>Tus 5 coaches de práctica</td><td>✓</td><td class="hi">✓</td></tr>
+        <tr><td>Comunidad de alumnas</td><td>✓</td><td class="hi">✓</td></tr>
+      </tbody>
+    </table>
+    <ul class="clean" style="margin-top:20px">
+      <li><strong>Sesión 1:1 conmigo</strong>: trabajamos sobre la situación real que traes: diagnóstico, role play, feedback y segundo intento.</li>
+      <li><strong>El lab de los sábados</strong>: una hora en vivo, en grupo chico de tu nivel. Cada lab trabaja un tema, lo aplicas a tu trabajo y haces el segundo intento.</li>
+      <li><strong>Tu Weekly Report</strong> cada lunes: me cuentas tu win y qué te frenó, y te devuelvo feedback por escrito.</li>
       <li><strong>Tu app</strong> con los 6 módulos grabados, worksheets y playbooks aplicados al trabajo.</li>
       <li><strong>5 coaches de práctica</strong> (Flor AI, Role Play, Narrative Flow, Color Method y Pronunciation) para entrenar entre sesiones con tu propio material. Se quedan contigo cuando termina el programa.</li>
       <li><strong>Comunidad de alumnas</strong> en WhatsApp, de lunes a viernes.</li>
     </ul>
+    <h3 style="margin-top:26px">Horarios del lab · todos los sábados</h3>
+    <table class="hours">
+      <tr><td>Argentina</td><td>15:30 a 16:30</td></tr>
+      <tr><td>México (CDMX) · Costa Rica</td><td>12:30 a 13:30</td></tr>
+      <tr><td>Colombia · Perú</td><td>13:30 a 14:30</td></tr>
+      <tr><td>EE. UU. (hora del Este)</td><td>13:30 a 14:30</td></tr>
+      <tr><td>España</td><td>19:30 a 20:30</td></tr>
+    </table>
+    <p class="note">Si un sábado no puedes ir, recibes la guía para hacer la práctica igual.</p>
   </section>
 
   <!-- 16. Prueba social (antes del precio, para que el valor quede claro) -->
@@ -283,46 +330,44 @@
   <!-- 14. Inversión -->
   <section id="inversion">
     <span class="num">09 · TU INVERSIÓN</span>
-    <h2>AT WORK · 5 meses. <em>Tú eliges cómo pagar.</em></h2>
-    <p>No sé exactamente en qué reunión te vas a encontrar el próximo mes. Pero si quieres el método, la práctica conmigo y el acompañamiento para dejar de achicarte cuando hablas inglés, puedes trabajar conmigo durante cinco meses con estas opciones:</p>
+    <h2>AT WORK · 5 meses. <em>Tú eliges cómo.</em></h2>
+    <p>No sé exactamente en qué reunión te vas a encontrar el próximo mes. Pero si quieres el método, la práctica conmigo y el acompañamiento para dejar de achicarte cuando hablas inglés, puedes trabajar conmigo durante cinco meses de una de estas dos formas:</p>
 
-    <div class="promo" data-promo="on">
-      <div>Precio de inscripción de diciembre: <strong>USD 250 por mes</strong> durante los 5 meses, si te inscribes hasta el <strong>viernes 18 de diciembre</strong>. Desde el sábado 19, pasa a USD 300 por mes.</div>
-      <div class="count" data-count><span><b data-d>–</b>días</span><span><b data-h>–</b>horas</span><span><b data-m>–</b>min</span></div>
-    </div>
-
-    <h3>Todo lo que incluye</h3>
-    <ul class="incl">
-      <li>Una sesión 1:1 por semana conmigo</li>
-      <li>El lab de los sábados</li>
-      <li>Los 6 módulos grabados, en tu app</li>
-      <li>5 coaches de práctica</li>
-      <li>Weekly Report con mi feedback</li>
-      <li>Tu Starting Point, inicio y semana 20</li>
-      <li>Comunidad de alumnas</li>
-      <li>Tus coaches se quedan contigo</li>
-    </ul>
-
-    <div class="prices">
-      <a class="price best" data-promo="on" href="https://buy.stripe.com/5kQ7sMec97gB4Rj8ki8k81l" target="_blank" rel="noopener noreferrer" data-pay>
-        <span class="lbl">5 cuotas · hasta el 18/12</span>
-        <div class="amt">USD 250 <small>/mes</small></div>
-        <p>Cinco pagos mensuales con tarjeta. Total USD 1.250. Desde el 19/12: USD 300/mes.</p>
-        <span class="go">Reservar mi lugar →</span>
-      </a>
-      <a class="price" data-promo="off" hidden href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">
-        <span class="lbl">5 cuotas</span>
-        <div class="amt">USD 300 <small>/mes</small></div>
-        <p>Cinco pagos mensuales con tarjeta. Total USD 1.500.</p>
-        <span class="go">Escríbeme «cuotas» y te mando el link →</span>
-      </a>
-      <a class="price" href="https://buy.stripe.com/fZu14o9VT1Wh6Zrasq8k80Z" target="_blank" rel="noopener noreferrer" data-pay>
-        <span class="flag" data-ahorro>Ahorras USD 139</span>
-        <span class="lbl">Pago único</span>
-        <div class="amt">USD 1.111</div>
-        <p>Un solo pago con tarjeta por los cinco meses completos.</p>
-        <span class="go">Reservar mi lugar →</span>
-      </a>
+    <div class="plans">
+      <div class="plan best">
+        <span class="flag">Más acompañamiento</span>
+        <span class="lbl">AT WORK Private</span>
+        <p class="pitch">Para que trabajemos cada semana sobre tu situación real.</p>
+        <ul>
+          <li><strong>Una sesión 1:1 por semana</strong> conmigo</li>
+          <li>Lab de los sábados</li>
+          <li>Weekly Report con mi feedback</li>
+          <li>6 módulos en tu app y 5 coaches</li>
+          <li>Comunidad de alumnas</li>
+        </ul>
+        <a class="pay main" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer" data-pay>
+          <span><b>USD 1.250</b> pago único</span><span class="save">Ahorras USD 500</span>
+        </a>
+        <a class="pay" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer" data-pay>
+          <span><b>USD 350</b> /mes × 5</span><span class="tot">Total USD 1.750</span>
+        </a>
+        <p class="how">Escríbeme «PRIVATE» y te mando el link de pago.</p>
+      </div>
+      <div class="plan">
+        <span class="lbl">AT WORK Lab</span>
+        <p class="pitch">Para entrenar en grupo chico, con un 1:1 conmigo cada mes.</p>
+        <ul>
+          <li><strong>Una sesión 1:1 por mes</strong> conmigo</li>
+          <li>Lab de los sábados</li>
+          <li>Weekly Report con mi feedback</li>
+          <li>6 módulos en tu app y 5 coaches</li>
+          <li>Comunidad de alumnas</li>
+        </ul>
+        <a class="pay main" href="https://buy.stripe.com/5kQ7sMec97gB4Rj8ki8k81l" target="_blank" rel="noopener noreferrer" data-pay>
+          <span><b>USD 250</b> /mes × 5</span><span class="tot">Total USD 1.250</span>
+        </a>
+        <p class="how">Pagas con tarjeta y reservas tu lugar.</p>
+      </div>
     </div>
     <p class="note">Sé que no es poco dinero. Si quieres trabajar conmigo pero el cálculo está ajustado, o necesitas otra forma de pago, escríbeme <a class="inline" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">«estoy lista»</a> y vemos qué podemos hacer funcionar para ti. ¿Lo paga tu empresa? Emito factura.</p>
   </section>
@@ -332,7 +377,8 @@
     <span class="num">10 · ANTES DE DECIDIR</span>
     <h2>Lo que suelen preguntarme.</h2>
     <details><summary>Ya probé academias, profes y apps. ¿Por qué esto sería distinto?</summary><p>Porque no te propongo más de lo mismo. Primero detectamos dónde se rompe tu comunicación (en el qué, en el cómo o en el quién) y entrenamos solo eso, con tus situaciones reales de trabajo.</p></details>
-    <details><summary>¿Cuánto tiempo necesito por semana?</summary><p>Tu sesión 1:1 de una hora, el lab de los sábados cuando puedas y dos o tres bloques cortos de práctica, de unos 30 minutos, con tus coaches y tu propio material.</p></details>
+    <details><summary>¿Cuál me conviene, Private o Lab?</summary><p>Si tienes algo importante en juego pronto (una entrevista, un ascenso, una presentación clave) o quieres avanzar más rápido con tus situaciones puntuales, Private. Si prefieres entrenar en grupo y te alcanza con un 1:1 al mes para ajustar tu foco, Lab. Si dudas, escríbeme y lo vemos juntas.</p></details>
+    <details><summary>¿Cuánto tiempo necesito por semana?</summary><p>El lab de los sábados (una hora), tu sesión 1:1 semanal si eliges Private, y dos o tres bloques cortos de práctica, de unos 30 minutos, con tus coaches y tu propio material.</p></details>
     <details><summary>¿Y si un día no puedo ir?</summary><p>La sesión 1:1 se reprograma avisando con 24 horas. Si un sábado no puedes ir al lab, recibes la guía para hacer la práctica igual.</p></details>
     <details><summary>¿Qué nivel necesito?</summary><p>Que ya uses el inglés en tu trabajo y entiendas casi todo. AT WORK no es para empezar de cero: es para que el inglés que ya tienes aparezca cuando lo necesitas.</p></details>
     <details><summary>¿Me sirve para una entrevista o un ascenso?</summary><p>Sí. Entrenamos con la situación que tengas en juego: entrevistas, presentaciones, reuniones con tu jefe o con equipos globales.</p></details>
@@ -344,14 +390,14 @@
   <section class="cta">
     <span class="num">11 · TU PRÓXIMO PASO</span>
     <h2>Si sientes que esto es para ti, <em>reserva tu lugar</em>.</h2>
-    <p>El precio de USD 250 por mes vale hasta el viernes 18 de diciembre.</p>
-    <a class="btn" href="#inversion">Elegir cómo pagar</a>
+    <p>Elige la opción que va con tu momento y empezamos.</p>
+    <a class="btn" href="#inversion">Ver las dos opciones</a>
     <a class="btn ghost" href="https://ig.me/m/ysi_speakenglish" target="_blank" rel="noopener noreferrer">Escribirme «estoy lista»</a>
     <ol class="next">
       <li>Eliges cómo pagar. El primer pago reserva tu lugar.</li>
       <li>Te escribo para darte la bienvenida y el acceso a tu app.</li>
       <li>Haces el onboarding a tu ritmo y grabas tu Starting Point.</li>
-      <li>Elegimos juntas tu horario fijo para la sesión 1:1.</li>
+      <li>Elegimos juntas el horario de tu sesión 1:1 y te sumas al lab del sábado.</li>
     </ol>
     <p class="firma" style="margin-top:26px">Ya es hora de que la sala te conozca, Sury.</p>
   </section>
@@ -359,27 +405,10 @@
   <footer>Breaking Barriers at Work · Flor Pérsico · <a href="../terminos/">Términos y condiciones</a></footer>
 </main>
 
-<a class="sticky" href="#inversion" data-sticky>Ver mi inversión</a>
+<a class="sticky" href="#inversion" data-sticky>Ver las opciones</a>
 
 <script>
 (function () {
-  var FIN = Date.parse('2026-12-19T02:59:59Z'); // viernes 18/12, 23:59 hora de Argentina
-  function tick() {
-    var left = FIN - Date.now(), promo = left > 0;
-    document.querySelectorAll('[data-promo]').forEach(function (el) {
-      el.hidden = (el.getAttribute('data-promo') === 'on') !== promo;
-    });
-    var ah = document.querySelector('[data-ahorro]');
-    if (ah) ah.textContent = promo ? 'Ahorras USD 139' : 'Ahorras USD 389';
-    if (promo) {
-      var m = Math.floor(left / 60000);
-      document.querySelector('[data-d]').textContent = Math.floor(m / 1440);
-      document.querySelector('[data-h]').textContent = Math.floor(m / 60) % 24;
-      document.querySelector('[data-m]').textContent = m % 60;
-    }
-  }
-  tick(); setInterval(tick, 30000);
-
   var sticky = document.querySelector('[data-sticky]');
   var inv = document.getElementById('inversion');
   if ('IntersectionObserver' in window) {
