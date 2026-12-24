@@ -1,6 +1,10 @@
 {
   "model": "sonnet",
   "permissions": {
+    "allow": [
+      "mcp__Windsor_ai__upload_files",
+      "mcp__Windsor_ai__execute_action"
+    ],
     "deny": [
       "Read(./at-work/AT-WORK-como-funciona.pdf)",
       "Read(./rutina/fonts/**)",
