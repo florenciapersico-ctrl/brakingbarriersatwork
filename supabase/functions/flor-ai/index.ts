@@ -774,6 +774,10 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
 }
 
 // "Tu tarea para la semana" de un resumen de clase → una tarea por viñeta o número (texto de Flor, sin tocar).
+// Gmail envuelve los links en google.com/url?q=…: se guarda el link directo (28/12).
+function linksDirectos(t: string): string {
+  return String(t || "").replace(/<?https:\/\/www\.google\.com\/url\?q=([^&\s>]+)[^\s>]*>?/g, (_m, u) => { try { return decodeURIComponent(u); } catch { return u; } });
+}
 function tareasDelResumen(texto: string): string[] {
   const t = String(texto || "").replace(/\r/g, "");
   const i = t.search(/tu tarea[^\n]*\n/i);
@@ -783,7 +787,9 @@ function tareasDelResumen(texto: string): string[] {
   let actual = "";
   for (const linea of resto) {
     const l = linea.trim();
-    if (/^(nos vemos|un abrazo|flor$|hoja de la clase|beso)/i.test(l)) break;
+    if (/^(nos vemos|un abrazo|flor$|hoja de la clase|beso|lo que sigue$|la estructura que usamos|vocabulario$|tus frases para)/i.test(l)) break;
+    // Un título en mayúsculas (LA ESTRUCTURA QUE USAMOS, VOCABULARIO…) cierra la lista de tareas (28/12: entraban las frases del post-it).
+    if (/^[A-ZÁÉÍÓÚÜÑ][A-ZÁÉÍÓÚÜÑ0-9\s·:,()-]{5,}$/.test(l)) break;
     const m = /^(?:[-•*]|\d+[.)])\s+(.*)$/.exec(l);
     if (m) { if (actual) out.push(actual); actual = m[1]; }
     else if (l && actual) actual += " " + l;
@@ -883,7 +889,7 @@ Deno.serve(async (req) => {
     if (!secreto || body.secreto !== secreto) return json({ ok: false, error: "secreto" }, 403);
     const email = String(body.email || "").toLowerCase().trim();
     const asunto = String(body.asunto || "").trim();
-    const texto = String(body.texto || "").trim();
+    const texto = linksDirectos(String(body.texto || "")).trim();
     const fecha = new Date(body.fecha || Date.now());
     if (!email || !texto || !body.id) return json({ ok: false, error: "faltan datos" }, 400);
     // Gmail ignora los puntos: luz.canasal@ y luzcanasal@ son la misma casilla (21/11).
@@ -949,10 +955,13 @@ Deno.serve(async (req) => {
     // 1b) borrador que armó la app (mismo asunto que quedó guardado en el pedido)
     if (perfil) {
       const base = asunto.replace(/^(re|rv|fwd?):\s*/i, "").trim();
-      const { data: t } = await admin.from("pedidos").select("id").eq("alumna_id", perfil.id).eq("estado", "pendiente").eq("mail_asunto", base).limit(1).maybeSingle();
-      if (t) {
-        await admin.from("pedidos").update({ respuesta: texto, estado: "respondido", respondido_en: fecha.toISOString() }).eq("id", t.id);
-        return json({ ok: true, que: "tarea", id: t.id });
+      // Un feedback para varias entregas: se cierran todas las que tienen este asunto (28/12: cerraba solo una).
+      const { data: ts } = await admin.from("pedidos").select("id").eq("alumna_id", perfil.id).eq("estado", "pendiente").eq("mail_asunto", base);
+      // deno-lint-ignore no-explicit-any
+      const ids = (ts || []).map((p: any) => p.id);
+      if (ids.length) {
+        await admin.from("pedidos").update({ respuesta: texto, estado: "respondido", respondido_en: fecha.toISOString() }).in("id", ids);
+        return json({ ok: true, que: "tarea", ids });
       }
     }
 
