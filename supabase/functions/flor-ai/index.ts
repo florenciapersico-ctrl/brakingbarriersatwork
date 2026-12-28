@@ -166,7 +166,8 @@ const AUDIO = /\.(mp3|m4a|wav|ogg|oga|opus|webm|aac|flac|mp4|mov|m4v|3gp|amr)$/i
 const IMAGEN = /\.(png|jpe?g|gif|webp)$/i;
 const MIN = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 // Audio de un link de Drive: lo baja el Apps Script de Flor (corre con su cuenta, así ve las carpetas de las alumnas).
-const DRIVE_ID = (s: string) => /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^ ]*&)?id=)([\w-]{20,})/.exec(s || "")?.[1] || "";
+// También los links de docs.google.com: un Word subido a Drive se abre ahí (28/12: el playbook de una alumna quedó sin leer por esto).
+const DRIVE_ID = (s: string) => /(?:drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^ ]*&)?id=)|docs\.google\.com\/(?:document|presentation|spreadsheets)\/(?:u\/\d+\/)?d\/)([\w-]{20,})/.exec(s || "")?.[1] || "";
 // Busca la tarea en la carpeta de Drive de la alumna (vía el Apps Script de Flor): lo que subió desde unos días antes del pedido.
 // Deja afuera lo que arma Flor (weekly, notas de Gemini, grabaciones de clase, documentos de clase) y prefiere 04 / prácticas.
 async function buscarTarea(carpeta: string, desde: string, titulo: string, emailAlumna: string): Promise<string> {
@@ -290,9 +291,20 @@ const ENTREGAS = `CUANDO YA ENTREGÓ (Flor, 16/11; manda sobre "un paso concreto
 - Solo se pide otra entrega si Flor ya la dejó como tarea en su último resumen de clase, con esas palabras.
 - Si tiene clase hoy, seguí el bloque "TIENE CLASE HOY" (más abajo): feedback corto + link a su hoja de la clase, sin correcciones en el mail.`;
 
+// Lo que Flor revisó a mano el 28/12 y quiere que salga así siempre.
+const CONTROL_FINAL = `CONTROL ANTES DE ESCRIBIR (Flor, 28/12; manda sobre todo lo anterior):
+- CUÁNDO SE VEN: si más abajo NO dice "TIENE CLASE HOY", no sabes cuándo es su próxima clase. Cierra neutro ("Nos vemos en la próxima clase!"). Nunca escribas "a la vuelta", "cuando retomemos", "es receso", "descansa" ni una fecha de clase, salvo que ella lo haya escrito en lo que mandó ahora.
+- LEE TODO: cada documento entero, hasta el final, incluido lo que ella anotó como "para revisar con Flor", "todavía no me sale" o "me gustaría trabajar". Eso va primero: es lo que te está pidiendo.
+- LO QUE YA CORRIGIÓ SOLA O CON EL COACH NO SE LO CORRIGES DE NUEVO. Reconócelo con precisión (qué frase, cómo la decía y cómo la dice ahora). En CORRECCIONES van solo errores que ella no vio.
+- AVANCE CON EVIDENCIA: si entre lo que mandó hay un antes y un después (el role play y el audio final, dos tomas), cítalo con sus frases textuales de los dos momentos.
+- SOLO ERRORES SEGUROS: si la frase sale de una transcripción automática, no corrijas algo que dependa de una sola sílaba o palabrita que el sistema pudo entender mal ("need control" / "need to control", "make" / "makes", "answer" / "answered", "at"), ni nada que tenga una palabra marcada [así?]. Esas van a NOTAS PARA FLOR como "para escuchar vos: minuto X". En CORRECCIONES quedan los errores que se ven en la estructura de la frase ("salespeople that they want", "names that doesn't").
+- NO AFIRMES LO QUE NO SE PUEDE SABER: que lo dijo sin leer, que lo practicó varias veces, que alguien decidió algo gracias a ella, o por qué otra persona reaccionó de cierta forma.
+- EXPRESIONES NUEVAS: di que una expresión es nueva solo si ella la marcó así.
+- NOTAS PARA FLOR, siempre: el link o el título de cada cosa que mandó, cuánto dura el audio, los minutos de las frases que corregiste y qué tiene que chequear Flor antes de mandar.`;
+
 // Clase de HOY de la alumna (hora Argentina), todavía sin resumen: el feedback es corto y la manda a su hoja de la clase.
 // deno-lint-ignore no-explicit-any
-async function claseDeHoy(admin: any, alumnaId: string): Promise<string> {
+async function claseDeHoy(admin: any, alumnaId: string, esWeekly = false): Promise<string> {
   try {
     if (!alumnaId) return "";
     const { data: al } = await admin.from("perfiles").select("email").eq("id", alumnaId).single();
@@ -308,6 +320,12 @@ async function claseDeHoy(admin: any, alumnaId: string): Promise<string> {
     const { data: nv } = await admin.from("clase_notas").select("vino").eq("email", email).eq("fecha", hoy).maybeSingle();
     if (nv && nv.vino === false) return "";
     const hora = c.inicio ? new Date(c.inicio).toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Argentina/Buenos_Aires" }) : "";
+    // El weekly también mira si hay clase hoy (Flor, 28/12): sigue siendo un weekly, pero conectado con la clase.
+    if (esWeekly) return `TIENE CLASE HOY${hora ? ` a las ${hora} (hora Argentina)` : ""}: ${c.titulo || ""}.${c.link ? ` Su hoja de la clase de hoy: ${c.link}` : ""}
+CRITERIO DE FLOR PARA EL WEEKLY CUANDO TIENE CLASE EL MISMO DÍA (28/12; manda sobre el largo y el cierre):
+- RESPUESTA de 90 a 150 palabras: su win con evidencia, su foco y sus trainings conectados con lo que ven hoy en la clase, y que quieres que te cuente hoy cómo le fue con lo que escribió.${c.link ? ` Incluye el link a [tu hoja de la clase de hoy](${c.link}).` : ""} Cierre "Nos vemos hoy! 💙" y la firma.
+- Si también mandó una entrega sin responder, no la corrijas en este mail: va en su propio feedback o en la clase.
+- NOTAS PARA FLOR, arriba de todo: "Tiene clase hoy${hora ? ` a las ${hora}` : ""}: mandalo ANTES de la clase."`;
     return `TIENE CLASE HOY${hora ? ` a las ${hora} (hora Argentina)` : ""}: ${c.titulo || ""}.${c.link ? ` Su hoja de la clase de hoy: ${c.link}` : ""}
 CRITERIO DE FLOR CUANDO TIENE CLASE EL MISMO DÍA (16/11; manda sobre el largo, el método de las tablas y las tareas):
 - Lo que mandó se trabaja HOY en la clase: su hoja de la clase lleva sus frases y las correcciones. El mail NO repite las correcciones.
@@ -663,7 +681,7 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
 
     if (opts.soloLeer) return { leido: true };
     if (!Deno.env.get("ANTHROPIC_API_KEY")) throw new Error("FALTA_CLAVE");
-    const [sist, prog, ctx0, conApp, hoyClase, hist] = await Promise.all([prompt("borrador.md"), programaVigente(admin), imp ? Promise.resolve(ctxImp) : contexto(admin, admin, alumnaId), alumnasConApp(admin), tabla === "pedidos" && !sinClase ? claseDeHoy(admin, alumnaId) : Promise.resolve(""), alumnaId ? historialAlumna(admin, alumnaId, tabla === "pedidos" ? [ref, ...hermanos].map(Number) : []) : Promise.resolve("")]);
+    const [sist, prog, ctx0, conApp, hoyClase, hist] = await Promise.all([prompt("borrador.md"), programaVigente(admin), imp ? Promise.resolve(ctxImp) : contexto(admin, admin, alumnaId), alumnasConApp(admin), !imp && !sinClase ? claseDeHoy(admin, alumnaId, tabla === "weekly") : Promise.resolve(""), alumnaId ? historialAlumna(admin, alumnaId, tabla === "pedidos" ? [ref, ...hermanos].map(Number) : []) : Promise.resolve("")]);
     const ctx = hist ? `${ctx0}\n\n${hist}` : ctx0;
     // Con varias entregas, o un weekly que trae entregas sin responder, el razonamiento «alto» se comía los 16.000 tokens
     // y no escribía nada (25/11 y 15/12): medio en esos casos, y si igual se corta, reintento en «bajo» con el mismo material.
@@ -672,7 +690,7 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
       model: MODEL,
       max_tokens: 16000,
       output_config: { effort },
-      system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
+      system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + "\n\n" + CONTROL_FINAL + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
       messages: [{ role: "user", content: adjuntos.length ? [...adjuntos, { type: "text", text: `${ctx}\n\n${material}` }] : `${ctx}\n\n${material}` }],
     // deno-lint-ignore no-explicit-any
     } as any, timeout ? { timeout, maxRetries: 0 } : undefined);
@@ -692,7 +710,7 @@ ${(x.weeklies || []).filter((e: any) => e.semana < imp.semana).slice(0, 3).map((
       try {
         const r2 = await ia().messages.create({
           model: MODEL, max_tokens: 16000, output_config: { effort: "low" },
-          system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
+          system: [{ type: "text", text: sist + "\n\n" + prog, cache_control: { type: "ephemeral" } }, { type: "text", text: METODO_BORRADOR + "\n\n" + ENTREGAS + "\n\n" + CONTROL_FINAL + (conApp ? "" : "\n\n" + SIN_APP) + (hoyClase ? "\n\n" + hoyClase : "") }],
           messages: [
             { role: "user", content: adjuntos.length ? [...adjuntos, { type: "text", text: `${ctx}\n\n${material}` }] : `${ctx}\n\n${material}` },
             { role: "assistant", content: texto },
