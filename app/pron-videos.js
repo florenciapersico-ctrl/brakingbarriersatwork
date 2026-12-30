@@ -44,6 +44,12 @@
     ed: [['La -ED en pasado', '', '1aQupU9HJaVulMCuJIBcE477RuICr4kNW']],
     sufijos: [['-AL', '', '15d7VmzU-pceOjTFOM3vHxrcCqEeUnJzK'], ['-CIAL, -TIAL', '', '11nQoxUr9NIBbBTplsQxVtODAA_5X_rf0'], ['-SION', '', '1rr8W0DrLAxdbW2s_amWFtv2mxF4PeRmS'], ['-AGE', '', '1-cTz9Folom4hVa1VLF_0Qj0YQc-Cbw1O'], ['-IBLE', '', '1Q25kLZ8xoh8ugfDOL-PdE1NnlnWmwDbH'], ['-OUS', '', '1fmyqVaFN1GM2Fh-7nyaO14HtHQ-rrj5U'], ['-TURE', '', '17P1UPgiWsBBHRPdgWNPhJFBu8prfvb8R'], ['-SURE', '', '1_e7Bi2PdcfPv2-x-ZQLAK83aEjHm9S6f'], ['-ISM', '', '16bOSEJQ1Oj25PeKGMWT7erTrAwdjsqb0']]
   };
+  // Las vocales que Flor ya tiene grabadas van debajo del clip corto (Flor, 30/12). La O de hot y los diptongos solo tienen clip.
+  const VOCAL = {
+    i: '1pXdh_V5mzpwJXT6D8s6uwr6PbWOV5l3p', I: '1pXdh_V5mzpwJXT6D8s6uwr6PbWOV5l3p', e: '1o0aXhAnfQGgGa84EB2x2W2jSydx7AliL', a: '1nGcEBnpAVLaS8zAVwAr9IibX3J8GkUdV',
+    v: '1rBe1f4ftd8M7lLlLPc7ZZzfT2TR9h89g', ae: '1PjGvrgOYsh8C36YiX73AravCIPILvrxz', oo: '1EpwrWdOiUOue4zjlRZMnzQIVJTQwyaCh',
+    er: '17MTKERDDlCd8pfNDU5J_aXD_00kOKw9H', schwa: '1HmB4xsLcw-qarw8z3jI2hYadO0QDAKbC', u: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL', uu: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL'
+  };
   // Sin videos de profes o academias que compitan con Flor (30/12).
   const CANAL = { piVzK2SXgqM: 'American English' };
   const PALABRA = ['es', 'acento'];
@@ -80,7 +86,8 @@
     }
     if (!vs) return '';
     return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>${PALABRA.includes(id) ? 'Mira y repite' : 'Mira la boca y repite'}</h3><p class="muted small">${vs.length > 1 ? 'Clips cortos, uno por sonido. Míralos seguidos y nota qué cambia.' : 'Un clip corto. Mira, repite en voz alta y pasa a la práctica.'}</p>
-<div class="pv-grid">${vs.map((v) => `<div class="pv-clip"><p><b>${esc(titulo(v))}</b></p><div class="vid">${marco(ytb(v), titulo(v))}</div><button type="button" class="linkbtn small pv-otra">↻ Verlo otra vez</button></div>`).join('')}</div><p class="small muted pv-canal">Fragmento del canal ${CANAL[vs[0][2]] || 'Sounds American'}, en YouTube.</p></section>`;
+<div class="pv-grid">${vs.map((v) => `<div class="pv-clip"><p><b>${esc(titulo(v))}</b></p><div class="vid">${marco(ytb(v), titulo(v))}</div><button type="button" class="linkbtn small pv-otra">↻ Verlo otra vez</button></div>`).join('')}</div><p class="small muted pv-canal">Fragmento del canal ${CANAL[vs[0][2]] || 'Sounds American'}, en YouTube.</p></section>${VOCAL[id] ? `
+<section class="card pron-video"><span class="eyebrow">Te lo explica Flor</span><h3>La explicación completa, en español</h3><p class="muted small">Para cuando quieras entenderlo más a fondo. Si en el video aparece también la versión británica, quédate con la americana: es la que practicas aquí.</p><div class="vid">${marco(drv([0, 0, VOCAL[id]]), 'Flor explica este sonido')}</div></section>` : ''}`;
   }
   document.addEventListener('click', (e) => {
     const o = e.target.closest && e.target.closest('.pv-otra');
@@ -102,5 +109,5 @@
       return new Promise((ok) => setTimeout(ok, ya || IOS ? 0 : 350)); // en iPhone no se demora: el audio tiene que salir con el toque
     } catch (e) { return Promise.resolve(); }
   };
-  window.ATW_PRONVID = { html, mas: (id) => MAS[id] || '', ids: () => V, flor: () => FLOR };
+  window.ATW_PRONVID = { html, mas: (id) => MAS[id] || '', ids: () => V, flor: () => FLOR, vocal: () => VOCAL };
 })();
