@@ -107,11 +107,11 @@
       { s: [3], titulo: 'Activa tu inglés', tareas: [
         T('3.1', 'M1.1 · My Professional Context', 'clase', 'Módulo 1', { ws: 'https://drive.google.com/file/d/1AwvdbVQxpFxKt7BwoT-wKLo5mBX48TCX/view', link: M1('c0502ce4-17fd-441f-b420-8315647966eb') }),
         T('3.2', 'M1.2 · Your AT WORK Practice System', 'clase', 'Módulo 1', { wsNombre: 'tu cheat sheet', sube: 'no', ws: 'https://drive.google.com/file/d/1jUqYk2aYvU6uEa0FCynjLpPWHfB689er/view', link: M1('ac970186-05f7-4e82-8e13-ef25ffcaa54f') }),
-        T('3.3', 'M1.3 · Role Play Method + una práctica con tu caso', 'clase coach', 'Módulo 1 · Coaches', { sube: 'tarea', wsNombre: 'tu guía de Role Play', ws: 'https://drive.google.com/file/d/1H2_C9qLCfjHkJPrmcqZDHPf9C_U8hBuG/view', link: M1('76e86548-a7ac-478a-abf6-31b925d0b967'), coaches: true })
+        T('3.3', 'M1.3 · Role Play Method + una práctica con tu caso', 'clase coach', 'Módulo 1 · Coaches', { sube: 'tarea', wsNombre: 'tu guía de Role Play', ws: 'https://app.breakingbarriers.site/app/material/Role-Play-Tu-guia.docx', link: M1('76e86548-a7ac-478a-abf6-31b925d0b967'), coaches: true })
       ] },
       { s: [4], titulo: 'Tus coaches', tareas: [
-        T('4.1', 'M1.4 · Narrative Flow + corregir un texto tuyo', 'clase coach', 'Módulo 1 · Coaches', { ws: 'https://drive.google.com/file/d/115KtjW1vb0f8lQ1iWWRM_CQJMvmq_6pW/view', link: M1('fdd0c13a-de41-491b-8235-b816ea5a587f'), coaches: true }),
-        T('4.2', 'M1.5 · Color Method + subir el nivel de un mail', 'clase coach', 'Módulo 1 · Coaches', { sube: 'tarea', wsNombre: 'tu guía de Color Method', ws: 'https://drive.google.com/file/d/1mKQgJaTWzkwBDxpLZgViUhmYFSNZDMML/view', link: M1('f4c28b22-b2a7-4404-a5ed-b9e43f6e8b3b'), coaches: true }),
+        T('4.1', 'M1.4 · Narrative Flow + corregir un texto tuyo', 'clase coach', 'Módulo 1 · Coaches', { ws: 'https://app.breakingbarriers.site/app/material/My-Error-Radar.docx', link: M1('fdd0c13a-de41-491b-8235-b816ea5a587f'), coaches: true }),
+        T('4.2', 'M1.5 · Color Method + subir el nivel de un mail', 'clase coach', 'Módulo 1 · Coaches', { sube: 'tarea', wsNombre: 'tu guía de Color Method', ws: 'https://app.breakingbarriers.site/app/material/Color-Method-Tu-guia.docx', link: M1('f4c28b22-b2a7-4404-a5ed-b9e43f6e8b3b'), coaches: true }),
         T('cierre1', 'Cierre del Módulo 1: tus wins y lo que aprendiste', 'cierre', 'Comunidad', { comunidad: true, nota: 'Ya terminaste las clases del Módulo 1. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.' })
       ] }
     ] },
@@ -127,8 +127,8 @@
       ] },
       { s: [7], titulo: 'Tu situación de trabajo', tareas: [
         T('7.1', 'M2 · Talking About Numbers & Data', 'clase', 'Módulo 2', { link: M2('3b4e5f4e-1fde-4974-a59f-651260ae4a6d'), ws: 'https://drive.google.com/file/d/1UWCF7eFykIMg7hGE5cTQT0t0HSiciuKb/view' }),
-        T('7.2', 'M2 · Presentaciones: parte 1', 'clase playbook', 'Módulo 2', { wsNombre: 'la presentación', sube: 'tarea', ws: 'https://drive.google.com/file/d/1t0G7hfwcSCC5ih0TGL_VD1KfPKTqn0sG/view', link: M2('ecdd7925-c11f-4276-9db3-e985ff8be613') }),
-        T('7.3', 'M2 · Presentaciones: parte 2', 'clase playbook', 'Módulo 2', { wsNombre: 'la presentación', sube: 'tarea', ws: 'https://drive.google.com/file/d/1hl118ldbRgQgC3z7IiMmEES1Q5AnjfgS/view', link: M2('363344d6-a536-4ed7-97df-15565cbd16f3') })
+        T('7.2', 'M2 · Presentaciones: parte 1', 'clase playbook', 'Módulo 2', { sube: 'playbook', ws: 'https://drive.google.com/file/d/1EE9fWoHdKbzoZwVyERcK8h-Ol8xCFzXE/view', slides: 'https://drive.google.com/file/d/1t0G7hfwcSCC5ih0TGL_VD1KfPKTqn0sG/view', link: M2('ecdd7925-c11f-4276-9db3-e985ff8be613') }),
+        T('7.3', 'M2 · Presentaciones: parte 2', 'clase playbook', 'Módulo 2', { sube: 'playbook', ws: 'https://drive.google.com/file/d/1EE9fWoHdKbzoZwVyERcK8h-Ol8xCFzXE/view', slides: 'https://drive.google.com/file/d/1hl118ldbRgQgC3z7IiMmEES1Q5AnjfgS/view', link: M2('363344d6-a536-4ed7-97df-15565cbd16f3') })
       ] },
       { s: [8], titulo: 'Conectar y sostener la conversación', tareas: [
         T('8.2', 'M2 · Small Talk & Networking', 'clase playbook', 'Módulo 2', { sube: 'playbook', ws: 'https://drive.google.com/file/d/191O8tGDB6xoHMPDT9-nXGioKP-C2RWC4/view', link: M2('50ec7aca-66df-4039-ba90-c82a8a4185e5') }),
@@ -144,7 +144,7 @@
         T('9.2', 'M3 · The Verb System · Parte 1: Cómo se construyen', 'clase worksheet', 'Módulo 3', { ws: 'https://drive.google.com/file/d/1BkLIfHH2c4bl_B_NBaFl1XYGwVrzznSU/view', link: M3('a2555410-ddfe-4d41-a7fe-8a7124046bd4'), cb: cb('t1','t2','t3','t4','t5','t6','t7') }),
         T('9.5', 'M3 · The Verb System · Parte 2: Verbos irregulares', 'clase worksheet', 'Módulo 3', { ws: 'https://drive.google.com/file/d/1ikG1T0Qb2a2qsG5x74SEPyQJzpI08FNd/view', link: M3('7b1a9231-6500-4722-9ef4-1de448ba745b'), cb: cb('t5') }),
         T('9.6', 'M3 · The Verb System · Parte 3: Cuándo uso cada uno', 'clase worksheet', 'Módulo 3', { ws: 'https://drive.google.com/file/d/1BkLIfHH2c4bl_B_NBaFl1XYGwVrzznSU/view', link: M3('ea11f8ef-dbb7-40af-8c6a-2a10ffbc7d5e'), cb: cb('t3','t4','t5','t6','t7') }),
-        T('9.3', 'M3 · The Verb System · Parte 4: Future tenses', 'clase worksheet', 'Módulo 3', { ws: 'https://docs.google.com/document/d/1QS3JgO-WbzT6IsdERNqcd-zUy29LQbkCfYWpzmXy1X8/copy', link: M3('57e5d9f7-65ce-4e2e-91f7-422defb9d68a'), cb: cb('t8','t9','t10','t11') }),
+        T('9.3', 'M3 · The Verb System · Parte 4: Future tenses', 'clase worksheet', 'Módulo 3', { ws: 'https://docs.google.com/document/d/1gQYGlm4WF8a1okPnmerwafIquMWscG6epVaqrK5PqPg/copy', link: M3('57e5d9f7-65ce-4e2e-91f7-422defb9d68a'), cb: cb('t8','t9','t10','t11') }),
       ] },
       { s: [10], titulo: 'Los patrones de los verbos', tareas: [
         T('10.1', 'M3 · Verb Patterns: to or ing?', 'clase', 'Módulo 3', { ws: 'https://docs.google.com/document/d/1ZP1Rr79iFia9V7Y1wAPNWxC8lcPem-zN9C0VwVkYTkc/copy', link: M3('3cde7014-d479-45f6-be25-71a780ff177e') }),
@@ -156,7 +156,7 @@
         T('11.3', 'M3 · Modals: Say How Strong You Mean It', 'clase', 'Módulo 3', { link: M3('038f2779-dc42-4a35-bdce-3a2e94dcb655'), ws: 'https://drive.google.com/file/d/1laTdAa-oka6ldjrtHS2gAInqPMNxVEyk/view', cb: cb('mod','m1','m2','m3','m4','m5') })
       ] },
       { s: [12], titulo: 'Preguntar y reportar', tareas: [
-        T('12.1', 'M3 · Questions & Indirect Questions', 'clase', 'Módulo 3', { ws: 'https://drive.google.com/file/d/16TKOE_D2H4WIXy0NDikHMZckUTAqRG-z/view', link: M3('6eb79084-3227-4ab0-bfbb-03cb0d9cc256'), cb: cb('rsQ') }),
+        T('12.1', 'M3 · Questions & Indirect Questions', 'clase', 'Módulo 3', { ws: 'https://docs.google.com/document/d/16Wcu3dvJLL3K7WHw0hqQS-tM36dhUHXUSH_8o1_tgfk/copy', link: M3('6eb79084-3227-4ab0-bfbb-03cb0d9cc256'), cb: cb('rsQ') }),
         T('12.2', 'M3 · Conditionals for Real Work Situations', 'clase', 'Módulo 3', { link: M3('e5e8c0cf-ba24-490e-a2e8-70f4aa642dc0'), ws: 'https://docs.google.com/document/d/18pIf5x_7EtgzHAvuRBdCJK4QYNtORWwtdu7wSDLVRhs/copy', entrega: 'Subir mi worksheet y mis 3 frases',cbIntro: 'Si te sientes perdida con algún condicional, mira la clase de cada uno:', cb: [D('cond', 'la introducción'), D('c0', 'procesos y reglas'), D('c1', 'planes, plazos y riesgos'), D('c2', 'escenarios y propuestas'), D('c3', 'lecciones aprendidas'), D('cM', 'lo que pasó y todavía se nota hoy')], cbMas: [D('m2', 'para el might de los riesgos'), D('m5', 'para el would have de las lecciones aprendidas')] }),
         T('12.3', 'M3 · Reported Speech & Reporting Information', 'clase', 'Módulo 3', { link: M3('7938ffc2-a3a4-48c9-a807-c491d1c587b8'), ws: 'https://docs.google.com/document/d/1j2Q_rUoxziU1FfnpurDkqiZpn3DRJvCu1h0LdRGqfco/copy', cb: cb('rs','rsQ','rsC','rsV') }),
         T('12.5', 'M3 · Passive Voice for Processes & Reporting', 'clase', 'Módulo 3', { link: M3('813a95b2-81ac-4253-8c68-0ef927dc752c'), ws: 'https://docs.google.com/document/d/1gsMgX29z2f2v9A15X7FvCYbR6ru5iMdMoJRTgm8S2YA/copy', cb: cb('pas') }),

@@ -1,4 +1,5 @@
-// AT WORK · «Mi programa»: las clases grabadas de Flor dentro de la app, con su playbook y cómo llevarlas al trabajo (Flor, 30/12).
+// Pestaña «AT WORK» (antes «Mi programa»): el onboarding y las clases grabadas de Flor dentro de la app, con su playbook y cómo llevarlas al trabajo (Flor, 30/12).
+// Un solo onboarding para todas: lo único que cambia según el formato (1:1 o Lab) es Start Here, cómo se ven con Flor y el acuerdo.
 // #programa = la lista · #clase/7.1 = una clase (el id es el de Mi camino).
 // Los links de los videos NO están acá: viven en la tabla clases_video y solo los lee una alumna activa con sesión.
 // Cualquier link a la academia de una clase que ya está en la app se abre acá adentro. Si no está, sigue yendo a la academia.
@@ -49,6 +50,32 @@
     T[t.id] = { t, m }; ORDEN.push(t.id);
     (t.onb ? ['LAB', '1:1'].map((f) => P.onbLinks[f][t.onb]) : [t.link]).forEach((u) => { if (clave(u)) POR_LINK[clave(u)] = t.id; });
   })));
+  // ---------- Onboarding: uno solo. FMT = lo que cambia entre 1:1 y Lab ----------
+  const ONB = [
+    ['onb1', 'Start here!', 'Cómo funciona AT WORK, cómo es tu semana y qué pasa en tu primer encuentro con Flor.', 0],
+    ['onb2', 'Cómo vamos a trabajar juntas y tu Acuerdo de Trabajo', 'Cuándo y cómo nos vemos, y el acuerdo que firmas antes de empezar.', 1],
+    ['onb4', 'Tu Starting Point', 'La foto de tu inglés de hoy, para compararla dentro de cinco meses.', 4],
+    ['onb5', 'Cómo sostener tu proceso', 'Cómo seguir adelante también en las semanas difíciles, y por qué anotar tus wins.', 5],
+    ['onb6', 'Checklist final', 'La última revisión antes de empezar el Módulo 1.', 6]
+  ];
+  ONB.forEach(([id, texto, , n]) => {
+    T[id] = { t: { id, texto, tipo: 'clase', donde: 'Onboarding', sube: 'no' }, onb: true };
+    ['LAB', '1:1'].forEach((f) => { const k = clave(P.onboardingPorFormato[f].clases[n][1]); if (k) POR_LINK[k] = id; });
+  });
+  T['2.1'].t.ws = 'https://drive.google.com/file/d/1QxTTcGwsQK1KLaGF78JXmi2IJc6eAJ6D/view'; T['2.1'].t.wsNombre = 'tu método en una página'; T['2.1'].t.sube = 'no';
+  T.onb4.t.ws = 'https://drive.google.com/file/d/1-tLloi_jW2giYUn4TVXF8tpmnQeKEvV8/view'; T.onb4.t.wsNombre = 'tu documento Starting Point'; T.onb4.t.sube = 'no';
+  const PASOS = ['onb1', 'onb2', '2.1', 'onb4', 'onb5', 'onb6'];
+  ORDEN.splice(0, ORDEN.length, ...PASOS, ...ORDEN.filter((x) => x !== '2.1'));
+  const FMT = {
+    '1:1': { nombre: 'Private', acuerdo: 'https://drive.google.com/file/d/1rOCZCPDaXaNVVcPjOHlC1Y8kTbFQ1s7e/view' },
+    LAB: { nombre: 'Lab', acuerdo: 'https://drive.google.com/file/d/1sI7Ha_WP43pSZLkWeXOu8Deqce4sdoX6/view' }
+  };
+  // Qué tilde de Mi camino marca cada clase como hecha
+  const HECHA = { onb1: '1.1', onb2: '1.2', onb4: '1.3', onb5: '1.1', onb6: '1.1' }, PRONHECHA = { ipa: 'm4ipa', vocales: 'm4voc', consonantes: 'm4con', palabra: 'm4pal', frase: 'm4fra' };
+
+  // Link de Drive o Docs → descarga directa (Word o PDF), sin pasar por la vista previa
+  const bajar = (u) => { let m = /drive\.google\.com\/file\/d\/([^/]+)/.exec(u); if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1]; m = /docs\.google\.com\/document\/d\/([^/]+)/.exec(u); return m ? `https://docs.google.com/document/d/${m[1]}/export?format=docx` : u; };
+
   const nombre = (t) => t.texto.replace(/^Ver la clase «(.+)»$/, '$1').replace(/^M\d(\.\d+)? · /, '').replace(/ \+ .*/, '');
   const academia = (t) => t.link || (P.onbLinks['1:1'] || {})[t.onb] || '';
 
@@ -64,30 +91,101 @@
       .catch(() => { pidiendo = null; return {}; }));
   }
 
+  // Su perfil: formato (1:1 o LAB) y qué ya tildó. Flor (admin) puede ver los dos onboardings.
+  let yo = null, verComo = '';
+  function perfil() {
+    let s; try { s = JSON.parse(localStorage.getItem('sb-mcjjzpuvvorugqpjyxza-auth-token')); } catch (e) {}
+    if (!s || !s.access_token || !s.user) return Promise.resolve(yo);
+    return fetch(BASE.replace(/clases_video.*/, 'perfiles?select=rol,formato,camino_hecho&id=eq.' + s.user.id), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + s.access_token } })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => { if (l[0]) yo = l[0]; return yo; }).catch(() => yo);
+  }
+  const formato = () => verComo || (yo && (yo.formato === 'LAB' ? 'LAB' : '1:1')) || '';
+  const hechas = () => (yo && yo.rol !== 'admin' && yo.camino_hecho) || [];
+  const hecha = (id) => hechas().includes(HECHA[id] || id);
+  const selector = () => (yo && yo.rol === 'admin' ? `<p class="small muted">Solo lo ves tú, Flor: ver el onboarding como ${['1:1', 'LAB'].map((f) => `<button type="button" class="linkbtn" data-vercomo="${f}">${formato() === f ? '<b>' + FMT[f].nombre + '</b>' : FMT[f].nombre}</button>`).join(' · ')}</p>` : '');
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-vercomo]'); if (b) { verComo = b.dataset.vercomo; dibujar(); } });
+
   // ---------- Pantallas ----------
   const PRON = [['ipa', 'Clase 1 · Entender los sonidos y el IPA'], ['vocales', 'Clase 2 · Las vocales'], ['consonantes', 'Clase 3 · Las consonantes'], ['palabra', 'Clase 4 · La palabra: finales, letras mudas y acento'], ['frase', 'Clase 5 · La frase: qué palabras van fuertes'], ['semana', 'Tu práctica de cada semana · 10 minutos']];
-  const fila = (href, tit, sub) => `<a class="pc-fila" href="${href}"><b>${esc(tit)}</b>${sub ? `<span class="small muted">${esc(sub)}</span>` : ''}</a>`;
+  const fila = (href, tit, sub, ok) => `<a class="pc-fila" href="${href}"><b>${ok ? '<span class="pc-ok" aria-label="Hecha">✓</span> ' : ''}${esc(tit)}</b>${sub ? `<span class="small muted">${esc(sub)}</span>` : ''}</a>`;
+  const deQue = (id) => (APLICA[id] || (ONB.find((o) => o[0] === id) || []).slice(2))[0];
+  const modDe = (id) => { const x = /Módulo (\d)/.exec(T[id].t.donde); return x ? +x[1] : 0; };
   function lista() {
-    const mods = P.modulos.map((mod) => {
-      if (mod.n === 4) return [mod, PRON.map(([h, t]) => fila('#pronuncia/' + h, t)).join('')];
-      const ids = ORDEN.filter((id) => { const x = /Módulo (\d)/.exec(T[id].t.donde); return (x ? +x[1] : 0) === mod.n; });
-      return [mod, ids.map((id) => fila('#clase/' + id, nombre(T[id].t), (APLICA[id] || [])[0])).join('')];
-    }).filter(([, h]) => h);
-    return `<div class="pc-pag"><div class="head"><div><span class="eyebrow">Todas tus clases, en un solo lugar</span><h1>Mi programa</h1></div></div>
-<p class="muted intro">Aquí encuentras cualquier clase cuando la necesites, con su material. No tienes que verlas todas de corrido: la que te toca ahora está en <a href="#camino">Mi camino</a>.</p>
-${mods.map(([mod, h]) => `<section class="card"><span class="eyebrow">${mod.n ? 'Módulo ' + mod.n : 'Para empezar'}</span><h2>${esc(mod.n ? mod.nombre : 'Tu método')}</h2>${mod.n ? `<p class="muted small">${esc(mod.logro)}</p>` : ''}<div class="pc-lista">${h}</div></section>`).join('')}</div>`;
+    const h = hechas(), prox = h.length || (yo && yo.rol !== 'admin') ? ORDEN.find((id) => !hecha(id)) : '';
+    const abierto = prox ? modDe(prox) : 0;
+    const secs = P.modulos.map((mod) => {
+      const n = mod.n;
+      let filas, tot, ok;
+      if (n === 4) { filas = PRON.map(([r, t]) => fila('#pronuncia/' + r, t, '', h.includes(PRONHECHA[r]))).join(''); tot = 5; ok = Object.values(PRONHECHA).filter((x) => h.includes(x)).length; }
+      else { const ids = ORDEN.filter((id) => modDe(id) === n); filas = ids.map((id, i) => fila('#clase/' + id, (n ? '' : (i + 1) + '. ') + nombre(T[id].t), deQue(id), hecha(id))).join(''); tot = ids.length; ok = ids.filter(hecha).length; }
+      const cab = `<span class="eyebrow">${n ? 'Módulo ' + n : 'Para empezar'}</span><h2>${esc(n ? mod.nombre : 'Tu onboarding')}</h2><span class="muted small">${esc(n ? mod.logro : 'Seis pasos cortos para que entiendas cómo funciona todo y dejes tu punto de partida grabado.')}</span>`;
+      if (!filas) return `<section class="card">${cab}<p class="muted small">Muy pronto. Cuando esté lista la primera clase, aparece aquí.</p></section>`;
+      return `<details class="card pc-mod"${n === abierto ? ' open' : ''}><summary>${cab}<span class="small pc-cuenta">${ok ? (ok >= tot ? '✓ Completo' : ok + ' de ' + tot + ' hechas') : tot + (n ? ' clases' : ' pasos')}</span></summary>${n ? '' : selector()}<div class="pc-lista">${filas}</div></details>`;
+    });
+    return `<div class="pc-pag"><div class="head"><div><span class="eyebrow">Todo tu recorrido, en un solo lugar</span><h1>AT WORK</h1></div></div>
+<p class="muted intro">Aquí está el programa completo: tu onboarding y todas las clases, con su material y cómo llevarlas a tu trabajo. ¿No sabes qué te toca esta semana? Eso está en <a href="#camino">Mi camino</a>.</p>
+${prox ? `<section class="card feature"><span class="eyebrow">Sigue por aquí</span><h2>${esc(nombre(T[prox].t))}</h2><p>${esc(deQue(prox) || '')}</p><div class="row"><a class="btn" href="#clase/${prox}">Abrir</a></div></section>` : ''}
+${secs.join('')}</div>`;
   }
+
+  // ---------- Los pasos del onboarding: qué hacer después de cada video ----------
+  function pasoOnb(id) {
+    const f = formato(), O = P.onboardingPorFormato[f];
+    const li = (l) => `<ul class="dates">${l.map(([a, b]) => `<li><b>${esc(a)}</b> · ${esc(b)}</li>`).join('')}</ul>`;
+    if (id === 'onb1') return `<section class="card"><span class="eyebrow">Antes de seguir</span><p>Ve los pasos en orden y aplica cada uno antes de pasar al siguiente. Entender cómo funciona todo lleva una o dos semanas, y es normal.</p>${O.nota ? `<p class="small muted">${esc(O.nota)}</p>` : ''}<p class="small muted">Cuando el video dice «debajo de este video tienes el link», todos tus links están en <a href="#empieza">Cómo funciona</a>.</p></section>`;
+    if (id === 'onb2') {
+      const l = O.links.filter((x) => /^https/.test(x[2]) && !/WhatsApp|onboarding/i.test(x[0])), com = O.links.find((x) => /Comunidad/.test(x[0]));
+      return `<section class="card"><span class="eyebrow">Así es tu semana</span>${li(O.semana)}${l.length ? `<div class="row">${l.filter((x, i) => l.findIndex((y) => y[2] === x[2]) === i).map((x) => `<a class="btn ghost" href="${esc(x[2])}" target="_blank" rel="noopener">${/meet\.google/.test(x[2]) ? 'Entrar a mi lab' : 'Agendar mi 1:1'}</a>`).join('')}</div>` : ''}</section>
+<section class="card feature"><span class="eyebrow">Tu Acuerdo de Trabajo</span><p>Léelo con calma, fírmalo y mándaselo a Flor desde aquí. Si algo no te queda claro, pregúntale antes de firmarlo.</p><div class="row"><a class="btn" href="${esc(bajar(FMT[f].acuerdo))}" target="_blank" rel="noopener">⬇ Descargar mi acuerdo</a><a class="btn ghost" href="#feedback">Mandárselo a Flor</a></div></section>
+${com ? `<section class="card"><span class="eyebrow">Tu comunidad</span><p>Únete y preséntate: tu nombre, de dónde eres, a qué te dedicas y una situación de tu trabajo en inglés que quieras mejorar.</p><div class="row"><a class="btn ghost" href="${esc(com[2])}" target="_blank" rel="noopener">Unirme a la comunidad</a></div></section>` : ''}`;
+    }
+    if (id === 'onb4') return `<section class="card feature"><span class="eyebrow">Ahora te toca a ti</span><ol class="pc-pasos"><li>Completa tu documento Starting Point.</li><li>Grábate 3 minutos en inglés contando una situación real de tu trabajo. Sin guion y sin repetirla: queremos tu inglés de hoy, no el mejor.</li><li>Mándale las dos cosas a Flor.</li></ol><div class="row"><a class="btn" href="#feedback">Mandárselo a Flor</a></div></section>`;
+    if (id === 'onb5') return `<section class="card feature"><span class="eyebrow">Hazlo esta semana</span><p>Busca un win real, aunque sea chiquito. «Me hice el tiempo para mi onboarding» también cuenta. Escríbelo en la comunidad y en tu primer Weekly Report.</p></section><section class="card"><span class="eyebrow">Reserva tu tiempo</span><p>Abre tu calendario ahora y reserva 2 o 3 bloques de 30 minutos por semana para AT WORK. Si no están en el calendario, no pasan.</p></section>`;
+    return `<section class="card feature"><span class="eyebrow">Último paso</span><p>Repasa tu lista y tilda lo que ya hiciste. Cada punto tiene su link, por si te falta algo.</p><div class="row"><a class="btn" href="#empieza">Abrir mi checklist</a></div></section><section class="card"><span class="eyebrow">${esc(O.arranque[0])}</span><p>${esc(O.arranque[1])}</p></section>`;
+  }
+
+  // ---------- Los tres coaches: su skill de Claude, cómo instalarla y cómo usarla, en la misma clase ----------
+  const SKILL = {
+    '3.3': ['Role Play', 'at-work-role-play', ' En el video me ves usarlo en ChatGPT, porque lo grabé antes. El método es el mismo, pero ahora practicas en Claude: no necesitas ChatGPT.', [
+      'La primera vez, pégale tu <b>My Professional Context</b> (el de la primera clase del módulo). Así ya sabe quién eres, en qué trabajas y con quién hablas.',
+      'Cuéntale tu situación. Por ejemplo: <i>«Mañana tengo mi weekly con mi manager. Tengo que explicarle que el proyecto está atrasado. Haz de mi manager.»</i>',
+      'Responde como te salga, sin preparar la respuesta. Puedes escribir, dictar o hablar. Para hablar, usa la app de Claude en tu celular. No te corrige durante la escena.',
+      'Al terminar, escribe <i>«pasemos a Narrative Flow»</i> y sigues en el mismo chat, sin copiar nada.']],
+    '4.1': ['Narrative Flow', 'at-work-narrative-flow', '', [
+      'Si vienes de un Role Play, quédate en ese chat y escribe <i>«pasemos a Narrative Flow»</i>. Si no, pega un texto tuyo: un mail, un mensaje o el transcript de una reunión.',
+      'Te muestra tus frases con errores en una tabla, sin la respuesta. <b>Corrígelas tú</b>, una por una: ahí es donde aprendes.',
+      'En cada error pregúntate: ¿no conocía la regla, o la conocía y se me escapó igual? Se entrenan distinto.',
+      'Quédate con 2 errores, no con todos, y anótalos en tu Error Radar.']],
+    '4.2': ['Color Method', 'at-work-color-method', '', [
+      'Pega un texto tuyo que ya corregiste. También puedes pegar el transcript de alguien que hable como te gustaría hablar a ti.',
+      'Te muestra expresiones y te pregunta por cada una: ¿la usas, la entiendes o la descubres?',
+      'Elige 3 de las que <b>entiendes pero no usas</b>. Esas son las que más rápido vas a sumar.',
+      'Vuelve a Role Play y úsalas en la misma situación. Recién cuando te salgan solas, pasa a otras.']]
+  };
+  const btnSkill = (id) => `<a class="btn" href="../coaches/${SKILL[id][1]}.zip" download>⬇ Descargar mi skill ${esc(SKILL[id][0])}</a>`;
+  const skillAntes = (id) => `<section class="card feature"><span class="eyebrow">Antes de mirar el video</span><p>${esc(SKILL[id][0])} vive en tu Claude: es una <b>skill</b> que instalas una sola vez. En el video te explico el método que hay detrás. Para practicar, usas tu skill.${esc(SKILL[id][2])}</p><div class="row">${btnSkill(id)}<button type="button" class="btn ghost" data-ir="pc-instalar">Cómo instalarla</button></div></section>`;
+  const skillDespues = (id) => { const [n, zip, , usar] = SKILL[id]; return `<section class="card" id="pc-instalar"><span class="eyebrow">Instálala una sola vez · 5 minutos</span><h2>Tu skill ${esc(n)} en Claude</h2>
+<ol class="pc-pasos"><li><b>Descárgala</b> desde la computadora. Es un archivo .zip: no lo abras ni lo descomprimas.</li><li>Entra a <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>. En <b>Ajustes › Capacidades</b>, revisa que esté encendida la <b>ejecución de código y creación de archivos</b>. Sin eso no funciona.</li><li>Ve a <b>Ajustes › Skills</b>, toca <b>Añadir › Subir skill</b> y elige el archivo <code>${zip}.zip</code> de tu carpeta de Descargas. En algunas cuentas, Skills aparece en la columna de la izquierda, dentro de <b>Plugins</b> o <b>Personalizar</b>.</li><li><b>Pruébala:</b> abre un chat nuevo, escribe <b>/</b> y elige <b>${esc(n)}</b>.</li></ol>
+<div class="row">${btnSkill(id)}<button type="button" class="btn ghost" id="pc-verskill">▶ Mira cómo lo hago yo</button><a class="btn ghost" href="coaches-instructivo.html">Guía con imágenes</a></div><div class="pc-video" id="pc-skillvideo"></div></section>
+<section class="card"><span class="eyebrow">Cómo usarla cada vez</span><h2>Chat nuevo, escribe / y elige ${esc(n)}</h2><ol class="pc-pasos">${usar.map((x) => `<li>${x}</li>`).join('')}</ol></section>`; };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-ir],#pc-verskill'); if (!b) return;
+    if (b.dataset.ir) { const z = document.getElementById(b.dataset.ir); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    traer().then((v) => { const z = document.getElementById('pc-skillvideo'); if (z) z.innerHTML = v.skills ? marco(v.skills, 'Cómo instalar tus skills en Claude') : '<p class="muted">No pudimos cargar el video. Usa la guía con imágenes.</p>'; });
+  });
   function clase(id) {
-    const { t } = T[id], [de, aplica, coach] = APLICA[id] || [], i = ORDEN.indexOf(id), sig = ORDEN[i + 1];
+    const { t, onb } = T[id], [, aplica, coach] = APLICA[id] || [], de = deQue(id), paso = PASOS.indexOf(id), i = ORDEN.indexOf(id), sig = ORDEN[i + 1];
     const mod = /Módulo \d/.exec(t.donde), que = t.wsNombre || (/playbook/.test(t.tipo) || t.sube === 'playbook' ? 'tu playbook' : 'tu worksheet');
-    return `<div class="pc-pag" data-clase="${esc(id)}"><div class="head"><div><p><a class="linkbtn small" href="#programa">← Mi programa</a></p><span class="eyebrow">${esc(mod ? mod[0] : 'Tu método')}</span><h1>${esc(nombre(t))}</h1></div></div>
+    return `<div class="pc-pag" data-clase="${esc(id)}"><div class="head"><div><p><a class="linkbtn small" href="#programa">← AT WORK</a></p><span class="eyebrow">${esc(mod ? mod[0] : `Tu onboarding · Paso ${paso + 1} de ${PASOS.length}`)}</span><h1>${esc(nombre(t))}</h1></div></div>
 ${de ? `<p class="muted intro">${esc(de)}</p>` : ''}
+${SKILL[id] ? skillAntes(id) : ''}${paso >= 0 ? selector() : ''}
 <section class="card"><div class="pc-video" id="pc-video"><p class="muted">Cargando tu clase…</p></div></section>
-${t.ws ? `<section class="card"><span class="eyebrow">Tu material</span><p>Tenlo abierto mientras miras la clase y ve completándolo con tu caso.</p><div class="row"><a class="btn" href="${esc(t.ws)}" target="_blank" rel="noopener">⬇ Abrir ${esc(que)}</a>${t.sube === 'no' ? '' : '<a class="btn ghost" href="#feedback">Mandárselo a Flor</a>'}</div></section>` : ''}
+${t.ws ? `<section class="card"><span class="eyebrow">Tu material</span><p>Tenlo abierto mientras miras la clase y ve completándolo con tu caso.</p><div class="row"><a class="btn" href="${esc(bajar(t.ws))}" target="_blank" rel="noopener">⬇ Descargar ${esc(que)}</a>${t.slides ? `<a class="btn ghost" href="${esc(bajar(t.slides))}" target="_blank" rel="noopener">⬇ Las slides de la clase</a>` : ''}${t.sube === 'no' ? '' : '<a class="btn ghost" href="#feedback">Mandárselo a Flor</a>'}</div></section>` : ''}
+${onb ? pasoOnb(id) : ''}${SKILL[id] ? skillDespues(id) : ''}
 ${aplica ? `<section class="card feature"><span class="eyebrow">Llévalo a tu trabajo esta semana</span><p>${esc(aplica)}</p></section>` : ''}
 ${coach ? practica(id, coach) : ''}
 ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas repasar la teoría</summary><ul class="dates">${t.cb.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul></details></section>` : ''}
-<section class="card"><p>¿Ya la viste? Márcala en Mi camino, así sabes siempre cuál sigue.</p><div class="row"><a class="btn" href="#camino">Ir a Mi camino</a>${sig ? `<a class="btn ghost" href="#clase/${sig}">Siguiente: ${esc(nombre(T[sig].t))}</a>` : ''}</div></section></div>`;
+<section class="card">${paso >= 0 ? `<div class="row"><a class="btn" href="#clase/${sig}">${paso < PASOS.length - 1 ? 'Siguiente paso' : 'Empezar el Módulo 1'}: ${esc(nombre(T[sig].t))}</a></div>` : `<p>¿Ya la viste? Márcala en Mi camino, así sabes siempre cuál sigue.</p><div class="row"><a class="btn" href="#camino">Ir a Mi camino</a>${sig ? `<a class="btn ghost" href="#clase/${sig}">Siguiente: ${esc(nombre(T[sig].t))}</a>` : ''}</div>`}</section></div>`;
   }
   // ---------- Practícalo con tu situación real: escribe su caso y la app le arma el mensaje para el coach ----------
   const LS = 'atw-casos-v1';
@@ -104,7 +202,7 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
 <p class="small muted">Si es confidencial, cambia nombres y cifras. Lo que escribes queda en tu dispositivo.</p>
 <div class="row"><button type="button" class="btn" id="pc-copiar" data-id="${esc(id)}">Copiar para mi coach ${esc(coach)}</button></div>
 <p class="small" id="pc-ok" role="status"></p>
-<p class="small muted">Abre tu Claude, pégalo en un chat nuevo y practica 10 minutos. ¿Todavía no instalaste tus coaches? <a href="#coaches">Hazlo aquí</a>.</p></section>`;
+<p class="small muted">En tu Claude, abre un chat nuevo, escribe <b>/</b>, elige ${esc(coach)} y pega el mensaje. Con 10 minutos alcanza.${SKILL[id] ? '' : ' ¿Todavía no instalaste tus coaches? <a href="#coaches">Hazlo aquí</a>.'}</p></section>`;
   }
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'pc-caso') return;
@@ -119,12 +217,13 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
     catch (x) { ok.innerHTML = 'Copia este mensaje y pégalo en tu Claude:'; const t = document.createElement('textarea'); t.rows = 8; t.readOnly = true; t.value = txt; ok.after(t); t.select(); }
   });
 
+  const marco = (v, tit) => `<iframe src="https://drive.google.com/file/d/${esc(v)}/preview" title="${esc(tit)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   function montarVideo(id) {
     traer().then((v) => {
       const z = document.getElementById('pc-video'); if (!z || ruta()[1] !== id) return;
-      const a = academia(T[id].t);
-      z.innerHTML = v[id] ? `<iframe src="https://drive.google.com/file/d/${esc(v[id])}/preview" title="${esc(nombre(T[id].t))}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>${a ? `<p class="small muted">¿No se ve el video? <a href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ábrelo en la academia</a>.</p>` : ''}`
-        : `<p>Esta clase la ves en la academia.</p><div class="row">${a ? `<a class="btn" href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ver la clase</a>` : ''}</div>`;
+      const a = academia(T[id].t), k = v[id] || v[id + '-' + formato()];
+      z.innerHTML = k ? marco(k, nombre(T[id].t))
+        : a ? `<p>Esta clase la ves en la academia.</p><div class="row"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ver la clase</a></div>` : '<p class="muted">No pudimos cargar el video. Actualiza la página y prueba otra vez.</p>';
     });
   }
 
@@ -132,27 +231,51 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
   const ruta = () => location.hash.replace(/^#/, '').split('/');
   const mia = () => { const [a, b] = ruta(); return a === 'programa' || (a === 'clase' && !!T[b]); };
   let hash = '';
+  function dibujar() {
+    const v = document.querySelector('.view'), [a, b] = ruta(); if (!v || !mia()) return;
+    if (a === 'clase' && T[b].onb && !formato()) { v.innerHTML = '<div class="pc-pag"><p class="muted">Cargando tu onboarding…</p></div>'; return; }
+    v.innerHTML = a === 'programa' ? lista() : clase(b);
+    if (a === 'clase') montarVideo(b);
+  }
   function pintar() {
     const v = document.querySelector('.view'); if (!v || !mia()) return;
-    const [a, b] = ruta();
     if (!v.querySelector('.pc-pag') || hash !== location.hash) {
-      hash = location.hash; v.innerHTML = a === 'programa' ? lista() : clase(b);
-      if (a === 'clase') montarVideo(b);
-      window.scrollTo(0, 0);
+      hash = location.hash; dibujar(); window.scrollTo(0, 0);
+      // Con su perfil al día: qué ya hizo y su formato. Solo se vuelve a dibujar si algo cambió.
+      const antes = JSON.stringify(yo), h = hash;
+      perfil().then((p) => {
+        if (location.hash !== h) return;
+        if (!p && T[ruta()[1]] && T[ruta()[1]].onb) { const z = document.querySelector('.view .pc-pag'); if (z) z.innerHTML = '<p class="muted">No pudimos cargar tu onboarding. Actualiza la página y prueba otra vez.</p>'; return; }
+        if (JSON.stringify(p) !== antes && (ruta()[0] === 'programa' || PASOS.includes(ruta()[1]))) dibujar();
+      });
     }
-    const tit = document.getElementById('tbt'); if (tit && tit.textContent !== 'Mi programa') tit.textContent = 'Mi programa';
+    const tit = document.getElementById('tbt'); if (tit && tit.textContent !== 'AT WORK') tit.textContent = 'AT WORK';
   }
   const ICONO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>';
   function menu() {
     document.querySelectorAll('nav.main a[data-v="camino"], nav.tabbar a[data-v="camino"]').forEach((c) => {
       const nav = c.parentElement;
-      if (!nav.querySelector('[data-pc]')) c.insertAdjacentHTML('afterend', `<a href="#programa" data-pc="1">${ICONO}<span>Mi programa</span></a>`);
+      if (!nav.querySelector('[data-pc]')) c.insertAdjacentHTML('afterend', `<a href="#programa" data-pc="1">${ICONO}<span>AT WORK</span></a>`);
       const l = nav.querySelector('[data-pc]');
       if (mia()) { nav.querySelectorAll('[aria-current]').forEach((x) => { if (x !== l) x.removeAttribute('aria-current'); }); if (!l.hasAttribute('aria-current')) l.setAttribute('aria-current', 'page'); }
       else if (l.hasAttribute('aria-current')) l.removeAttribute('aria-current');
     });
   }
-  const todo = () => { menu(); pintar(); };
+  // «Tus clases anteriores» → «Mis 1:1» (Flor, 30/12). En Lab también: su 1:1 es una vez por mes; los labs están en Mi lab.
+  function misUnoAUno() {
+    document.querySelectorAll('a[href="#clases"]').forEach((a) => a.querySelectorAll('span,b').forEach((x) => { if (x.textContent === 'Tus clases anteriores') x.textContent = 'Mis 1:1'; else if (x.textContent === 'El resumen y el material de cada clase.') x.textContent = 'El resumen, el material y las tareas de cada 1:1 con Flor.'; }));
+    if (ruta()[0] !== 'clases') return;
+    const t = document.getElementById('tbt'), h = document.querySelector('.view .head h1'); if (t && t.textContent !== 'Mis 1:1') t.textContent = 'Mis 1:1';
+    if (h && h.textContent !== 'Mis 1:1') h.textContent = 'Mis 1:1';
+    // En Lab esta página mostraba los labs, que ya están en Mi lab: acá quedan solo sus 1:1 del mes.
+    const e = h && h.parentElement.querySelector('.eyebrow'); if (!e || e.textContent !== 'Tus labs') return;
+    e.textContent = 'Una vez por mes, solas tú y Flor';
+    const v = document.querySelector('.view'), i = v.querySelector('.intro'); if (i) i.textContent = 'Cada 1:1 queda guardado aquí: lo que trabajamos, el material y lo que te quedó para hacer.';
+    v.querySelectorAll('section.card,details.card').forEach((c) => { const q = c.querySelector('h2,h3,summary,.eyebrow'); if (/\blabs?\b/i.test((c.querySelector('.eyebrow') || {}).textContent + ' ' + (q || {}).textContent)) c.style.display = 'none'; });
+    const l = P.onboardingPorFormato.LAB.links.find((x) => /arranque/.test(x[0]));
+    (i || h).insertAdjacentHTML('afterend', `<section class="card feature"><span class="eyebrow">Tu 1:1 de este mes</span><p>Son 45 minutos para trabajar tu situación real más importante. Trae una reunión, una presentación o algo que te haya costado.</p><div class="row"><a class="btn" href="${esc(l[2])}" target="_blank" rel="noopener">Agendar mi 1:1</a><a class="btn ghost" href="#lab">Ver mis labs</a></div></section>`);
+  }
+  const todo = () => { menu(); misUnoAUno(); pintar(); };
   window.addEventListener('hashchange', () => { if (!mia()) hash = ''; todo(); });
   const raiz = document.getElementById('root'); if (raiz) new MutationObserver(todo).observe(raiz, { childList: true, subtree: true });
   todo();
@@ -161,7 +284,7 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     const a = e.target.closest && e.target.closest('a[href*="academy.breakingbarriers.site"]'); if (!a || a.dataset.afuera) return;
-    const id = POR_LINK[clave(a.getAttribute('href'))]; if (!id || !APLICA[id]) return;
+    const id = POR_LINK[clave(a.getAttribute('href'))]; if (!id || !T[id]) return;
     e.preventDefault(); e.stopPropagation(); location.hash = '#clase/' + id;
   }, true);
 
