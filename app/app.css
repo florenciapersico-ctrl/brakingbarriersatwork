@@ -760,3 +760,15 @@ nav.main details.masnav>a[href="#myday"],nav.main details.masnav>a[href="#wins"]
 .view:has(#mod-yo) .kpi:has(#mod-yo)>span.muted.small{display:none}
 .view:has(#mod-yo):has(.card.next>p.small:not(.muted) a)>section.card:not(.next){display:none}
 @media (max-width:720px){.view:has(#mod-yo) .acciones,.view:has(#mod-yo) .kpis{grid-template-columns:1fr}}
+
+/* Mi programa: las clases dentro de la app (Flor, 30/12) */
+.pc-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}
+.pc-video p{margin:10px 0 0}
+.pc-lista{display:flex;flex-direction:column;margin-top:10px}
+.pc-fila{display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-top:1px solid var(--line);color:var(--fg);text-decoration:none}
+.pc-fila:hover b{color:var(--brand)}
+.pc-pag{display:contents}
+#pc-caso{min-height:96px}
+/* En el celular tienen que verse siempre estos cinco: semana, camino, programa, weekly y Más */
+@media (max-width:900px){.tabbar a[data-v="semana"],.tabbar a[data-v="camino"],.tabbar a[data-pc],.tabbar a[data-v="weekly"]{order:-2}.tabbar a[data-v="mas"]{order:-1}}
+.view:has(a[href="#entrena"]):has(a[href="#clases"]) a[href="#myday"],.view:has(a[href="#entrena"]):has(a[href="#clases"]) a[href="#wins"]{display:none}
