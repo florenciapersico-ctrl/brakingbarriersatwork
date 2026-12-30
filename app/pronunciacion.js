@@ -149,7 +149,7 @@ ${mios.length
     ? `<h2>${g.mios ? 'Estos son tus 3 sonidos' : 'Empieza por estos 3 sonidos'}</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">${g.mios ? 'Volver a hacer el test de oído' : 'Hacer el test de oído'}</a></div>`
     : `<h2>Test de oído: ¿qué sonidos te cuestan?</h2><p class="muted">Escuchas una palabra por cada sonido (${TEST.length} en total, vocales y consonantes) y eliges cuál fue. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
 </section>
-<section class="card"><span class="eyebrow">Clase 1</span><h3>Entender los sonidos y el IPA</h3><p class="muted small">Qué son esos símbolos entre barras y cómo te ayudan a decir bien cualquier palabra nueva. Empieza por aquí.</p><div class="row"><a class="btn sm" href="#pronuncia/ipa">Ver la clase</a></div></section>
+<section class="card"><span class="eyebrow">Clase 1</span><h3>Entender los sonidos y el IPA</h3><p class="muted small">Qué son esos símbolos entre barras y cómo te ayudan a decir bien cualquier palabra nueva.</p><div class="row"><a class="btn sm" href="#pronuncia/ipa">Ver la clase</a></div></section>
 ${[['Vocales', 'Clase 2', 'Los sonidos vocálicos'], ['Consonantes', 'Clase 3', 'Los sonidos consonánticos']].map(([gr, n, tit]) => `<section class="card"><span class="eyebrow">${n}</span><h3>${tit}</h3><p class="muted small">No hace falta hacerlos todos ni en orden. Empieza por los 3 que te dio el test. Cada sonido tiene su explicación, su video y su práctica.</p><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
 ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
@@ -204,7 +204,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 <section class="card"><span class="eyebrow">Vocales y consonantes</span><p>En las <b>vocales</b> el aire sale libre. Lo que cambia es la forma de la boca, y si el sonido es largo o corto. En las <b>consonantes</b> algo frena el aire: los labios, los dientes o la lengua. Y muchas vienen en pares: la boca hace lo mismo, y una vibra y la otra no.</p>
 <p>Pon la mano en la garganta y di sssss. Ahora zzzzz. ¿Sentiste la vibración? Eso es todo.</p></section>
 ${VID ? VID.html('intro') : ''}
-<section class="card"><span class="eyebrow">Ponlo en práctica</span><p>Busca en un diccionario con audio, como Cambridge, tres palabras que dices todas las semanas en tu trabajo. Mira las cuatro pistas, escúchalas y dilas en voz alta. ¿Alguna sonaba distinto a como la decías? Esa es la primera que vas a practicar.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test de oído</a></div></section>`;
+<section class="card"><span class="eyebrow">Ponlo en práctica</span><p>Haz primero el test de oído: te dice qué 3 sonidos practicar. Después entra a cada uno y, antes de tocar ▶, lee el símbolo y prueba cómo sonaría la palabra. Recién ahí escúchala. ¿Sonaba distinto a como la decías? Esa es la que vas a practicar.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test de oído</a></div></section>`;
   }
 
   function test() {
