@@ -51,7 +51,7 @@ No diagnostiques el inglés sin ver su inglés.
 | No sabe la regla (no usa present perfect, no arma preguntas, calcos del español) | Falta de base | La clase del **Módulo 3** que corresponda + Narrative Flow |
 | Lo dice, pero suena básico o a traducción; repite "very", "do", "make", "the problem is" | Vocabulario | **Color Method** |
 | En el papel le sale; en vivo se congela, sobre todo si la interrumpen o le preguntan | Tiempo real | **Role Play** + la clase del **Módulo 2** |
-| Le piden que repita, o ella no entiende a nativos que hablan rápido | Inteligibilidad / comprensión | Llevarlo a Flor (clase o lab) + **Módulo 4** (pronto) |
+| Le piden que repita, o ella no entiende a nativos que hablan rápido | Inteligibilidad / comprensión | Llevarlo a Flor (clase o lab) + **Módulo 4** (completo, en la sección Pronunciación de la app) |
 
 **Escaleras de frases:** cuando la traba es "no sé cómo decirlo sin sonar brusca / sin sonar débil", dale 2
 o 3 opciones de menos a más directas para la misma función, y que elija cuál es ella con esa persona.

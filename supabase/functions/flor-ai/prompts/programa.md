@@ -14,8 +14,8 @@ Semana 1 · Tu punto de partida:
 - Presentarte en la comunidad [comunidad · Comunidad]
 Semana 2 · Tu método:
 - Ver la clase «Tu método · The Delivery Method™» [clase · Start Here] → Lab: https://academy.breakingbarriers.site/courses/products/cfc2ef98-b6eb-4b49-a29c-1907b6682342/categories/0fd14824-786f-4dbe-b2d2-bb2c1824de22/posts/74dbb8dd-37e5-47e5-91c7-eb4c5d5a9b86 | Private: https://academy.breakingbarriers.site/courses/products/600ef15e-1eaf-472a-82f9-f1f9c3138273/categories/1c10e04a-271d-428a-89c0-fe3b8cc1eac1/posts/cf00b0b4-6117-460e-8783-212393c40bf3
-- Tu primer Producir: 1 o 2 minutos de una situación real [practica · Drive · 04]
-- Completar tu primer Weekly Report después de tu primer 1:1 con Flor [habito · Weekly report]
+- Tu primer Producir: 1 o 2 minutos de una situación real [practica · Drive · 04] → https://app.breakingbarriers.site/app/#feedback
+- Completar tu primer Weekly Report después de tu primer 1:1 con Flor [habito · Weekly report] → https://app.breakingbarriers.site/app/#weekly
 Semana 3 · Activa tu inglés:
 - M1.1 · My Professional Context [clase · Módulo 1] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/d4a20ab8-90e2-427a-814b-bd9c6c045091/posts/c0502ce4-17fd-441f-b420-8315647966eb
 - M1.2 · Your AT WORK Practice System [clase · Módulo 1] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/d4a20ab8-90e2-427a-814b-bd9c6c045091/posts/ac970186-05f7-4e82-8e13-ef25ffcaa54f
@@ -23,7 +23,7 @@ Semana 3 · Activa tu inglés:
 Semana 4 · Tus coaches:
 - M1.4 · Narrative Flow + corregir un texto tuyo [clase coach · Módulo 1 · Coaches] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/d4a20ab8-90e2-427a-814b-bd9c6c045091/posts/fdd0c13a-de41-491b-8235-b816ea5a587f
 - M1.5 · Color Method + subir el nivel de un mail [clase coach · Módulo 1 · Coaches] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/d4a20ab8-90e2-427a-814b-bd9c6c045091/posts/f4c28b22-b2a7-4404-a5ed-b9e43f6e8b3b
-- Cierre del Módulo 1: tus wins y lo que aprendiste [cierre · Comunidad]
+- Cierre del Módulo 1: tus wins y lo que aprendiste [cierre · Comunidad] (Ya terminaste las clases del Módulo 1. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 ### Mes 2 · Ordena tu mensaje · el QUÉ — al final del mes: Armas lo que quieres decir antes de hablar, aunque no lo tengas preparado.
 Semana 5 · Decir las ideas simple:
@@ -41,7 +41,7 @@ Semana 8 · Conectar y sostener la conversación:
 - M2 · Small Talk & Networking [clase playbook · Módulo 2] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/686e786a-3975-437e-98a7-b60a7f115798/posts/50ec7aca-66df-4039-ba90-c82a8a4185e5
 - M2 · Tus reuniones · Parte 1 [clase · Módulo 2] PRONTO
 - M2 · Tus reuniones · Parte 2 [clase · Módulo 2] PRONTO
-- Cierre del Módulo 2: tus wins y lo que aprendiste [cierre · Comunidad]
+- Cierre del Módulo 2: tus wins y lo que aprendiste [cierre · Comunidad] (Ya terminaste las clases del Módulo 2. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 ### Mes 3 · Pule tu inglés · el CÓMO — al final del mes: Detectas tú misma dónde se rompe tu inglés y lo corriges en el segundo intento.
 Semana 9 · Tu sistema verbal:
@@ -60,34 +60,29 @@ Semana 11 · Precisión:
 Semana 12 · Preguntar y reportar:
 - M3 · Questions & Indirect Questions [clase · Módulo 3] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/3aa37c22-88dd-460b-bbc6-bb5a22c0e9eb/posts/6eb79084-3227-4ab0-bfbb-03cb0d9cc256
 - M3 · Conditionals for Real Work Situations [clase · Módulo 3] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/3aa37c22-88dd-460b-bbc6-bb5a22c0e9eb/posts/e5e8c0cf-ba24-490e-a2e8-70f4aa642dc0
-- M3 · Reported Speech & Reporting Information [clase · Módulo 3] PRONTO
-- M3 · Passive Voice for Processes & Reporting [clase · Módulo 3] PRONTO
+- M3 · Reported Speech & Reporting Information [clase · Módulo 3] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/3aa37c22-88dd-460b-bbc6-bb5a22c0e9eb/posts/7938ffc2-a3a4-48c9-a807-c491d1c587b8
+- M3 · Passive Voice for Processes & Reporting [clase · Módulo 3] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/categories/3aa37c22-88dd-460b-bbc6-bb5a22c0e9eb/posts/813a95b2-81ac-4253-8c68-0ef927dc752c
 - M3 · Word Families & Nominalization [clase · Módulo 3] PRONTO
+- M3 · Phrasal Verbs at Work [clase · Módulo 3] PRONTO
+- M3 · Expresiones e idioms del trabajo [clase · Módulo 3] PRONTO
 - M3 · The Accuracy Challenge: tu Error Radar [clase evidencia · Módulo 3] PRONTO
-- Cierre del Módulo 3: tus wins y lo que aprendiste [cierre · Comunidad]
+- Cierre del Módulo 3: tus wins y lo que aprendiste [cierre · Comunidad] (Ya terminaste las clases del Módulo 3. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 ### Mes 4 · Understand & Be Understood — al final del mes: Entiendes más en reuniones y te entienden a la primera.
-Semana 13 · Los sonidos: las vocales:
-- M4 · Clase 1 · Bienvenida y el alfabeto fonético [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/75f22103-eac4-4967-b4ca-141d000cdf1d/lessons/54a6cda1-3653-4cfb-93c6-3b6d166c77ce
-- M4 · Clase 2 · Las vocales [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/51c56e66-f03a-4704-bd9b-9f91be61c8c4/lessons/d48d872f-9a9c-4538-a675-6e403860b91e
-- Practica las vocales en la app: test de oído, pares y la frase trampa [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia
-Semana 14 · Los sonidos: las consonantes:
-- M4 · Clase 3 · Las consonantes [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/aa21118c-0d65-4676-afce-0ae079b57894/lessons/649532aa-88a3-4c82-9c81-1966a9bc6857
-- Practica las consonantes en la app: ¿vibra o no vibra? y los sonidos uno por uno [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/vibra
-Semana 15 · La palabra:
-- M4 · Clase 4 · La palabra: la -ED y la -S [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/88d39d66-7908-4968-b944-1a72f01aede6/lessons/de9c60a9-cfd4-49d9-bf55-836fb8dbb68a
-- Practica la -ED en la app (y la -S) [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/ed
-- M4 · Clase 5 · Los sufijos [clase · Módulo 4] → https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/9487b1b1-e41b-477f-a1d0-c0ec705ee056/lessons/dee5e3f7-4d6f-4679-8fc5-e30e501a84de
-- Practica los sufijos en la app [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/sufijos
-Semana 16 · Llevarlo a tus reuniones:
-- M4 · Clase 6 · Letras mudas y sílaba fuerte [clase · Módulo 4] PRONTO
-- M4 · How English Really Sounds [clase · Módulo 4] PRONTO
-- M4 · Train Your Ear in Meetings [clase · Módulo 4] PRONTO
-- M4 · Pronunciation for Intelligibility · Parte 1 [clase · Módulo 4] PRONTO
-- M4 · Pronunciation for Intelligibility · Parte 2 [clase · Módulo 4] PRONTO
-- M4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta [clase playbook · Módulo 4] PRONTO
+Semana 13 · Los sonidos y tus vocales:
+- M4 · Clase 1 · Entender los sonidos y el IPA [clase · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/ipa
+- Haz el test con 10 palabras de tu industria: te marca tus 3 sonidos [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/test
+- M4 · Clase 2 · Las vocales. Empieza por las que te marcó el test [clase · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/vocales
+Semana 14 · Las consonantes:
+- M4 · Clase 3 · Las consonantes. Empieza por las que te marcó el test [clase · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/consonantes
+- Haz tu práctica de la semana: 9 palabras con tus 3 sonidos (cambian todos los lunes) [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/semana
+Semana 15 · Las palabras y la frase:
+- M4 · Clase 4 · La palabra: finales, letras mudas y acento [clase · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/palabra
+- M4 · Clase 5 · La frase: qué palabras llevan la fuerza [clase · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/frase
+Semana 16 · Llévalo a tu trabajo:
 - Escuchar una reunión real y anotar lo que no entendiste [practica · Tu trabajo]
 - Shadowing con frases de tu trabajo y la prueba del dictado [practica · Coaches]
+- Repite el test con tus 10 palabras y mira cuánto cambió [practica · Pronunciación] → https://app.breakingbarriers.site/app/#pronuncia/test
 - Cierre del Módulo 4: tus wins y lo que aprendiste [cierre · Comunidad] (Ya terminaste las clases del Módulo 4. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 ### Mes 5 · Own Your Voice — al final del mes: Hablas aunque no sea perfecto y tienes la evidencia de cuánto avanzaste.
@@ -98,7 +93,7 @@ Semana 18 · Hablar sin ser perfecta:
 - M5 · Hablar sin ser perfecta [clase playbook · Módulo 5] PRONTO
 Semana 19 y 20 · Tu cierre: tu antes y después:
 - Grabar tu Starting Point de nuevo [evidencia · Drive · 01]
-- Cierre del programa: tu antes y después (escucha tu primer Starting Point y el nuevo, ¿qué cambió?, wins) [cierre · Comunidad]
+- Cierre del programa: tu antes y después [cierre · Comunidad] (Escucha tu primer Starting Point y el nuevo. ¿Qué cambió en cómo hablas y en cómo te sientes? ¿Qué puedes hacer hoy que hace cinco meses no podías? ¿Qué quieres seguir practicando? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.)
 
 Hábitos de todas las semanas (desde la semana 2): Lunes: tu Weekly Report (es tu plan de la semana que empieza) · Hacer tu tarea de la semana (la de tu foco, arriba) y mandársela a Flor · Practicarla con el coach que corresponde y hacer el segundo intento · Aplicarlo en tu trabajo real · Tu encuentro en vivo (clase o lab)
 
@@ -155,7 +150,10 @@ Formato LAB: 01 · My wins from last week (¿Qué avances quiero reconocer y cel
 Formato 1:1: 01 · My wins from last week (¿Qué avances quiero reconocer y celebrar de la semana pasada?) · 02 · Where I am in AT WORK (¿En qué módulo y clase estoy actualmente? ¿Cómo me está resultando?) · 03 · My focus this week (¿Qué me comprometo a completar y entrenar esta semana?) · 04 · My training schedule · Training 1 (Reserva momentos concretos. Día / hora · Qué voy a entrenar · Material o situación real.) · 04 · My training schedule · Training 2 (Día / hora · Qué voy a entrenar · Material o situación real.) · 05 · Real situation I want to practice (¿Qué situación real de mi trabajo quiero practicar esta semana? La trabajamos en mi sesión 1:1.) · 06 · What I need from Flor (¿Hay algo que me esté frenando? ¿Necesito ayuda, feedback o claridad sobre algo?)
 
 ## Coaches para practicar (se instalan en su propio Claude desde "Mis coaches" de la app; adentro de la app solo está Flor AI)
-Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation para descargar: la pronunciación se trabaja con Flor, con las clases publicadas del Módulo 4 y con la práctica de la solapa [Pronunciación](#pronuncia) de la app (ahí practica la -ED en #pronuncia/ed, las consonantes en #pronuncia/vibra y los sufijos en #pronuncia/sufijos).
+Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation para descargar: la pronunciación se trabaja con Flor y con el Módulo 4, que está completo en la sección [Pronunciación](#pronuncia) de la app. Ninguna clase del Módulo 4 está en la academia: nunca la mandes ahí para pronunciación.
 
-## Secciones de la app de la alumna: Mi semana (su foco, su semana del camino, tareas, constancia del weekly), Mi camino, Flor AI (este chat), Pedir feedback (le manda a Flor texto, audio, video o archivo; Flor responde ahí mismo y se guarda en su carpeta de Drive), Weekly report, Mis coaches, Mi proceso (objetivo, Acuerdo de Trabajo, documentos), Mi progreso, Empieza acá (onboarding de su formato).
+## Secciones de la app de la alumna: Mi semana (su foco, sus tareas, su próxima clase del programa, el weekly, pedir feedback, su próximo encuentro y en qué módulo está), Mi camino (el programa módulo a módulo, con cada clase y su material), Mis coaches (instalarlos), Weekly report, Pedir feedback (le manda a Flor texto, audio, video o archivo; Flor responde ahí mismo y se guarda en su carpeta de Drive), Flor AI (este chat), Pronunciación (#pronuncia: el Módulo 4 completo), Entrena y descubre (#entrena), Mi progreso (con sus propios wins), Tus clases anteriores, Cómo funciona (#empieza: su onboarding).
+Pronunciación por dentro: Clase 1 el IPA (#pronuncia/ipa), test con 10 palabras de su industria que le marca sus 3 sonidos (#pronuncia/test), Clase 2 vocales (#pronuncia/vocales), Clase 3 consonantes (#pronuncia/consonantes), Clase 4 la palabra: finales -ED y -S, sufijos, letras mudas y acento (#pronuncia/palabra), Clase 5 la frase: qué palabras van fuertes (#pronuncia/frase). Y su práctica de cada semana (#pronuncia/semana): 9 palabras con sus 3 sonidos, 10 minutos; las palabras cambian todos los lunes y los sonidos siguen los mismos por unas 3 semanas. Primero hace el test. Si dice que tiene poco tiempo para pronunciación, mándala a esa práctica.
+Entrena y descubre: 15 preguntas de gramática del trabajo, unos 6 minutos. Cambian cada vez, vuelven sobre lo que le costó y se ajustan a cómo le va. Al final le dice qué temas reforzar.
+Ya no están en el menú (no las nombres ni las recomiendes): My Day y Wins de todas. Los wins se festejan en la comunidad de WhatsApp y se escriben en el weekly.
 Recesos fijos: del 21 de diciembre al 6 de enero y del 20 al 31 de julio.

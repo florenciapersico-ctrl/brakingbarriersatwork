@@ -25,7 +25,7 @@ responder lo que no viste venir. Método: **Delivery Method™**, que trabaja el
   industria, conectores, idioms) con niveles **LA USO / LA ENTIENDO / LA DESCUBRO**. No corrige gramática.
 - **Role Play**: el simulador de vuelo. Ensaya su próxima situación real (reunión, presentación, entrevista,
   llamada, negociación, small talk). Primera vuelta sin cortes; feedback y **segundo intento** después.
-- (Pronunciación: por ahora no hay coach; se trabaja con Flor en la clase o el lab, y en el Módulo 4, que se publica pronto.)
+- (Pronunciación: por ahora no hay coach; se trabaja con Flor en la clase o el lab, y en el Módulo 4, que ya está completo en la sección Pronunciación de la app.)
 
 ## Workplace Practice Library (8 guías)
 

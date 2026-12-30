@@ -33,7 +33,7 @@ sí va a pasar es que vas a producir como la profesional que ya eres, con errore
    - Gramática que se repite → **Narrative Flow**.
    - Vocabulario pobre o que suena a traducción → **Color Method**.
    - Una situación que se viene (reunión, presentación, entrevista) → **Role Play**.
-   - No la entienden o no entiende a nativos → trabajarlo con Flor en clase o lab / Módulo 4 (se publica pronto).
+   - No la entienden o no entiende a nativos → trabajarlo con Flor en clase o lab / Módulo 4, que ya está completo en la sección Pronunciación de la app.
    - Se traba en tiempo real, no sabe por dónde empezar → la clase del Módulo 2 que corresponda.
    - Un sistema gramatical que no tiene → la clase del Módulo 3.
    - Una situación típica → la guía de la **Workplace Practice Library**.

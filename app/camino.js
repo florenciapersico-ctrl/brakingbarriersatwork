@@ -177,7 +177,7 @@
       ] },
       { s: [14], titulo: 'Las consonantes', tareas: [
         T('m4con', 'M4 · Clase 3 · Las consonantes. Empieza por las que te marcó el test', 'clase', 'Pronunciación', { ir: '#pronuncia/consonantes' }),
-        T('m4son', 'Practica tus 3 sonidos: mira el clip, repite y grábate', 'practica', 'Pronunciación', { ir: '#pronuncia' })
+        T('m4son', 'Haz tu práctica de la semana: 9 palabras con tus 3 sonidos (cambian todos los lunes)', 'practica', 'Pronunciación', { ir: '#pronuncia/semana' })
       ] },
       { s: [15], titulo: 'Las palabras y la frase', tareas: [
         T('m4pal', 'M4 · Clase 4 · La palabra: finales, letras mudas y acento', 'clase', 'Pronunciación', { ir: '#pronuncia/palabra' }),

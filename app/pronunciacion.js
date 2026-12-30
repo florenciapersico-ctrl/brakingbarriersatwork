@@ -151,7 +151,8 @@
 ${propio && propio.palabras ? `<section class="card feature" id="mis-pal"><span class="eyebrow">${esc(propio.titulo || 'Lo que vimos con Flor')}</span><h2>Tus palabras de clase</h2><p class="muted small">${esc(propio.texto || '')}</p>
 ${propio.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span>${(propio.notas || {})[w] ? `<span class="small muted">${esc(propio.notas[w])}</span>` : ''}<button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}
 ${(propio.frases || []).length ? `<h3>Tus frases de clase</h3><p class="muted small">Dila 5 veces en voz alta, grábate y escúchate. Toca una palabra para oír el modelo.</p>${propio.frases.map((f) => `<div class="grab-pal"><p class="trampa">${f.split(' ').map((p) => `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>`).join(' ')}</p><div class="row"><button type="button" class="btn sm grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></div>`).join('')}` : ''}</section>` : ''}
-<section class="card feature"><span class="eyebrow">${mios.length ? (g.mios ? 'Tus sonidos para practicar' : 'Los sonidos que vimos con Flor') : 'Empieza por acá · 5 minutos'}</span>
+${tarjetaSemana()}
+<section class="card${mios.length ? '' : ' feature'}"><span class="eyebrow">${mios.length ? (g.mios ? 'Tus sonidos para practicar' : 'Los sonidos que vimos con Flor') : 'Empieza por acá · 5 minutos'}</span>
 ${mios.length
     ? `<h2>${g.mios ? 'Estos son tus 3 sonidos' : 'Empieza por estos 3 sonidos'}</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">${g.mios ? 'Volver a hacer el test' : 'Hacer el test con palabras de tu industria'}</a></div>`
     : `<h2>¿Qué sonidos te cuestan?</h2><p class="muted">Diez palabras de tu industria. Las dices, las escuchas en americano y comparas. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
@@ -446,15 +447,99 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
         guardar({ mios, test: new Date().toISOString(), puntaje: bien, primera: antes || { clave, bien } });
         zona.innerHTML = `<h3>${bien} de ${lista.length} te sonaron igual</h3>${antes ? `<p>La primera vez fueron <b>${antes.bien}</b>.</p>` : ''}<p>${orden.length >= 3 ? 'Estos son los 3 sonidos que te conviene practicar primero:' : orden.length ? 'Empieza por lo que marcaste. El resto te lo sugiero porque ayuda mucho a la claridad:' : 'No marcaste ninguna diferencia. Igual te sugiero estos, porque ayudan mucho a la claridad:'}</p>
 <div class="sonidos mini">${mios.map(ficha).map((x) => `<a class="sonido mio" href="#pronuncia/${x.id}"><span class="ipa">${esc(x.ipa)}</span><b>${esc(x.nombre)}</b><span class="small muted">${esc(x.ej)}</span></a>`).join('')}</div>
-<p class="small muted">Practica uno por día: escucha, dilo y grábate. Y cuéntale a Flor en tu weekly cuáles son.</p><div class="row"><a class="btn" href="#pronuncia/${mios[0]}">Empezar con ${esc(ficha(mios[0]).nombre)}</a></div>`;
+<p class="small muted">Con estos 3 sonidos se arma tu práctica de cada semana. Cuéntale a Flor en tu weekly cuáles son.</p><div class="row"><a class="btn" href="#pronuncia/semana">Empezar mi práctica de la semana</a><a class="btn ghost" href="#pronuncia/${mios[0]}">Ver cómo se hace ${esc(ficha(mios[0]).nombre)}</a></div>`;
       };
       paso();
     };
   }
 
+  // ---------- Práctica semanal (Flor, 30/12) ----------
+  // Mismos sonidos durante 3 semanas y palabras nuevas cada lunes: primero de su industria, después de trabajo en general.
+  // Las que marcó «Todavía no» vuelven la semana siguiente. Se arma sola y queda en el navegador de la alumna.
+  const BANCO = window.ATW_PALABRAS, POR_SONIDO = 3, SEMANAS = 3;
+  const lunes = (d = new Date()) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+  const misSonidos = () => { const g = guardado(); return (g.mios || propio().sonidos || []).filter((x) => ficha(x)); };
+  function bancoDe(son) {
+    const ind = miIndustria(), deTest = IND.test(ind).filter((w) => w[2].some((c) => c[0] === son)).map((w) => [w[0], (w[2].find((c) => c[0] === son) || [])[1]]);
+    const base = POR_ID[son] ? POR_ID[son].palabras.map((w) => [w, '']) : [];
+    const vistos = {}, sal = [];
+    // Las del test van al final: ya las conoce.
+    [[BANCO.industria(ind, son), 0], [BANCO.general(son), 1], [base, 2], [deTest, 3]].forEach(([l, orden]) => l.forEach(([w, pista]) => { if (!vistos[w]) { vistos[w] = 1; sal.push([w, pista || '', orden]); } }));
+    return sal;
+  }
+  function semana() {
+    const g = guardado(), sons = misSonidos(), hoy = lunes(), s = g.sem;
+    if (!sons.length) return null;
+    if (s && s.lunes === hoy && s.sons.join() === sons.join() && s.ind === miIndustria()) return s;
+    const mismaTanda = s && s.sons.join() === sons.join(), vistas = Object.assign({}, g.semVistas), n = (g.semN || 0) + 1;
+    const vuelven = Object.entries(g.semVuelven || {});
+    const lista = [];
+    sons.forEach((son) => {
+      const banco = bancoDe(son).filter(([w]) => !lista.some((x) => x[0] === w)), mias = [];
+      // Hasta 1 por sonido de las que le costaron; el resto, nuevas.
+      const vuelve = vuelven.filter(([w, x]) => x === son && (n - (vistas[w] || 0) > 1 || !(g.semRep || {})[w])).map(([w]) => banco.find((b) => b[0] === w)).filter(Boolean).sort((p, q) => (vistas[p[0]] || 0) - (vistas[q[0]] || 0))[0];
+      if (vuelve) mias.push([vuelve[0], son, vuelve[1], 1]);
+      banco.filter(([w]) => !mias.some((x) => x[0] === w)).map((b) => [Math.random(), b])
+        .sort((p, q) => (vistas[p[1][0]] || 0) - (vistas[q[1][0]] || 0) || p[1][2] - q[1][2] || p[0] - q[0])
+        .slice(0, POR_SONIDO - mias.length).forEach(([, [w, pista]]) => mias.push([w, son, pista, 0]));
+      lista.push(...mias);
+    });
+    lista.forEach(([w]) => (vistas[w] = n));
+    // Se cuentan las semanas en que practicó, no las que pasaron.
+    const practico = s && Object.keys(s.hechas).length > 0;
+    const nueva = { lunes: hoy, sons, ind: miIndustria(), n: mismaTanda ? s.n + (practico && s.lunes !== hoy ? 1 : 0) : 1, lista, hechas: {} };
+    guardar({ sem: nueva, semVistas: vistas, semN: n, semRep: Object.fromEntries(lista.filter((x) => x[3]).map((x) => [x[0], 1])) });
+    return nueva;
+  }
+  const hechasDe = (s) => s.lista.filter(([w]) => s.hechas[w]).length;
+  function tarjetaSemana() {
+    const s = semana(); if (!s) return '';
+    const h = hechasDe(s), t = s.lista.length;
+    return `<section class="card feature"><span class="eyebrow">Tu práctica de esta semana · 10 minutos</span><h2>${h >= t ? '¡Práctica de la semana lista!' : h ? `Vas ${h} de ${t}` : `${t} palabras con tus ${s.sons.length} sonidos`}</h2><p class="muted">${h >= t ? 'El lunes tienes palabras nuevas. Mientras tanto, usa una de estas en una reunión real.' : 'Palabras de tu trabajo que cambian todos los lunes. Los sonidos son los mismos por unas semanas, para que de verdad se te queden.'}</p><div class="row"><a class="btn" href="#pronuncia/semana">${h >= t ? 'Volver a escucharlas' : h ? 'Seguir' : 'Empezar'}</a></div></section>`;
+  }
+  function vistaSemana() {
+    const cab = `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Módulo 4 · 10 minutos por semana</span><h1>Tu práctica de esta semana</h1></div></div>`;
+    const s = semana();
+    if (!s) return `${cab}<section class="card"><h3>Primero, tus sonidos</h3><p class="muted">Haz el test con 10 palabras de tu industria. Con eso se arma tu práctica de cada semana.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div></section>`;
+    return `${cab}<p class="muted intro">Tus sonidos: ${s.sons.map((x) => `<a href="#pronuncia/${x}">${esc(ficha(x).nombre)}</a>`).join(' · ')}. Dila, escúchala, grábate y compara. Puedes parar y seguir otro día.</p><section class="card" id="sem-zona"></section>`;
+  }
+  function montarSemana() {
+    const zona = $('#sem-zona'); if (!zona) return;
+    const s = semana();
+    const marcar = (w, son, si) => {
+      s.hechas[w] = si ? 'si' : 'no';
+      const v = Object.assign({}, guardado().semVuelven); if (si) delete v[w]; else v[w] = son;
+      guardar({ sem: s, semVuelven: v });
+    };
+    const fin = () => {
+      const faltan = s.lista.filter(([w]) => s.hechas[w] === 'no'), eje = s.sons[(s.n - 1) % s.sons.length];
+      zona.innerHTML = `<h2>${s.lista.length - faltan.length} de ${s.lista.length} te salieron</h2>
+<p>${faltan.length ? `Estas pueden volver en las próximas semanas, para que las practiques otra vez: <b>${faltan.map(([w]) => esc(w)).join(', ')}</b>.` : '¡Todas! El lunes tienes palabras nuevas.'}</p>
+<h3>Ahora llévalas a tu trabajo</h3><p>Elige una y úsala esta semana en una reunión o en una llamada. Antes, dila dentro de una frase tuya, en voz alta. Una sola, pero de verdad.</p>
+<div class="pares">${s.lista.map(([w]) => pill(w)).join('')}</div>
+${s.n >= SEMANAS ? `<p><b>Ya practicaste ${s.n} semanas con estos sonidos.</b> Repite el test y mira cuánto cambió: si ya te salen, te marca otros.</p><div class="row"><a class="btn" href="#pronuncia/test">Repetir el test</a></div>` : `<div class="row"><a class="btn" href="#pronuncia/${eje}">Practicar ${esc(ficha(eje).nombre)}</a></div>`}
+<div class="row"><button type="button" class="btn ghost sm" id="sem-otra">Repasar las ${s.lista.length} otra vez</button></div>`;
+      $('#sem-otra').onclick = () => { let i = 0; const sig = () => (i < s.lista.length ? paso(s.lista[i++], i, sig) : fin()); sig(); };
+    };
+    const paso = ([w, son, pista, vuelve], n, sigue) => {
+      const f = ficha(son);
+      zona.innerHTML = `<p class="small muted">${n} de ${s.lista.length} · ${esc(f.nombre)}${vuelve ? ' · esta te costó antes' : ''}</p><p class="tirada">${esc(w)}</p>
+<p class="muted small">${esc(pista ? pista.charAt(0).toUpperCase() + pista.slice(1) : f.como || 'Fíjate dónde va la fuerza.')}</p>
+<div class="row"><button type="button" class="btn ghost" id="sem-oir">▶ Escuchar</button></div>
+<div class="row grab-pal"><button type="button" class="btn" id="sem-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>
+<div class="row" style="margin-top:16px"><button type="button" class="btn sm" id="sem-si">✓ Me sale</button><button type="button" class="btn ghost sm" id="sem-no">Todavía no</button></div>`;
+      $('#sem-oir').onclick = () => sonar(w, 'us');
+      const rec = $('#sem-rec'); grabador(rec, rec.parentElement.querySelector('audio'));
+      $('#sem-si').onclick = () => { marcar(w, son, true); sigue(); };
+      $('#sem-no').onclick = () => { marcar(w, son, false); sigue(); };
+    };
+    const seguir = () => { const i = s.lista.findIndex(([w]) => !s.hechas[w]); if (i < 0) return fin(); paso(s.lista[i], i + 1, seguir); };
+    seguir();
+  }
+
   window.ATW_PRON = {
-    html(id) { if (id === 'test') return test(); if (id === 'ipa') return ipa(); if (CLASES[id]) return clase(id); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
-    mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
-    palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(IND ? IND.palabras() : []))]
+    html(id) { if (id === 'test') return test(); if (id === 'semana') return vistaSemana(); if (id === 'ipa') return ipa(); if (CLASES[id]) return clase(id); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
+    mount(id) { if (id === 'test') { montar(); return montarTest(); } if (id === 'semana') { montar(); return montarSemana(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
+    palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(IND ? IND.palabras() : [], BANCO.todas()))]
   };
 })();

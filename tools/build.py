@@ -62,7 +62,7 @@ for (const m of P.camino) {
   for (const s of m.semanas) {
     L.push(`Semana ${s.s.join(' y ')} · ${s.titulo}:`);
     for (const t of s.tareas) {
-      let link = t.link || '';
+      let link = t.pronto ? '' : t.link || (t.ir ? 'https://app.breakingbarriers.site/app/' + t.ir : '');
       if (t.onb) link = `Lab: ${P.onbLinks.LAB[t.onb]} | Private: ${P.onbLinks['1:1'][t.onb]}`;
       L.push(`- ${t.texto} [${t.tipo} · ${t.donde}]${t.pronto ? ' PRONTO' : ''}${link ? ' → ' + link : ''}${t.nota ? ' (' + t.nota + ')' : ''}`);
     }
@@ -84,12 +84,23 @@ L.push(P.carpetas.map(([n, t, d]) => `${n} · ${t}: ${d}`).join(' · '));
 L.push('\n## Weekly report (lunes, en la sección "Weekly report" de la app). Es el plan de la semana que empieza, no un resumen.');
 for (const f of ['LAB', '1:1']) L.push(`Formato ${f}: ` + P.weeklyPorFormato[f].map(([, l, h]) => `${l} (${h})`).join(' · '));
 L.push('\n## Coaches para practicar (se instalan en su propio Claude desde "Mis coaches" de la app; adentro de la app solo está Flor AI)');
-L.push('Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation: la pronunciación se trabaja con Flor y en el Módulo 4 (pronto).');
-L.push('\n## Secciones de la app de la alumna: Mi semana (su foco, su semana del camino, tareas, constancia del weekly), Mi camino, Flor AI (este chat), Pedir feedback (le manda a Flor texto, audio, video o archivo; Flor responde ahí mismo y se guarda en su carpeta de Drive), Weekly report, Mis coaches, Mi proceso (objetivo, Acuerdo de Trabajo, documentos), Mi progreso, Empieza acá (onboarding de su formato).');
+L.push('Role Play (ensayar reuniones, presentaciones, entrevistas, llamadas), Narrative Flow (gramática de textos reales), Color Method (vocabulario profesional), Interview Me · Career Coach (entrevistas, CV, LinkedIn), Flor AI y Onboarding también como skills. No hay coach de Pronunciation para descargar: la pronunciación se trabaja con Flor y con el Módulo 4, que está completo en la sección [Pronunciación](#pronuncia) de la app. Ninguna clase del Módulo 4 está en la academia: nunca la mandes ahí para pronunciación.');
+L.push('\n## Secciones de la app de la alumna: Mi semana (su foco, sus tareas, su próxima clase del programa, el weekly, pedir feedback, su próximo encuentro y en qué módulo está), Mi camino (el programa módulo a módulo, con cada clase y su material), Mis coaches (instalarlos), Weekly report, Pedir feedback (le manda a Flor texto, audio, video o archivo; Flor responde ahí mismo y se guarda en su carpeta de Drive), Flor AI (este chat), Pronunciación (#pronuncia: el Módulo 4 completo), Entrena y descubre (#entrena), Mi progreso (con sus propios wins), Tus clases anteriores, Cómo funciona (#empieza: su onboarding).\nPronunciación por dentro: Clase 1 el IPA (#pronuncia/ipa), test con 10 palabras de su industria que le marca sus 3 sonidos (#pronuncia/test), Clase 2 vocales (#pronuncia/vocales), Clase 3 consonantes (#pronuncia/consonantes), Clase 4 la palabra: finales -ED y -S, sufijos, letras mudas y acento (#pronuncia/palabra), Clase 5 la frase: qué palabras van fuertes (#pronuncia/frase). Y su práctica de cada semana (#pronuncia/semana): 9 palabras con sus 3 sonidos, 10 minutos; las palabras cambian todos los lunes y los sonidos siguen los mismos por unas 3 semanas. Primero hace el test. Si dice que tiene poco tiempo para pronunciación, mándala a esa práctica.\nEntrena y descubre: 15 preguntas de gramática del trabajo, unos 6 minutos. Cambian cada vez, vuelven sobre lo que le costó y se ajustan a cómo le va. Al final le dice qué temas reforzar.\nYa no están en el menú (no las nombres ni las recomiendes): My Day y Wins de todas. Los wins se festejan en la comunidad de WhatsApp y se escriben en el weekly.');
 L.push('Recesos fijos: del 21 de diciembre al 6 de enero y del 20 al 31 de julio.');
 console.log(L.join('\n'));
 """
     return subprocess.run(['node', '-e', js, R], capture_output=True, text=True, check=True).stdout
+
+
+def sincronizar():
+    """Solo pone al día en programa.md lo que cambió en la app (camino y secciones), sin tocar lo editado a mano."""
+    nuevo, ruta = programa(), os.path.join(OUT, 'programa.md')
+    viejo = open(ruta, encoding='utf-8').read()
+    def corte(t, desde, hasta): i = t.index(desde); return i, t.index(hasta, i)
+    for desde, hasta in [('### Mes 1', '\nHábitos de todas'), ('Role Play (ensayar', '\n\n## Secciones'), ('## Secciones de la app', '\nRecesos fijos')]:
+        a, b = corte(viejo, desde, hasta); c, d = corte(nuevo, desde, hasta)
+        viejo = viejo[:a] + nuevo[c:d] + viejo[b:]
+    open(ruta, 'w', encoding='utf-8').write(viejo)
 
 
 ADAPTACION = """# CÓMO USAR ESTAS INSTRUCCIONES DENTRO DE LA APP DE AT WORK
@@ -167,7 +178,7 @@ clase ni una terapeuta. Existes para cinco cosas, y nada más:
 
 ### Links: todo lo que nombras se puede tocar
 - Cada sección de la app que nombres va como link markdown, con su nombre: [Mi semana](#semana), [Mi camino](#camino),
-  [Empieza acá](#empieza), [Pedir feedback](#feedback), [Weekly report](#weekly), [Wins de todas](#wins),
+  [Empieza acá](#empieza), [Pedir feedback](#feedback), [Weekly report](#weekly), [Pronunciación](#pronuncia), [Entrena y descubre](#entrena),
   [Mis coaches](#coaches), [Mi proceso](#proceso), [Mi progreso](#progreso). Nunca escribas "en la sección X del menú"
   sin el link. Ejemplo: "Los instalas desde [Mis coaches](#coaches): son 5 minutos, una sola vez."
 - Cada clase que recomiendes va como link markdown con su nombre y el link exacto de DATOS VIGENTES:
@@ -449,6 +460,8 @@ que la haya pronunciado mal (Flor, 16/11). Trabaja así:
         print('prompt', n, len(t), 'caracteres')
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and '--app' in __import__('sys').argv:
+    sincronizar()
+elif __name__ == '__main__':
     zips()
     prompts()
