@@ -199,6 +199,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
   // Clase 1: la introducción al IPA, sin salir de la app (Flor, 30/12).
   function ipa() {
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Para consultar</span><h1>Entender los sonidos y el IPA</h1></div></div>
+${VID ? VID.html('ipa') : ''}
 <section class="card"><p>En español lees casi todo como se escribe. En inglés, no: hay 26 letras y unos 40 sonidos. Por eso, si te guías por la letra, te confundes. Escucha estas tres. Las tres tienen <b>ea</b> y suenan distinto:</p><div class="pares">${pill('team')}${pill('head')}${pill('great')}</div>
 <p>El IPA es el alfabeto que muestra cómo suena una palabra, no cómo se escribe. Es lo que ves entre barras en el diccionario: <span class="ipa">/tiːm/</span>. No tienes que memorizarlo. Tienes que saber leer cuatro pistas.</p></section>
 <section class="card"><span class="eyebrow">Las 4 pistas</span><ul class="dates">
