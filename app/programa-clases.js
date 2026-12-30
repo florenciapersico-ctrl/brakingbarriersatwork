@@ -79,6 +79,8 @@
   const nombre = (t) => t.texto.replace(/^Ver la clase «(.+)»$/, '$1').replace(/^M\d(\.\d+)? · /, '').replace(/ \+ .*/, '');
   const academia = (t) => t.link || (P.onbLinks['1:1'] || {})[t.onb] || '';
 
+  const clavesCB = P.clarityClaves || {};
+
   // ---------- Videos ----------
   let videos = null, pidiendo = null;
   const sesion = () => { try { const x = JSON.parse(localStorage.getItem('sb-mcjjzpuvvorugqpjyxza-auth-token')); return x && x.access_token; } catch (e) { return ''; } };
@@ -98,6 +100,18 @@
     if (!s || !s.access_token || !s.user) return Promise.resolve(yo);
     return fetch(BASE.replace(/clases_video.*/, 'perfiles?select=rol,formato,camino_hecho&id=eq.' + s.user.id), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + s.access_token } })
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => { if (l[0]) yo = l[0]; return yo; }).catch(() => yo);
+  }
+  // «Llévalo a tu trabajo» pensado para ella (tabla practica_clase). Flor ve la versión de todas.
+  let propia = {}, deTodas = null;
+  function traerPropia() {
+    const tok = sesion(); if (!tok || !yo) return Promise.resolve(false);
+    const adm = yo.rol === 'admin';
+    return fetch(BASE.replace(/clases_video.*/, 'practica_clase?select=clase,texto' + (adm ? ',visible,perfiles(apodo)&order=clase' : '')), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => {
+        if (adm) { deTodas = {}; l.forEach((x) => (deTodas[x.clase] = deTodas[x.clase] || []).push([(x.perfiles || {}).apodo || '', x.texto, x.visible])); }
+        else { propia = {}; l.forEach((x) => (propia[x.clase] = x.texto)); }
+        return true;
+      }).catch(() => false);
   }
   const formato = () => verComo || (yo && (yo.formato === 'LAB' ? 'LAB' : '1:1')) || '';
   const hechas = () => (yo && yo.rol !== 'admin' && yo.camino_hecho) || [];
@@ -132,7 +146,7 @@ ${secs.join('')}</div>`;
   function pasoOnb(id) {
     const f = formato(), O = P.onboardingPorFormato[f];
     const li = (l) => `<ul class="dates">${l.map(([a, b]) => `<li><b>${esc(a)}</b> · ${esc(b)}</li>`).join('')}</ul>`;
-    if (id === 'onb1') return `<section class="card"><span class="eyebrow">Antes de seguir</span><p>Ve los pasos en orden y aplica cada uno antes de pasar al siguiente. Entender cómo funciona todo lleva una o dos semanas, y es normal.</p>${O.nota ? `<p class="small muted">${esc(O.nota)}</p>` : ''}<p class="small muted">Cuando el video dice «debajo de este video tienes el link», todos tus links están en <a href="#empieza">Cómo funciona</a>.</p></section>`;
+    if (id === 'onb1') return `<section class="card"><span class="eyebrow">Antes de seguir</span><p>Ve los pasos en orden y aplica cada uno antes de pasar al siguiente. Entender cómo funciona todo lleva una o dos semanas, y es normal.</p>${O.nota ? `<p class="small muted">${esc(O.nota)}</p>` : ''}<p class="small muted">Cuando el video dice «debajo de este video tienes el link», todos tus links están en <a href="#empieza">Ayuda</a>.</p></section>`;
     if (id === 'onb2') {
       const l = O.links.filter((x) => /^https/.test(x[2]) && !/WhatsApp|onboarding/i.test(x[0])), com = O.links.find((x) => /Comunidad/.test(x[0]));
       return `<section class="card"><span class="eyebrow">Así es tu semana</span>${li(O.semana)}${l.length ? `<div class="row">${l.filter((x, i) => l.findIndex((y) => y[2] === x[2]) === i).map((x) => `<a class="btn ghost" href="${esc(x[2])}" target="_blank" rel="noopener">${/meet\.google/.test(x[2]) ? 'Entrar a mi lab' : 'Agendar mi 1:1'}</a>`).join('')}</div>` : ''}</section>
@@ -173,6 +187,11 @@ ${com ? `<section class="card"><span class="eyebrow">Tu comunidad</span><p>Únet
     if (b.dataset.ir) { const z = document.getElementById(b.dataset.ir); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     traer().then((v) => { const z = document.getElementById('pc-skillvideo'); if (z) z.innerHTML = v.skills ? marco(v.skills, 'Cómo instalar tus skills en Claude') : '<p class="muted">No pudimos cargar el video. Usa la guía con imágenes.</p>'; });
   });
+  function llevalo(id) {
+    const gen = (APLICA[id] || [])[1]; if (!gen) return '';
+    const todas = (deTodas || {})[id] || [];
+    return `<section class="card feature"><span class="eyebrow">Llévalo a tu trabajo esta semana${propia[id] ? ' · pensado para ti' : ''}</span><p>${esc(propia[id] || gen)}</p></section>${todas.length ? `<section class="card"><details><summary>Solo lo ves tú, Flor: qué le decimos a cada una en esta clase (${todas.length})</summary><ul class="dates">${todas.map(([n, t, v]) => `<li><b>${esc(n)}</b>${v ? '' : ' (oculto)'} · ${esc(t)}</li>`).join('')}</ul><p class="small muted">Las demás ven la versión general.</p></details></section>` : ''}`;
+  }
   function clase(id) {
     const { t, onb } = T[id], [, aplica, coach] = APLICA[id] || [], de = deQue(id), paso = PASOS.indexOf(id), i = ORDEN.indexOf(id), sig = ORDEN[i + 1];
     const mod = /Módulo \d/.exec(t.donde), que = t.wsNombre || (/playbook/.test(t.tipo) || t.sube === 'playbook' ? 'tu playbook' : 'tu worksheet');
@@ -182,9 +201,9 @@ ${SKILL[id] ? skillAntes(id) : ''}${paso >= 0 ? selector() : ''}
 <section class="card"><div class="pc-video" id="pc-video"><p class="muted">Cargando tu clase…</p></div></section>
 ${t.ws ? `<section class="card"><span class="eyebrow">Tu material</span><p>Tenlo abierto mientras miras la clase y ve completándolo con tu caso.</p><div class="row"><a class="btn" href="${esc(bajar(t.ws))}" target="_blank" rel="noopener">⬇ Descargar ${esc(que)}</a>${t.slides ? `<a class="btn ghost" href="${esc(bajar(t.slides))}" target="_blank" rel="noopener">⬇ Las slides de la clase</a>` : ''}${t.sube === 'no' ? '' : '<a class="btn ghost" href="#feedback">Mandárselo a Flor</a>'}</div></section>` : ''}
 ${onb ? pasoOnb(id) : ''}${SKILL[id] ? skillDespues(id) : ''}
-${aplica ? `<section class="card feature"><span class="eyebrow">Llévalo a tu trabajo esta semana</span><p>${esc(aplica)}</p></section>` : ''}
+<div id="pc-aplica">${llevalo(id)}</div>
 ${coach ? practica(id, coach) : ''}
-${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas repasar la teoría</summary><ul class="dates">${t.cb.map((x) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul></details></section>` : ''}
+${(t.cb || []).length ? `<section class="card"><span class="eyebrow">Si necesitas repasar la teoría</span><p>Elige el tema y mira la clase aquí mismo. No hace falta que veas todas: solo la que te haga dudar.</p><div class="pc-lista">${t.cb.concat(t.cbMas || []).map((x) => { const k = 'cb-' + clavesCB[clave(x.u)]; return `<details class="pc-repaso" data-cb="${esc(k)}"><summary><b>▶ ${esc(x.t.replace(/^\d\.\d /, ''))}</b>${x.d ? ` <span class="small muted">· ${esc(x.d)}</span>` : ''}</summary><div class="pc-video"></div></details>`; }).join('')}</div></section>` : ''}
 <section class="card">${paso >= 0 ? `<div class="row"><a class="btn" href="#clase/${sig}">${paso < PASOS.length - 1 ? 'Siguiente paso' : 'Empezar el Módulo 1'}: ${esc(nombre(T[sig].t))}</a></div>` : `<p>¿Ya la viste? Márcala en Mi camino, así sabes siempre cuál sigue.</p><div class="row"><a class="btn" href="#camino">Ir a Mi camino</a>${sig ? `<a class="btn ghost" href="#clase/${sig}">Siguiente: ${esc(nombre(T[sig].t))}</a>` : ''}</div>`}</section></div>`;
   }
   // ---------- Practícalo con tu situación real: escribe su caso y la app le arma el mensaje para el coach ----------
@@ -195,8 +214,31 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
     'Narrative Flow': ['Pega aquí algo que hayas escrito o dicho en inglés esta semana.', 'Ej.: un mail, un mensaje, o cómo contarías un avance de tu proyecto.', 'Muéstrame dónde están mis errores, sobre todo los que tienen que ver con esta clase, para que los corrija yo. Después dime cuáles son los 2 que más me conviene entrenar.'],
     'Color Method': ['Pega aquí algo que vayas a decir o escribir en inglés esta semana.', 'Ej.: la apertura de tu presentación o un mail para un cliente.', 'Ayúdame a que suene más profesional sin dejar de sonar a mí. Quiero quedarme con 3 expresiones que pueda usar esta misma semana.']
   };
+  // La pregunta de cada clase: [qué contar, ejemplo, cómo armar la escena]. Sin línea acá, usa la general del coach.
+  const PREG = {
+    '5.2': ['¿Qué idea tienes que explicar esta semana, y a quién?', 'Ej.: por qué nos conviene cambiar de proveedor, a mi jefa.', 'Pídeme que te explique mi idea en menos de un minuto. Si me voy por las ramas, pregúntame: «So, what\'s your main point?».'],
+    '5.3': ['¿Qué tienes que explicar, y qué 3 palabras vas a tener prohibidas?', 'Ej.: explicar un envío atrasado sin decir warehouse, delay ni customs.', 'Pídeme que te lo explique. Si digo una de mis palabras prohibidas, frena y pídeme que la diga de otra forma.'],
+    '6.1': ['¿Qué reunión tienes, y qué quieres que pase cuando termine?', 'Ej.: el jueves hablo con mi jefa y quiero que apruebe una semana más.', 'Abre la reunión y deja que yo dé mi mensaje. Al final dime si te quedó claro qué necesito.'],
+    '6.2': ['¿En qué reunión te cuesta más participar? ¿Qué pasa ahí?', 'Ej.: en la weekly con el equipo global. Hablan rápido y no encuentro el momento.', 'Haz de dos colegas que hablan seguido y casi no me dejan espacio. Tengo que interrumpir, pedir que repitan y recuperar mi turno.'],
+    '7.1': ['¿Qué números tienes que contar esta semana?', 'Ej.: los costos subieron de 2 a 2,5 millones. Puedes cambiar las cifras.', 'Pregúntame por mis números: cuánto es, cuánto cambió y por qué. Pídeme que repita uno.'],
+    '7.2': ['¿Qué presentación tienes, para quién, y qué quieres que decidan?', 'Ej.: los resultados del trimestre, a dos directores, para que aprueben el presupuesto.', 'Haz de mi audiencia. Escucha mi apertura y dime si te quedó claro de qué voy a hablar y qué quiero de ti.'],
+    '7.3': ['¿Qué presentas, y qué 3 preguntas te preocupa que te hagan?', 'Ej.: presento el avance del proyecto. Me preocupa que pregunten por qué costó más.', 'Hazme esas tres preguntas y otras dos que no me espere, de a una. Interrúmpeme una vez mientras presento.'],
+    '8.2': ['¿Con quién vas a conversar un rato antes de una reunión o en un evento?', 'Ej.: con un cliente de Estados Unidos, dos minutos antes de empezar la llamada.', 'Conversa conmigo de algo que no sea trabajo. Si no te pregunto nada de vuelta, deja que la conversación se apague.'],
+    '9.2': ['Escribe 3 frases de tu trabajo: algo que haces siempre, algo que estás haciendo hoy y algo que ya terminaste.', 'Ej.: I send the report every Monday…'],
+    '9.6': ['Cuenta un proyecto tuyo: cómo empezó, en qué está hoy y qué ya lograste.', 'Ej.: We started in May. Now we are testing…'],
+    '9.3': ['Cuenta tu semana: una reunión ya agendada, un plan, algo que decides ahora y una fecha límite.', 'Ej.: I\'m meeting the client on Thursday…'],
+    '10.1': ['Escribe 4 frases de tu trabajo: una con want, una con need, una con enjoy y una con decide.', 'Ej.: I need to finish the budget. I enjoy working with…'],
+    '10.2': ['Escribe 3 frases que sueles decir y que sospechas que vienen del español.', 'Ej.: I am agree. It depends of the client.'],
+    '11.1': ['Pega aquí un mail que hayas enviado esta semana.', 'Cualquiera sirve, aunque sea corto.'],
+    '11.2': ['Escribe quién es cada persona de tu equipo y de qué se trata tu proyecto, en frases separadas.', 'Ej.: Ana works in finance. She approves the budget.'],
+    '11.3': ['¿Qué tienes que pedir, recomendar o exigir esta semana?', 'Ej.: necesito que el equipo entregue el viernes sí o sí.', 'Resístete un poco a lo que te pido, para que yo tenga que elegir con cuánta fuerza decirlo.'],
+    '12.1': ['¿Qué necesitas averiguar esta semana, y a quién se lo vas a preguntar?', 'Ej.: a la fábrica, cuándo sale el pedido y quién lo aprobó.', 'Respóndeme corto y sin dar todos los datos, para que yo tenga que seguir preguntando.'],
+    '12.2': ['¿Qué riesgo o qué propuesta tienes que plantear?', 'Ej.: si no sumamos a alguien, el proyecto se atrasa un mes.', 'Pregúntame varias veces «What happens if…?», con escenarios distintos.'],
+    '12.3': ['¿Qué te dijo alguien en tu última reunión? Ahora cuéntaselo a tu jefa, o a alguien que no estuvo.', 'Ej.: el proveedor dijo que entregaba el lunes y me preguntó si podíamos esperar.', 'No estuviste en esa reunión y quieres saber qué dijo cada persona. Pregúntame «What did they say?» y «Did they ask about…?».'],
+    '12.5': ['Cuenta en qué está un proceso o un problema, sin decir quién lo hizo.', 'Ej.: The report was sent on Monday, but the numbers were not updated…']
+  };
   function practica(id, coach) {
-    const [preg, ej] = PIDE[coach];
+    const [preg, ej] = PREG[id] || PIDE[coach];
     return `<section class="card"><span class="eyebrow">Practícalo con tu situación real</span><p><label for="pc-caso"><b>${esc(preg)}</b></label></p>
 <textarea id="pc-caso" rows="4" placeholder="${esc(ej)}">${esc(casos()[id] || '')}</textarea>
 <p class="small muted">Si es confidencial, cambia nombres y cifras. Lo que escribes queda en tu dispositivo.</p>
@@ -212,16 +254,25 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
     const b = e.target.closest && e.target.closest('#pc-copiar'); if (!b) return;
     const id = b.dataset.id, [de, , coach] = APLICA[id], caja = document.getElementById('pc-caso'), ok = document.getElementById('pc-ok'), caso = caja.value.trim();
     if (!caso) { ok.textContent = 'Primero escribe tu situación, aunque sea en una línea. En español está bien.'; caja.focus(); return; }
-    const txt = `${coach}\n\nAcabo de ver la clase «${nombre(T[id].t)}» de AT WORK. ${de}\n\n${coach === 'Role Play' ? 'Mi situación real' : 'Mi texto'}:\n${caso}\n\n${PIDE[coach][2]}`;
+    const txt = `${coach}\n\nAcabo de ver la clase «${nombre(T[id].t)}» de AT WORK. ${de}\n\n${coach === 'Role Play' ? 'Mi situación real' : 'Mi texto'}:\n${caso}\n\n${propia[id] ? 'Flor me sugirió practicar esto: ' + propia[id] + '\n\n' : ''}${(PREG[id] || [])[2] ? PREG[id][2] + ' ' : ''}${PIDE[coach][2]}`;
     try { await navigator.clipboard.writeText(txt); ok.innerHTML = '✓ <b>Copiado.</b> Pégalo en un chat nuevo de tu Claude. Después cuéntale a Flor en tu weekly cómo te fue.'; }
     catch (x) { ok.innerHTML = 'Copia este mensaje y pégalo en tu Claude:'; const t = document.createElement('textarea'); t.rows = 8; t.readOnly = true; t.value = txt; ok.after(t); t.select(); }
   });
 
   const marco = (v, tit) => `<iframe src="https://drive.google.com/file/d/${esc(v)}/preview" title="${esc(tit)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  document.addEventListener('toggle', (e) => {
+    const d = e.target; if (!d.matches || !d.matches('.pc-repaso')) return;
+    const z = d.querySelector('.pc-video'); if (!d.open) { z.innerHTML = ''; return; } // al cerrar, se corta el sonido
+    d.parentElement.querySelectorAll('.pc-repaso[open]').forEach((x) => { if (x !== d) x.open = false; });
+    traer().then((v) => { if (d.open) z.innerHTML = marco(v[d.dataset.cb], d.querySelector('b').textContent); });
+  }, true);
   function montarVideo(id) {
     traer().then((v) => {
       const z = document.getElementById('pc-video'); if (!z || ruta()[1] !== id) return;
       const a = academia(T[id].t), k = v[id] || v[id + '-' + formato()];
+      // Un repaso sin video en la app no se muestra: no mandamos a nadie afuera.
+      document.querySelectorAll('.pc-repaso').forEach((d) => { if (!v[d.dataset.cb]) d.remove(); });
+      const rep = document.querySelector('.pc-lista:empty'); if (rep) rep.closest('section').remove();
       z.innerHTML = k ? marco(k, nombre(T[id].t))
         : a ? `<p>Esta clase la ves en la academia.</p><div class="row"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ver la clase</a></div>` : '<p class="muted">No pudimos cargar el video. Actualiza la página y prueba otra vez.</p>';
     });
@@ -246,6 +297,7 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
       perfil().then((p) => {
         if (location.hash !== h) return;
         if (!p && T[ruta()[1]] && T[ruta()[1]].onb) { const z = document.querySelector('.view .pc-pag'); if (z) z.innerHTML = '<p class="muted">No pudimos cargar tu onboarding. Actualiza la página y prueba otra vez.</p>'; return; }
+        if (ruta()[0] === 'clase') traerPropia().then((ok) => { const z = document.getElementById('pc-aplica'); if (ok && z && location.hash === h) z.innerHTML = llevalo(ruta()[1]); });
         if (JSON.stringify(p) !== antes && (ruta()[0] === 'programa' || PASOS.includes(ruta()[1]))) dibujar();
       });
     }
@@ -275,7 +327,36 @@ ${(t.cb || []).length ? `<section class="card"><details><summary>Si necesitas re
     const l = P.onboardingPorFormato.LAB.links.find((x) => /arranque/.test(x[0]));
     (i || h).insertAdjacentHTML('afterend', `<section class="card feature"><span class="eyebrow">Tu 1:1 de este mes</span><p>Son 45 minutos para trabajar tu situación real más importante. Trae una reunión, una presentación o algo que te haya costado.</p><div class="row"><a class="btn" href="${esc(l[2])}" target="_blank" rel="noopener">Agendar mi 1:1</a><a class="btn ghost" href="#lab">Ver mis labs</a></div></section>`);
   }
-  const todo = () => { menu(); misUnoAUno(); pintar(); };
+  // Mi progreso (Flor, 30/12): objetivo → sus wins → antes y ahora → qué está entrenando. Sin contadores.
+  function miProgreso() {
+    const v = document.querySelector('.view'); if (ruta()[0] !== 'progreso' || !v || v.querySelector('[data-pcp]')) return;
+    const c = [...v.children], por = (re) => c.find((x) => re.test(((x.querySelector('.eyebrow') || {}).textContent || '') + ' ' + ((x.querySelector('h2,h3') || {}).textContent || '')));
+    const obj = por(/tu objetivo/i), wins = por(/tus wins/i), antes = c.find((x) => /\bg-2\b/.test(x.className)), evid = c.find((x) => x.querySelector('.md-tot')), corr = por(/correcciones/i);
+    if (!wins || !corr) return;
+    (obj || c[0]).dataset.pcp = '1';
+    (obj || c[0]).after(wins); if (antes) wins.after(antes);
+    if (evid) evid.style.display = 'none';
+    const eb = wins.querySelector('.eyebrow'); if (eb) eb.textContent = 'Tus wins';
+    corr.classList.add('pc-entrena');
+    const h = corr.querySelector('h3'), p = corr.querySelector('p.muted'), sec = corr.querySelector('.hab-sec');
+    if (p && /Cuando tengas dos/.test(p.textContent)) { if (h) h.textContent = 'Lo que estás entrenando'; p.textContent = 'Los patrones que Flor detectó en tus prácticas. Cuando uno deja de aparecer, pasa a Resuelto.'; if (sec) sec.remove(); }
+    v.append(corr);
+  }
+  // Cómo funciona → Ayuda: para quien ya terminó el onboarding, primero lo que se busca (links y preguntas).
+  function ayuda() {
+    const v = document.querySelector('.view');
+    if (ruta()[0] !== 'empieza' || !v || v.querySelector('[data-pcp]')) return;
+    const c = [...v.children], ya = c.find((x) => x.matches('.feature') && /Ya terminaste tu onboarding/i.test(x.textContent)); if (!ya) return;
+    const con = (re) => c.find((x) => x !== ya && re.test((x.querySelector('h3') || {}).textContent || ''));
+    const h1 = v.querySelector('.head h1'), links = c.find((x) => /\bg-2\b/.test(x.className)), preg = con(/pregunta/i), cel = con(/celular/i), check = con(/checklist/i), video = con(/plataforma/i);
+    c[0].dataset.pcp = '1'; if (h1) h1.textContent = 'Ayuda'; const t = document.getElementById('tbt'); if (t) t.textContent = 'Ayuda';
+    ya.style.display = 'none'; const pie = v.querySelector('.head .pill,.head .chip,.head .tag'); if (pie) pie.style.display = 'none';
+    [links, preg, cel].forEach((x) => { if (x) v.append(x); });
+    v.insertAdjacentHTML('beforeend', '<details class="card pc-mod" id="pc-guardado"><summary><h2>Tu onboarding</h2><span class="muted small">Ya lo hiciste. Queda aquí por si quieres volver a mirar algo.</span></summary><p><a href="#programa">Ver los pasos del onboarding</a></p></details>');
+    const g = document.getElementById('pc-guardado'); [check, video].forEach((x) => { if (x) g.append(x); });
+  }
+  const renombrarAyuda = () => document.querySelectorAll('a[href="#empieza"]').forEach((a) => a.querySelectorAll('span,b').forEach((x) => { if (x.textContent === 'Cómo funciona') x.textContent = 'Ayuda'; }));
+  const todo = () => { menu(); misUnoAUno(); miProgreso(); ayuda(); renombrarAyuda(); pintar(); };
   window.addEventListener('hashchange', () => { if (!mia()) hash = ''; todo(); });
   const raiz = document.getElementById('root'); if (raiz) new MutationObserver(todo).observe(raiz, { childList: true, subtree: true });
   todo();

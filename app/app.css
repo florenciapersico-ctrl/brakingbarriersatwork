@@ -783,3 +783,11 @@ nav.main details.masnav>a[href="#myday"],nav.main details.masnav>a[href="#wins"]
 .pc-pasos code{word-break:break-all}
 #pc-skillvideo:not(:empty){margin-top:14px}
 #pc-instalar{scroll-margin-top:80px}
+.pc-repaso{border-top:1px solid var(--line);padding:12px 4px}
+.pc-repaso>summary{cursor:pointer;list-style:none}
+.pc-repaso>summary::-webkit-details-marker{display:none}
+.pc-repaso>summary:hover b{color:var(--brand)}
+.pc-repaso .pc-video:not(:empty){margin-top:12px}
+#pc-aplica{display:contents}
+#pc-guardado>.card{margin-top:14px;box-shadow:none}
+.pc-entrena th:nth-child(2),.pc-entrena td:nth-child(2){display:none}
