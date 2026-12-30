@@ -231,7 +231,7 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
   // ---------- Vistas ----------
   function cards(solo) {
     // Connected speech queda oculto hasta tener los clips reales bien cortados (Flor, 12/12).
-    return ['La palabra', 'La frase'].map((g, k) => solo && g !== solo ? '' : `<section class="card"><span class="eyebrow">${k ? 'Para practicar con la Clase 5' : 'Clase 4'}</span><h3>${k ? 'La frase: qué palabras llevan la fuerza' : 'La palabra: letras mudas, finales y acento'}</h3><div class="sonidos">${Object.entries(M).filter(([id, m]) => m.grupo === g && id !== 'connected' && id !== 'acentos').map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
+    return ['La palabra', 'La frase'].map((g, k) => solo && g !== solo ? '' : `<section class="card"><span class="eyebrow">Para consultar</span><h3>${k ? 'La frase: qué palabras llevan la fuerza' : 'La palabra: letras mudas, finales y acento'}</h3><div class="sonidos">${Object.entries(M).filter(([id, m]) => m.grupo === g && id !== 'connected' && id !== 'acentos').map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
   }
   function html(id) {
     const m = M[id];
