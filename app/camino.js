@@ -97,7 +97,7 @@
         T('1.1', 'Ver el onboarding completo, con calma', 'orientacion', 'Start Here', { onb: 'curso' }),
         T('1.2', 'Firmar tu Acuerdo de Trabajo', 'orientacion', 'Drive · 01'),
         T('1.3', 'Grabar tu Starting Point', 'evidencia', 'Drive · 01'),
-        T('1.4', 'Agendar tu primer encuentro conmigo', 'orientacion', 'Link de reserva', { reservar: true, privada: 'Avisarle a Flor que terminaste el onboarding (tu primera clase es en tu día y horario fijo)' }),
+        T('1.4', 'Agendar tu primer encuentro conmigo', 'orientacion', 'Link de reserva', { reservar: true, privada: 'Avisarle a Flor que terminaste el onboarding (tu primer encuentro 1:1 es en tu día y horario fijo)' }),
         T('1.5', 'Reservar 2 o 3 bloques de 30 minutos por semana', 'habito', 'Tu calendario'),
         T('1.6', 'Presentarte en la comunidad', 'comunidad', 'Comunidad', { comunidad: true })
       ] },
@@ -251,7 +251,7 @@
     ['¿Tengo que grabar todas mis reuniones?', 'No. Con una reunión o una situación real por semana alcanza. Si es confidencial, cambia nombres y cifras, o grábate contando lo mismo con otros datos.'],
     ['No me llegó el mail de bienvenida o no puedo entrar a mi carpeta', 'Escríbele a Flor enseguida por WhatsApp y lo resuelven. Revisa también Spam y Promociones.'],
     ['¿Tengo que ver los módulos en orden?', 'Sigues el orden de tu camino. Si tu trabajo pide algo antes (por ejemplo, una presentación importante el mes que viene), Flor te dice qué clase adelantar. Si no sabes cuál sigue, pregúntale a Flor AI.', '¿Qué clase me toca ver ahora?'],
-    ['¿Hay recesos?', 'Sí, dos fijos para todas: del 21 de diciembre al 6 de enero y del 20 al 31 de julio. Los feriados de Argentina se recuerdan en la comunidad.'],
+    ['¿Hay recesos?', 'Sí, dos al año, iguales para todas: del 20 al 31 de julio y del 21 de diciembre al 6 de enero. Son semanas para aplicar en tu trabajo lo que ya entrenaste y ponerte al día, con todo habilitado. En los feriados de Argentina tampoco hay encuentros: Flor te los recuerda en la comunidad.'],
     ['¿Cuándo uso los coaches de IA?', 'Desde el Módulo 1: ahí Flor te enseña a instalarlos, usarlos y sacarles provecho. Hasta entonces no tienes que hacer nada con ellos.'],
     ['¿Por qué las clases teóricas están en español?', 'Porque en ellas no te enseña inglés, te enseña cómo entrenarlo. En español te explica cómo entrenar. En inglés, entrenan.'],
     ['Me siento perdida o abrumada', 'Es normal: entender cómo funciona todo lleva unas dos semanas. Ve paso a paso. Y si algo no te cierra, escríbele a Flor: prefiere mil veces que preguntes a que te quedes trabada. Mientras tanto, Flor AI te ayuda a ver cuál es tu próximo paso.', 'Me siento un poco perdida, ¿por dónde sigo?']
@@ -303,7 +303,9 @@
         ['¿Qué pasa si no puedo ir a un lab?', 'Recibes el Playbook del tema, haces la práctica con tu propio caso y lo cuentas en tu Weekly Report. El lab no se recupera en otro horario ni en otro grupo.'],
         ['¿Cómo funciona mi 1:1 del mes?', 'Son 45 minutos por mes, solo con Flor, que agendas con el link. Si avisas con 24 horas, lo reprogramas dentro del mismo mes. Si no lo agendas en el mes, no se acumula. El de diciembre se agenda antes del 19.'],
         ['¿Puedo compartir cosas de mi trabajo en el lab?', 'Sí, pero cambia antes nombres, cifras y datos internos: en el lab hay otras profesionales. Lo que se comparte en el grupo queda en el grupo.'],
-        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: recibes el Playbook de cada lab y avanzas a tu ritmo. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.']
+        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: recibes el Playbook de cada lab y avanzas a tu ritmo. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.'],
+        ['¿Y si mi lab cae en un feriado?', 'Si es feriado en Argentina, esa semana no se encuentran en vivo, pero tu entrenamiento sigue: recibes el Playbook, haces la práctica con una situación real de tu trabajo y Flor te da feedback por escrito. Tu 1:1 del mes no lo pierdes: lo agendas en otra fecha del mismo mes.'],
+        ['¿Qué pasa con mi acceso cuando termina mi programa?', 'Tu acceso a la app y a la comunidad de WhatsApp termina en tu fecha de cierre; si renuevas, sigue sin cortes. Te quedas con tu carpeta de Drive, tus skills de práctica en Claude y los playbooks y worksheets que hayas descargado. Antes de esa fecha, descarga de la app los que quieras guardar.']
       ])
     },
     '1:1': {
@@ -321,31 +323,33 @@
       links: [
         ['Tu onboarding', 'Onboarding Private · Start Here (6 videos cortos)', 'curso'],
         ['Tu camino', 'Mi camino, en esta app', '#camino'],
-        ['Tu primera clase', 'En tu día y horario fijo (los que definiste con Flor)', ''],
+        ['Tu primer encuentro 1:1', 'En tu día y horario fijo (los que definiste con Flor)', ''],
         ['Comunidad de WhatsApp', 'Unirme (y entrar a todos los canales)', COMUNIDAD],
         ['WhatsApp de Flor', 'Temas administrativos o privados', WHATSAPP]
       ],
       semana: [
         ['Lunes', 'Tu Weekly Report: tu plan de la semana que empieza.'],
         ['Durante la semana', '2 o 3 bloques de 30 minutos para ver la clase que te toca y practicar con tu caso real.'],
-        ['Una vez por semana', 'Tu clase 1:1 con Flor, en tu horario fijo.'],
+        ['Una vez por semana', 'Tu encuentro 1:1 con Flor, en tu horario fijo.'],
         ['Material real', 'Con una reunión o situación por semana alcanza.']
       ],
-      arranque: ['Tu primera clase', 'Cuando termines el onboarding, avísale a Flor por WhatsApp y se ven en tu primera clase, en el día y horario que ya definieron juntas. No tienes que agendar nada. En esa clase no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
+      arranque: ['Tu primer encuentro 1:1', 'Cuando termines el onboarding, avísale a Flor por WhatsApp y se ven en tu primer encuentro 1:1, en el día y horario que ya definieron juntas. No tienes que agendar nada. En ese encuentro no recorren la plataforma: definen tu objetivo para los cinco meses, hacen tu primera práctica real y dejan claro tu primer foco. Después de ese encuentro completas tu primer Weekly Report. Trae tu Starting Point hecho, tus dudas anotadas y una situación concreta de tu trabajo en inglés que te pone nerviosa (en vez de «quiero hablar fluido», algo como «me trabo cuando presento los resultados del mes»).'],
       checklist: [
         ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
         ['Entendí cómo se usa la app de AT WORK y todas sus secciones', [['Ir a Mi camino', '#camino']]],
         ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
-        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1rOCZCPDaXaNVVcPjOHlC1Y8kTbFQ1s7e/view'], ['Abrir mi carpeta', 'carpeta']]],
+        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://app.breakingbarriers.site/app/material/Acuerdo-de-Trabajo-AT-WORK-Private.pdf'], ['Abrir mi carpeta', 'carpeta']]],
         ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB['1:1']('4fafed0c-2ef6-4291-b165-9efe1d46422a')], ['Abrir mi carpeta', 'carpeta']]],
         ['Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)', [['Abrir mi carpeta', 'carpeta']]],
         'Reservé 2 o 3 bloques de 30 minutos por semana en mi calendario',
         // El botón abre WhatsApp con el mensaje ya escrito para Flor (le llega a su WhatsApp).
-        ['Le avisé a Flor que terminé el onboarding, tengo agendado mi día y horario de clase y anoté mi situación de trabajo y mis dudas', [['Avisar a Flor', WHATSAPP + '?text=' + encodeURIComponent('¡Hola Flor! Terminé mi onboarding de AT WORK ✅ Ya tengo mi Starting Point hecho y anoté mi situación de trabajo y mis dudas para nuestra primera clase.'), 'boton']]]
+        ['Le avisé a Flor que terminé el onboarding, tengo agendado mi día y horario de encuentro y anoté mi situación de trabajo y mis dudas', [['Avisar a Flor', WHATSAPP + '?text=' + encodeURIComponent('¡Hola Flor! Terminé mi onboarding de AT WORK ✅ Ya tengo mi Starting Point hecho y anoté mi situación de trabajo y mis dudas para nuestro primer encuentro.'), 'boton']]]
       ],
       faq: faqComun.concat([
-        ['¿Qué pasa si tengo que faltar a una clase?', 'Avísale a Flor con al menos 24 horas y la recuperan dentro del mismo mes. Con menos de 24 horas, la clase se considera tomada.'],
-        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: puedes avanzar con las clases grabadas y tu Weekly Report. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.']
+        ['¿Qué pasa si tengo que faltar a un encuentro 1:1?', 'Avísale a Flor con al menos 24 horas y lo recuperan dentro del mismo mes. Con menos de 24 horas, el encuentro se considera tomado.'],
+        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: puedes avanzar con las clases grabadas y tu Weekly Report. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.'],
+        ['¿Y si mi encuentro cae en un feriado?', 'No lo pierdes: lo reprograman dentro de tus cinco meses. Si es feriado en tu país, también pueden cambiarlo de día: avísale a Flor con al menos 24 horas.'],
+        ['¿Qué pasa con mi acceso cuando termina mi programa?', 'Tu acceso a la app y a la comunidad de WhatsApp termina en tu fecha de cierre; si renuevas, sigue sin cortes. Te quedas con tu carpeta de Drive, tus skills de práctica en Claude y los playbooks y worksheets que hayas descargado. Antes de esa fecha, descarga de la app los que quieras guardar.']
       ])
     }
   };

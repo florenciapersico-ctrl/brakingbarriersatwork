@@ -67,7 +67,7 @@
   const PASOS = ['onb1', 'onb2', '2.1', 'onb4', 'onb5', 'onb6'];
   ORDEN.splice(0, ORDEN.length, ...PASOS, ...ORDEN.filter((x) => x !== '2.1'));
   const FMT = {
-    '1:1': { nombre: 'Private', acuerdo: 'https://drive.google.com/file/d/1rOCZCPDaXaNVVcPjOHlC1Y8kTbFQ1s7e/view' },
+    '1:1': { nombre: 'Private', acuerdo: 'https://app.breakingbarriers.site/app/material/Acuerdo-de-Trabajo-AT-WORK-Private.pdf' },
     LAB: { nombre: 'Lab', acuerdo: 'https://app.breakingbarriers.site/app/material/Acuerdo-de-Trabajo-AT-WORK-Lab.pdf' }
   };
   // Qué tilde de Mi camino marca cada clase como hecha
