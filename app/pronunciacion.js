@@ -7,9 +7,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const LS = 'atw-pron-v1';
-  // La teoría de cada grupo en la academia (Módulo 4 de AT WORK, dic 2026).
-  const M4L = (m, l) => 'https://academy.breakingbarriers.site/courses/products/6863ca67-9163-40bd-98de-f0c450d87919/modules/' + m + '/lessons/' + l;
-  const CLASE_M4 = { Vocales: M4L('51c56e66-f03a-4704-bd9b-9f91be61c8c4', 'd48d872f-9a9c-4538-a675-6e403860b91e'), Consonantes: M4L('aa21118c-0d65-4676-afce-0ae079b57894', '649532aa-88a3-4c82-9c81-1966a9bc6857') };
+  const VID = window.ATW_PRONVID; // videos y explicación dentro de la app (pron-videos.js)
   const guardado = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
   const guardar = (o) => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(guardado(), o))); } catch (e) {} };
 
@@ -142,7 +140,7 @@
     const mios = misIds.map((id) => POR_ID[id]).filter(Boolean);
     const tarjeta = (s) => `<a class="sonido${misIds.includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`;
     return `<div class="head"><div><span class="eyebrow">Módulo 4 · Understand &amp; Be Understood</span><h1>Practica tu pronunciación</h1></div></div>
-<p class="muted intro">La teoría está en tus clases del Módulo 4. Acá practicas: escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
+<p class="muted intro">Acá tienes cada sonido completo: cómo se hace, el video y la práctica. Escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
 ${propio && propio.palabras ? `<section class="card feature" id="mis-pal"><span class="eyebrow">${esc(propio.titulo || 'Lo que vimos con Flor')}</span><h2>Tus palabras de clase</h2><p class="muted small">${esc(propio.texto || '')}</p>
 ${propio.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span>${(propio.notas || {})[w] ? `<span class="small muted">${esc(propio.notas[w])}</span>` : ''}<button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}
 ${(propio.frases || []).length ? `<h3>Tus frases de clase</h3><p class="muted small">Dila 5 veces en voz alta, grábate y escúchate. Toca una palabra para oír el modelo.</p>${propio.frases.map((f) => `<div class="grab-pal"><p class="trampa">${f.split(' ').map((p) => `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>`).join(' ')}</p><div class="row"><button type="button" class="btn sm grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></div>`).join('')}` : ''}</section>` : ''}
@@ -151,7 +149,8 @@ ${mios.length
     ? `<h2>${g.mios ? 'Estos son tus 3 sonidos' : 'Empieza por estos 3 sonidos'}</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">${g.mios ? 'Volver a hacer el test de oído' : 'Hacer el test de oído'}</a></div>`
     : `<h2>Test de oído: ¿qué sonidos te cuestan?</h2><p class="muted">Escuchas una palabra por cada sonido (${TEST.length} en total, vocales y consonantes) y eliges cuál fue. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
 </section>
-${['Vocales', 'Consonantes'].map((gr) => `<section class="card"><h3>Los sonidos · ${gr}</h3><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
+<section class="card"><span class="eyebrow">Clase 1</span><h3>Entender los sonidos y el IPA</h3><p class="muted small">Qué son esos símbolos entre barras y cómo te ayudan a decir bien cualquier palabra nueva. Empieza por aquí.</p><div class="row"><a class="btn sm" href="#pronuncia/ipa">Ver la clase</a></div></section>
+${[['Vocales', 'Clase 2', 'Los sonidos vocálicos'], ['Consonantes', 'Clase 3', 'Los sonidos consonánticos']].map(([gr, n, tit]) => `<section class="card"><span class="eyebrow">${n}</span><h3>${tit}</h3><p class="muted small">No hace falta hacerlos todos ni en orden. Empieza por los 3 que te dio el test. Cada sonido tiene su explicación, su video y su práctica.</p><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
 ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶: es la grabación del diccionario Oxford, en inglés americano.</span></li>
@@ -164,8 +163,9 @@ ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
   function sonido(s) {
     const pares = s.pares.length ? s.pares : [];
     const lista = [...new Set(pares.flat().concat(s.palabras))];
-    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Todos los sonidos</a>${CLASE_M4[s.grupo] ? ` · <a class="linkbtn small" href="${CLASE_M4[s.grupo]}" target="_blank" rel="noopener">Ver la clase: ${esc(s.grupo)} ↗</a>` : ''}</p><span class="eyebrow">${esc(s.grupo)} · Módulo 4</span><h1><span class="ipa big">${esc(s.ipa)}</span> ${esc(s.nombre)}</h1></div></div>
-<section class="card"><span class="eyebrow">1 · Cómo se hace</span><p>${esc(s.como)}</p><p class="small muted">Ejemplo: ${pill(s.ej)}</p></section>
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Todos los sonidos</a></p><span class="eyebrow">${esc(s.grupo)} · Módulo 4</span><h1><span class="ipa big">${esc(s.ipa)}</span> ${esc(s.nombre)}</h1></div></div>
+<section class="card"><span class="eyebrow">1 · Cómo se hace</span><p>${esc(s.como)}</p>${VID ? VID.mas(s.id) : ''}<p class="small muted">Ejemplo: ${pill(s.ej)}</p></section>
+${VID ? VID.html(s.id) : ''}
 ${pares.length ? `<section class="card"><span class="eyebrow">Los pares que cambian el mensaje</span><div class="pares">${pares.map(([a, b]) => `<div class="par">${pill(a)}<span class="muted">·</span>${pill(b)}</div>`).join('')}</div></section>
 <section class="card" id="juego"><span class="eyebrow">2 · Entrena el oído</span><h3>¿Cuál dijo?</h3><p class="muted small">Toca «Escuchar», después elige la palabra. Diez rondas, con voz americana.</p><div id="juego-zona"><div class="row"><button type="button" class="btn" id="j-empezar">Empezar</button></div></div></section>` : ''}
 <section class="card"><span class="eyebrow">Tus palabras del trabajo</span><div class="pares">${s.palabras.map(pill).join('')}</div></section>
@@ -188,6 +188,23 @@ ${TRAMPA[s.id] && !SR ? `<section class="card" id="trampa"><span class="eyebrow"
 <div class="row"><button type="button" class="btn grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></section>` : ''}
 ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">5 · La frase trampa</span><h3>Tres velocidades</h3><p class="muted small">Una frase de trabajo llena de este sonido. Elige la velocidad, léela en voz alta con «Decirla» y toca «Ya terminé»: te dice qué palabras se entendieron y puedes escucharte. Cuando la digas rápida y clara, grábala y mándala a la comunidad.</p>
 <div class="niveles" id="t-niv"></div><p class="trampa" id="t-frase"></p><div class="row"><button type="button" class="btn" id="t-mic">🎤 Decirla</button><audio id="t-audio" controls hidden></audio></div><p id="t-res" class="small"></p></section>` : ''}`;
+  }
+
+  // Clase 1: la introducción al IPA, sin salir de la app (Flor, 30/12).
+  function ipa() {
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Clase 1 · Módulo 4</span><h1>Entender los sonidos y el IPA</h1></div></div>
+<section class="card"><p>En español lees casi todo como se escribe. En inglés, no: hay 26 letras y unos 44 sonidos. Por eso, si te guías por la letra, te confundes. Escucha estas tres. Las tres tienen <b>ea</b> y suenan distinto:</p><div class="pares">${pill('team')}${pill('head')}${pill('great')}</div>
+<p>El IPA es el alfabeto que muestra cómo suena una palabra, no cómo se escribe. Es lo que ves entre barras en el diccionario: <span class="ipa">/tiːm/</span>. No tienes que memorizarlo. Tienes que saber leer cuatro pistas.</p></section>
+<section class="card"><span class="eyebrow">Las 4 pistas</span><ul class="dates">
+<li><b>Los dos puntitos /ː/</b><span>El sonido es largo. Sheep /ʃiːp/, larga. Ship /ʃɪp/, corta.</span></li>
+<li><b>La rayita /ˈ/</b><span>La sílaba que sigue es la fuerte. Report /rɪˈpɔːrt/: re-PORT.</span></li>
+<li><b>La e al revés /ə/</b><span>Es la schwa, la vocal más común del inglés. Va en las sílabas débiles y casi no se oye. About /əˈbaʊt/.</span></li>
+<li><b>Lo que no está</b><span>Si la letra no aparece entre las barras, no suena. Receipt /rɪˈsiːt/: no hay ninguna p.</span></li></ul>
+<div class="pares">${['sheep', 'ship', 'report', 'about', 'receipt'].map(pill).join('')}</div></section>
+<section class="card"><span class="eyebrow">Vocales y consonantes</span><p>En las <b>vocales</b> el aire sale libre. Lo que cambia es la forma de la boca, y si el sonido es largo o corto. En las <b>consonantes</b> algo frena el aire: los labios, los dientes o la lengua. Y muchas vienen en pares: la boca hace lo mismo, y una vibra y la otra no.</p>
+<p>Pon la mano en la garganta y di sssss. Ahora zzzzz. ¿Sentiste la vibración? Eso es todo.</p></section>
+${VID ? VID.html('intro') : ''}
+<section class="card"><span class="eyebrow">Ponlo en práctica</span><p>Busca en un diccionario con audio, como Cambridge, tres palabras que dices todas las semanas en tu trabajo. Mira las cuatro pistas, escúchalas y dilas en voz alta. ¿Alguna sonaba distinto a como la decías? Esa es la primera que vas a practicar.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test de oído</a></div></section>`;
   }
 
   function test() {
@@ -382,7 +399,7 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
   }
 
   window.ATW_PRON = {
-    html(id) { if (id === 'test') return test(); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
+    html(id) { if (id === 'test') return test(); if (id === 'ipa') return ipa(); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
     mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
     palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(TEST.flatMap((t) => [t[1], t[2]])))]
   };

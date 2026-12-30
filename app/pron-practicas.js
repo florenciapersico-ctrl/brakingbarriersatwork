@@ -231,7 +231,7 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
   // ---------- Vistas ----------
   function cards() {
     // Connected speech queda oculto hasta tener los clips reales bien cortados (Flor, 12/12).
-    return ['La palabra', 'La frase'].map((g) => `<section class="card"><h3>${g}</h3><div class="sonidos">${Object.entries(M).filter(([id, m]) => m.grupo === g && id !== 'connected' && id !== 'acentos').map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
+    return ['La palabra', 'La frase'].map((g, k) => `<section class="card"><span class="eyebrow">Clase ${k + 4}</span><h3>${k ? 'La frase: qué palabras llevan la fuerza' : 'La palabra: letras mudas, finales y acento'}</h3><div class="sonidos">${Object.entries(M).filter(([id, m]) => m.grupo === g && id !== 'connected' && id !== 'acentos').map(([id, m]) => `<a class="sonido" href="#pronuncia/${id}"><b>${esc(m.titulo)}</b><span class="small muted">${esc(m.sub)}</span><span class="small muted"><i>${esc(m.ej)}</i></span></a>`).join('')}</div></section>`).join('');
   }
   function html(id) {
     const m = M[id];
@@ -241,7 +241,7 @@ ${(AC_Q[id] || []).filter((q) => clipDe(q, ygc || id)).length ? `<div class="fra
         ? `<section class="card"><span class="eyebrow">Practica</span><h3>Toca las palabras que llevan fuerza</h3><div id="pz"></div></section>`
         : `<section class="card"><span class="eyebrow">Practica</span><h3>${esc(m.preg)}</h3><div id="pz">${eleccion(m)}</div></section>`;
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">${esc(m.grupo)} · Módulo 4</span><h1>${esc(m.titulo)}</h1></div></div>
-<section class="card"><span class="eyebrow">Cómo funciona</span>${m.teoria}</section>${zona}`;
+<section class="card"><span class="eyebrow">Cómo funciona</span>${m.teoria}${window.ATW_PRONVID ? window.ATW_PRONVID.mas(id) : ''}</section>${window.ATW_PRONVID ? window.ATW_PRONVID.html(id) : ''}${zona}`;
   }
 
   // La -ED y la -S: la alumna elige practicar con sonido (solo palabras con audio real) o sin sonido (todas) (Flor, 15/12).
