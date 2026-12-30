@@ -1,0 +1,17 @@
+# Flor AI siempre al día (Flor, 30/12): cuando cambia el camino, las clases o el Clarity Bank, se actualiza sola lo que Flor AI sabe del programa.
+name: Flor AI al día
+on:
+  push:
+    branches: [app-produccion]
+    paths: ['app/camino.js', 'app/clarity.js', 'app/programa.js', 'tools/build.py']
+permissions: { contents: write }
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build.py --app
+      - run: |
+          git diff --quiet -- supabase/functions/flor-ai/prompts && exit 0
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Flor AI: al dia con los cambios del programa" -- supabase/functions/flor-ai/prompts
+          git push
