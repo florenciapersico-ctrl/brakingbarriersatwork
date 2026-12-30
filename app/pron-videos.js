@@ -47,6 +47,7 @@
   // Sin videos de profes o academias que compitan con Flor (30/12).
   const CANAL = { piVzK2SXgqM: 'American English' };
   const PALABRA = ['es', 'acento'];
+  const oir = (w) => `<u class="oir-w" role="button" tabindex="0" data-w="${w.toLowerCase()}" data-v="us">${w}</u>`;
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
   const MAS = {
     o: `<p>Está en palabras que dices todos los días: job, project, problem. Si redondeas los labios, como en la o del español, suena a otra vocal.</p>`,
@@ -57,15 +58,15 @@
     sh: `<p>En share el aire sigue, como cuando pides silencio. En chair se corta. Fíjate cuál es la tuya: ¿dices chare en vez de share?</p>`,
     j: `<p>La j de job no tiene nada que ver con nuestra jota. La y de yes es suave, casi una i. Fíjate cuál es la tuya: ¿dices yob en vez de job?</p>`,
     acento: `<p><span class="k">Palabras que engañan:</span> las usamos todo el tiempo y no suenan como se leen. <i>Focus</i>: FOH-kəs. <i>Says</i>: sez. <i>Said</i>: sed. <i>Busy</i>: BIZ-ee. <i>Business</i>: BIZ-nis, dos sílabas. <i>Colleague</i>: KOL-eeg, con la fuerza al principio.</p>`,
-    mudas: `<p>No confíes en la letra. Escucha la palabra antes de leerla.</p><ul class="dates">
-<li><b>B</b><span>doubt, debt, subtle, climb. En number y member sí suena.</span></li>
-<li><b>C y D</b><span>scenario, science, muscle. Wednesday y handsome. Wednesday tiene dos sílabas.</span></li>
-<li><b>GH</b><span>right, highlight, thought, though. En enough, rough y tough suena /f/.</span></li>
-<li><b>H</b><span>hour, honest, honor, y llevan AN: an hour. En casi todas las demás, la h sí suena.</span></li>
-<li><b>K y N</b><span>know, knew, knowledge. Column y autumn.</span></li>
-<li><b>L</b><span>talk, walk, could, would, should, half.</span></li>
-<li><b>P y T</b><span>receipt, psychology, cupboard. Listen, mortgage, Christmas. En often, las dos formas están bien.</span></li>
-<li><b>U y W</b><span>guess, guidelines, building. Write, wrong, answer, two. En who y whole, la h sí suena.</span></li></ul>
+    mudas: `<p>No confíes en la letra. Toca cada palabra subrayada: escúchala y repítela.</p><ul class="dates">
+<li><b>B</b><span>${oir('doubt')}, ${oir('debt')}, ${oir('subtle')}, ${oir('climb')}. En number y member sí suena.</span></li>
+<li><b>C y D</b><span>${oir('scenario')}, ${oir('science')}, ${oir('muscle')}. ${oir('Wednesday')} y ${oir('handsome')}. Wednesday tiene dos sílabas.</span></li>
+<li><b>GH</b><span>${oir('right')}, ${oir('highlight')}, ${oir('thought')}, ${oir('though')}. En ${oir('enough')}, ${oir('rough')} y ${oir('tough')} suena /f/.</span></li>
+<li><b>H</b><span>${oir('hour')}, ${oir('honest')}, ${oir('honor')}, y llevan AN: an ${oir('hour')}. En casi todas las demás, la h sí suena.</span></li>
+<li><b>K y N</b><span>${oir('know')}, ${oir('knew')}, ${oir('knowledge')}. ${oir('Column')} y ${oir('autumn')}.</span></li>
+<li><b>L</b><span>${oir('talk')}, ${oir('walk')}, ${oir('could')}, ${oir('would')}, ${oir('should')}, ${oir('half')}.</span></li>
+<li><b>P y T</b><span>${oir('receipt')}, ${oir('psychology')}, ${oir('cupboard')}. ${oir('Listen')}, ${oir('mortgage')}, ${oir('Christmas')}. En ${oir('often')}, las dos formas están bien.</span></li>
+<li><b>U y W</b><span>${oir('guess')}, ${oir('guidelines')}, ${oir('building')}. ${oir('Write')}, ${oir('wrong')}, ${oir('answer')}, ${oir('two')}. En ${oir('who')} y ${oir('whole')}, la h sí suena.</span></li></ul>
 <p><span class="k">El truco para todas:</span> busca la palabra en un diccionario con fonética y mira lo que está entre barras. Lo que no está ahí, no suena. Receipt: /rɪˈsiːt/. ¿Ves alguna p? Entonces no la dices.</p>`
   };
   const ytb = (v) => `https://www.youtube-nocookie.com/embed/${v[2]}?start=${v[3]}&end=${v[4]}&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=es`;

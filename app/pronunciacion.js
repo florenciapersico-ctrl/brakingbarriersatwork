@@ -145,7 +145,7 @@
     const mios = misIds.map(ficha).filter(Boolean);
     const tarjeta = (s) => `<a class="sonido${misIds.includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`;
     return `<div class="head"><div><span class="eyebrow">Módulo 4 · Understand &amp; Be Understood</span><h1>Practica tu pronunciación</h1></div></div>
-<p class="muted intro">No tienes que hacer todo esto. Haz el test con 10 palabras de tu industria y practica solo los 3 sonidos que te marque, o los que te dé Flor. El resto queda para consultar. Escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
+<p class="muted intro">No tienes que hacer todo esto. Haz el test con 10 palabras de tu industria y practica solo los 3 sonidos que te marque, o los que te dé Flor. El resto lo haces a tu ritmo. Escuchas a personas nativas, entrenas el oído, lo dices en voz alta y ves si se entiende. No buscamos sonar nativas: buscamos que te entiendan a la primera.</p>
 ${propio && propio.palabras ? `<section class="card feature" id="mis-pal"><span class="eyebrow">${esc(propio.titulo || 'Lo que vimos con Flor')}</span><h2>Tus palabras de clase</h2><p class="muted small">${esc(propio.texto || '')}</p>
 ${propio.palabras.map((w) => `<div class="row grab-pal"><span class="pw"><b>${esc(w)}</b><button type="button" class="pa" data-w="${esc(w)}" data-v="us" aria-label="Escuchar ${esc(w)}">▶</button></span>${(propio.notas || {})[w] ? `<span class="small muted">${esc(propio.notas[w])}</span>` : ''}<button type="button" class="btn sm grab-rec">● Grabarme</button><button type="button" class="btn ghost sm grab-cmp" data-w="${esc(w)}" hidden>⇄ Comparar</button><audio class="grab-audio" controls hidden></audio></div>`).join('')}
 ${(propio.frases || []).length ? `<h3>Tus frases de clase</h3><p class="muted small">Dila 5 veces en voz alta, grábate y escúchate. Toca una palabra para oír el modelo.</p>${propio.frases.map((f) => `<div class="grab-pal"><p class="trampa">${f.split(' ').map((p) => `<u class="oir-w" role="button" tabindex="0" data-w="${esc(limpio(p))}" data-v="us">${esc(p)}</u>`).join(' ')}</p><div class="row"><button type="button" class="btn sm grab-rec">● Grabarme</button><audio class="grab-audio" controls hidden></audio></div></div>`).join('')}` : ''}</section>` : ''}
@@ -154,8 +154,8 @@ ${mios.length
     ? `<h2>${g.mios ? 'Estos son tus 3 sonidos' : 'Empieza por estos 3 sonidos'}</h2><div class="sonidos mini">${mios.map(tarjeta).join('')}</div><div class="row"><a class="btn ghost sm" href="#pronuncia/test">${g.mios ? 'Volver a hacer el test' : 'Hacer el test con palabras de tu industria'}</a></div>`
     : `<h2>¿Qué sonidos te cuestan?</h2><p class="muted">Diez palabras de tu industria. Las dices, las escuchas en americano y comparas. Al final te digo qué 3 sonidos practicar primero.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test</a></div>`}
 </section>
-<section class="card"><span class="eyebrow">Para consultar</span><h3>Entender los sonidos y el IPA</h3><p class="muted small">Qué son esos símbolos entre barras y cómo te ayudan a decir bien cualquier palabra nueva.</p><div class="row"><a class="btn sm" href="#pronuncia/ipa">Ver la clase</a></div></section>
-${[['Vocales', 'Para consultar', 'Los sonidos vocálicos'], ['Consonantes', 'Para consultar', 'Los sonidos consonánticos']].map(([gr, n, tit]) => `<section class="card"><span class="eyebrow">${n}</span><h3>${tit}</h3><p class="muted small">No hace falta hacerlos todos ni en orden. Empieza por los 3 que te dio el test. Cada sonido tiene su explicación, su video y su práctica.</p><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
+<section class="card"><span class="eyebrow">Clase 1</span><h3>Entender los sonidos y el IPA</h3><p class="muted small">Qué son esos símbolos entre barras y cómo te ayudan a decir bien cualquier palabra nueva.</p><div class="row"><a class="btn sm" href="#pronuncia/ipa">Ver la clase</a></div></section>
+${[['Vocales', 'Clase 2', 'Los sonidos vocálicos'], ['Consonantes', 'Clase 3', 'Los sonidos consonánticos']].map(([gr, n, tit]) => `<section class="card"><span class="eyebrow">${n}</span><h3>${tit}</h3><p class="muted small">No hace falta hacerlos todos ni en orden. Empieza por los 3 que te dio el test. Cada sonido tiene su explicación, su video y su práctica.</p><div class="sonidos">${SON.filter((s) => s.grupo === gr).map(tarjeta).join('')}</div></section>`).join('')}
 ${window.ATW_PRAC ? window.ATW_PRAC.cards() : ''}
 <section class="card"><h3>Cómo practicar cada sonido</h3><ul class="dates">
 <li><b>1 · Escucha</b><span>Toca ▶: es la grabación del diccionario Oxford, en inglés americano.</span></li>
@@ -198,7 +198,7 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 
   // Clase 1: la introducción al IPA, sin salir de la app (Flor, 30/12).
   function ipa() {
-    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Para consultar</span><h1>Entender los sonidos y el IPA</h1></div></div>
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Clase 1 · Módulo 4</span><h1>Entender los sonidos y el IPA</h1></div></div>
 ${VID ? VID.html('ipa') : ''}
 <section class="card"><p>En español lees casi todo como se escribe. En inglés, no: hay 26 letras y unos 40 sonidos. Por eso, si te guías por la letra, te confundes. Escucha estas tres. Las tres tienen <b>ea</b> y suenan distinto:</p><div class="pares">${pill('team')}${pill('head')}${pill('great')}</div>
 <p>El IPA es el alfabeto que muestra cómo suena una palabra, no cómo se escribe. Es lo que ves entre barras en el diccionario: <span class="ipa">/tiːm/</span>. No tienes que memorizarlo. Tienes que saber leer cuatro pistas.</p></section>
@@ -215,9 +215,9 @@ ${VID ? VID.html('ipa') : ''}
 
   // Clases 2, 3 y 4: a donde lleva Mi camino (Flor, 30/12).
   const CLASES = {
-    vocales: ['Para consultar', 'Las vocales', 'Vocales', 'Empieza por los sonidos que te marcó el test. En cada uno: lee cómo se hace, mira el video, entrena el oído y grábate. Cuando te salga en la frase trampa, pasa al siguiente.'],
-    consonantes: ['Para consultar', 'Las consonantes', 'Consonantes', 'Si no sabes por dónde empezar, ve primero a la TH, a B y V, y a SH y CH. No hace falta hacerlas todas de una vez.'],
-    palabra: ['Para consultar', 'La palabra', null, 'Los finales, las letras que no suenan y dónde va la fuerza. Empieza por la -ED y la -S: las usas en todos tus updates.']
+    vocales: ['Clase 2', 'Las vocales', 'Vocales', 'Empieza por los sonidos que te marcó el test. En cada uno: lee cómo se hace, mira el video, entrena el oído y grábate. Cuando te salga en la frase trampa, pasa al siguiente.'],
+    consonantes: ['Clase 3', 'Las consonantes', 'Consonantes', 'Si no sabes por dónde empezar, ve primero a la TH, a B y V, y a SH y CH. No hace falta hacerlas todas de una vez.'],
+    palabra: ['Clase 4', 'La palabra', null, 'Los finales, las letras que no suenan y dónde va la fuerza. Empieza por la -ED y la -S: las usas en todos tus updates.']
   };
   function clase(id) {
     const [n, tit, gr, txt] = CLASES[id], g = guardado(), mis = g.mios || [];
