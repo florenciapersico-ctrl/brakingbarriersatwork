@@ -34,8 +34,16 @@
     n: [['/n/', 'nice', '1eyr7O4TFmI'], ['/ŋ/', 'thing', '5xVq8T88oJw'], ['/m/', 'map', 'tkiN8BsBEfA']],
     w: [['/w/', 'way', 'nMB5mX_PGHQ']],
     vibra: [['/s/', 'no vibra', '6hWPXaPXrnQ'], ['/z/', 'vibra', 'ky7Jh9Bbjts']],
-    es: [['-s', 'reports, plans', 'hde9Sg75Nn4']]
+    es: [['-s', 'reports, plans', 'hde9Sg75Nn4']],
+    ed: [['-ed', 'worked, called, needed', 'gftHWQ6CLu8']],
+    mudas: [['Parte 1', 'B, C, D…', 'OtT3GIO0Tqg'], ['Parte 2', 'L, W…', '3MHvhZI6S_Q']],
+    acento: [['¿Sustantivo o verbo?', 'project, present', 'piVzK2SXgqM'], ['Tres sílabas', 'dónde va la fuerza', '08qBN29mIBs']],
+    frase: [['Las palabras débiles', 'to, of, can', '2mS7w_np2Nw']]
   };
+  // Las terminaciones, el acento y las letras mudas no llevan posición de boca. Canal de cada video que no es Sounds American.
+  const CANAL = { gftHWQ6CLu8: 'Rachel\'s English', OtT3GIO0Tqg: 'Rachel\'s English', '3MHvhZI6S_Q': 'Rachel\'s English', '08qBN29mIBs': 'Rachel\'s English', '2mS7w_np2Nw': 'Rachel\'s English' };
+  const canal = (id) => `Video del canal ${CANAL[id] || 'Sounds American'}.`;
+  const PALABRA = ['es', 'ed', 'mudas', 'acento', 'frase', 'vibra'];
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
   const MAS = {
     o: `<p>Está en palabras que dices todos los días: job, project, problem. Si redondeas los labios, como en la o del español, suena a otra vocal.</p>`,
@@ -61,15 +69,15 @@
   const titulo = ([s, ej]) => `${s}, como en ${ej}`;
   function html(id) {
     const vs = V[id]; if (!vs) return '';
-    return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>Mira la boca y repite</h3><p class="muted small">En inglés americano. No hace falta verlo entero: mira cómo se hace el sonido, repite en voz alta y pasa a la práctica.</p>
+    return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>${PALABRA.includes(id) ? 'Mira y repite' : 'Mira la boca y repite'}</h3><p class="muted small">En inglés americano. No hace falta verlo entero: mira la explicación, repite en voz alta y pasa a la práctica.</p>
 ${vs.length > 1 ? `<div class="row pv-ops" role="group" aria-label="Elige el sonido">${vs.map((v, k) => `<button type="button" class="btn sm${k ? ' ghost' : ''} pv-op" aria-pressed="${!k}" data-id="${id}" data-k="${k}">${esc(v[0])} ${esc(v[1])}</button>`).join('')}</div>` : ''}
-<div class="vid">${marco(vs[0][2], titulo(vs[0]))}</div><p class="small muted">Video del canal Sounds American.</p></section>`;
+<div class="vid">${marco(vs[0][2], titulo(vs[0]))}</div><p class="small muted pv-canal">${canal(vs[0][2])}</p></section>`;
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('.pv-op'); if (!b) return;
     const v = V[b.dataset.id][+b.dataset.k], card = b.closest('.pron-video');
     card.querySelectorAll('.pv-op').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); });
-    card.querySelector('.vid').innerHTML = marco(v[2], titulo(v));
+    card.querySelector('.vid').innerHTML = marco(v[2], titulo(v)); card.querySelector('.pv-canal').textContent = canal(v[2]);
   });
   // Los audios del diccionario arrancan casi sin silencio: si el parlante o los auriculares están «dormidos»,
   // se pierde el comienzo y job suena «ob» (Flor, 30/12). Se despierta la salida de audio un instante antes.
