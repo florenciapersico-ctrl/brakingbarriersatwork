@@ -416,7 +416,7 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
 <p><b>2 · Escúchala</b> y compara.</p><div class="row"><button type="button" class="btn ghost" id="t-oir">▶ Escuchar</button></div>
 <div id="t-comp" hidden><p class="muted">Suena <b>${esc(suena)}</b></p><p><b>3 · ¿Qué dijiste distinto?</b> Marca todo lo que notes.</p>
 <div class="opciones">${pistas.map(([id, t]) => `<button type="button" class="btn ghost op" data-s="${id}" aria-pressed="false">${esc(t)}</button>`).join('')}<button type="button" class="btn ghost op" data-s="" aria-pressed="false">Nada, me sonó igual</button></div>
-<div class="row"><button type="button" class="btn" id="t-sig" disabled>${i + 1 === lista.length ? 'Ver mis 3 sonidos' : 'Siguiente →'}</button></div></div>`;
+<div class="row" style="margin-top:16px"><button type="button" class="btn" id="t-sig" disabled>${i + 1 === lista.length ? 'Ver mis 3 sonidos' : 'Siguiente →'}</button></div></div>`;
         grabador($('#t-rec'), $('#t-aud'));
         $('#t-oir').onclick = () => { sonar(w, 'us'); $('#t-comp').hidden = false; };
         const ops = $$('.op', zona), elegida = (b) => b.getAttribute('aria-pressed') === 'true';
