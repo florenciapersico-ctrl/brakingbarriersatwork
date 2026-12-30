@@ -93,7 +93,8 @@
       const a = new Audio(AUD(w.toLowerCase(), vv)); reproductor = a;
       a.onended = () => ok();
       a.onerror = () => ok();
-      a.play().catch((e) => { if (e && e.name === 'NotAllowedError') ok(); });
+      const tocar = () => { if (turno !== sonarN) return ok(); a.play().catch((e) => { if (e && e.name === 'NotAllowedError') ok(); }); };
+      if (window.ATW_DESPIERTA) window.ATW_DESPIERTA().then(tocar); else tocar();
     };
     probar(v1, false);
   });

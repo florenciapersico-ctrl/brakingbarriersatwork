@@ -12,7 +12,7 @@
   function oxford(w) {
     try { if (rep) rep.pause(); } catch (e) {}
     const v1 = 'us', v2 = 'us'; // solo americano (Flor, 15/12)
-    const probar = (vv, ultimo) => { const a = new Audio(AUD(w, vv)); rep = a; if (!ultimo) a.onerror = () => probar(v2, true); a.play().catch(() => {}); };
+    const probar = (vv, ultimo) => { const a = new Audio(AUD(w, vv)); rep = a; if (!ultimo) a.onerror = () => probar(v2, true); const tocar = () => { if (rep === a) a.play().catch(() => {}); }; if (window.ATW_DESPIERTA) window.ATW_DESPIERTA().then(tocar); else tocar(); };
     probar(v1, true);
   }
   // Voz del dispositivo: busca una voz en inglés (americana o británica).

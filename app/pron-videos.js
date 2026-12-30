@@ -72,5 +72,17 @@ ${vs.length > 1 ? `<div class="row pv-ops" role="group" aria-label="Elige el son
     card.querySelectorAll('.pv-op').forEach((x) => { x.classList.toggle('ghost', x !== b); x.setAttribute('aria-pressed', x === b); });
     card.querySelector('.vid').innerHTML = marco(v[2], titulo(v));
   });
+  // Los audios del diccionario arrancan casi sin silencio: si el parlante o los auriculares están «dormidos»,
+  // se pierde el comienzo y job suena «ob» (Flor, 30/12). Se despierta la salida de audio un instante antes.
+  const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let ctx = null, hasta = 0;
+  window.ATW_DESPIERTA = () => {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume();
+      const ya = Date.now() < hasta, o = ctx.createOscillator(), g = ctx.createGain();
+      g.gain.value = 0.0001; o.frequency.value = 30; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 8); hasta = Date.now() + 7500;
+      return new Promise((ok) => setTimeout(ok, ya || IOS ? 0 : 350)); // en iPhone no se demora: el audio tiene que salir con el toque
+    } catch (e) { return Promise.resolve(); }
+  };
   window.ATW_PRONVID = { html, mas: (id) => MAS[id] || '', ids: () => V };
 })();
