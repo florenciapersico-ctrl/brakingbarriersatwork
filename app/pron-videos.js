@@ -60,8 +60,10 @@
     mudas: 'Clips de segundos, uno por letra. Escucha, repite y sigue.',
     frase: 'Dos clips cortos. Fíjate en las palabras pequeñas: the, a, can. Casi no se oyen, y por eso las otras se destacan.'
   };
+  // Los clips están en inglés: lo mínimo para entenderlos (Flor, 30/12).
+  const GLOSARIO = `<details class="libre"><summary class="small">Palabras que vas a oír en el clip</summary><ul class="dates">
+<li><b>Lips, jaw</b><span>Labios, mandíbula.</span></li><li><b>Tip of the tongue</b><span>La punta de la lengua.</span></li><li><b>Alveolar ridge</b><span>La parte dura que está justo detrás de los dientes de arriba.</span></li><li><b>Voiced</b><span>Vibra la garganta.</span></li><li><b>Voiceless</b><span>No vibra: es solo aire.</span></li><li><b>Puff of air</b><span>Un soplido.</span></li><li><b>Tense, relaxed</b><span>Tenso, relajado.</span></li></ul></details>`;
   const PALABRA = ['es', 'acento', 'mudas', 'frase'];
-  const oir = (w) => `<u class="oir-w" role="button" tabindex="0" data-w="${w.toLowerCase()}" data-v="us">${w}</u>`;
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
   const MAS = {
     o: `<p>Está en palabras que dices todos los días: job, project, problem. Si redondeas los labios, como en la o del español, suena a otra vocal.</p>`,
@@ -70,18 +72,7 @@
     th: `<p>En think y thanks no vibra. En this y the, sí. Si la lengua corta el aire, three se convierte en tree. Si se queda adentro, <i>I think</i> se convierte en <i>I sink</i>: me hundo. Hazlo lento y frente a un espejo. Al principio vas a exagerar, y está bien.</p>`,
     bv: `<p>En español suenan igual. En inglés, no. Para la /v/ apoyas los dientes de arriba sobre el labio de abajo y dejas que vibre: vvvvery. Un truco: en la /v/, frente al espejo, se tienen que ver los dientes.</p>`,
     sh: `<p>En share el aire sigue, como cuando pides silencio. En chair se corta. Fíjate cuál es la tuya: ¿dices chare en vez de share?</p>`,
-    j: `<p>La j de job no tiene nada que ver con nuestra jota. La y de yes es suave, casi una i. Fíjate cuál es la tuya: ¿dices yob en vez de job?</p>`,
-    acento: `<p><span class="k">Palabras que engañan:</span> las usamos todo el tiempo y no suenan como se leen. <i>Focus</i>: FOH-kəs. <i>Says</i>: sez. <i>Said</i>: sed. <i>Busy</i>: BIZ-ee. <i>Business</i>: BIZ-nis, dos sílabas. <i>Colleague</i>: KOL-eeg, con la fuerza al principio.</p>`,
-    mudas: `<p>No confíes en la letra. Toca cada palabra subrayada: escúchala y repítela.</p><ul class="dates">
-<li><b>B</b><span>${oir('doubt')}, ${oir('debt')}, ${oir('subtle')}, ${oir('climb')}. En number y member sí suena.</span></li>
-<li><b>C y D</b><span>${oir('scenario')}, ${oir('science')}, ${oir('muscle')}. ${oir('Wednesday')} y ${oir('handsome')}. Wednesday tiene dos sílabas.</span></li>
-<li><b>GH</b><span>${oir('right')}, ${oir('highlight')}, ${oir('thought')}, ${oir('though')}. En ${oir('enough')}, ${oir('rough')} y ${oir('tough')} suena /f/.</span></li>
-<li><b>H</b><span>${oir('hour')}, ${oir('honest')}, ${oir('honor')}, y llevan AN: an ${oir('hour')}. En casi todas las demás, la h sí suena.</span></li>
-<li><b>K y N</b><span>${oir('know')}, ${oir('knew')}, ${oir('knowledge')}. ${oir('Column')} y ${oir('autumn')}.</span></li>
-<li><b>L</b><span>${oir('talk')}, ${oir('walk')}, ${oir('could')}, ${oir('would')}, ${oir('should')}, ${oir('half')}.</span></li>
-<li><b>P y T</b><span>${oir('receipt')}, ${oir('psychology')}, ${oir('cupboard')}. ${oir('Listen')}, ${oir('mortgage')}, ${oir('Christmas')}. En ${oir('often')}, las dos formas están bien.</span></li>
-<li><b>U y W</b><span>${oir('guess')}, guidelines, ${oir('building')}. ${oir('Write')}, ${oir('wrong')}, ${oir('answer')}, ${oir('two')}. En ${oir('who')} y ${oir('whole')}, la h sí suena.</span></li></ul>
-<p><span class="k">El truco para todas:</span> busca la palabra en un diccionario con fonética y mira lo que está entre barras. Lo que no está ahí, no suena. Receipt: /rɪˈsiːt/. ¿Ves alguna p? Entonces no la dices.</p>`
+    j: `<p>La j de job no tiene nada que ver con nuestra jota. La y de yes es suave, casi una i. Fíjate cuál es la tuya: ¿dices yob en vez de job?</p>`
   };
   const ytb = (v) => `https://www.youtube-nocookie.com/embed/${v[2]}?start=${v[3]}&end=${v[4]}&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=es`;
   const drv = (v) => `https://drive.google.com/file/d/${v[2]}/preview`;
@@ -94,7 +85,7 @@
     }
     if (!vs) return '';
     return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>${PALABRA.includes(id) ? 'Mira y repite' : 'Mira la boca y repite'}</h3><p class="muted small">${GUIA[id] ? GUIA[id] : vs.length > 1 ? 'Clips cortos, uno por sonido. Míralos seguidos y nota qué cambia.' : 'Un clip corto. Mira, repite en voz alta y pasa a la práctica.'}</p>
-<div class="pv-grid">${vs.map((v) => `<div class="pv-clip"><p><b>${esc(titulo(v))}</b></p><div class="vid">${marco(ytb(v), titulo(v))}</div><button type="button" class="linkbtn small pv-otra">↻ Verlo otra vez</button></div>`).join('')}</div><p class="small muted pv-canal">Fragmento del canal ${CANAL[vs[0][2]] || 'Sounds American'}, en YouTube.</p></section>${VOCAL[id] ? `
+${GUIA[id] || PALABRA.includes(id) ? '' : GLOSARIO}<div class="pv-grid">${vs.map((v) => `<div class="pv-clip"><p><b>${esc(titulo(v))}</b></p><div class="vid">${marco(ytb(v), titulo(v))}</div><button type="button" class="linkbtn small pv-otra">↻ Verlo otra vez</button></div>`).join('')}</div><p class="small muted pv-canal">Fragmento del canal ${CANAL[vs[0][2]] || 'Sounds American'}, en YouTube.</p></section>${VOCAL[id] ? `
 <section class="card pron-video"><span class="eyebrow">Te lo explica Flor</span><h3>La explicación completa, en español</h3><p class="muted small">Para cuando quieras entenderlo más a fondo. Si en el video aparece también la versión británica, quédate con la americana: es la que practicas aquí.</p><div class="vid">${marco(drv([0, 0, VOCAL[id]]), 'Flor explica este sonido')}</div></section>` : ''}`;
   }
   document.addEventListener('click', (e) => {

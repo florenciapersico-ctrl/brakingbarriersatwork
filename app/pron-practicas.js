@@ -155,6 +155,14 @@
   ];
   const FRASE = [['We need to finish the report by Friday.', ['need', 'finish', 'report', 'Friday']], ['Can you send me the latest numbers?', ['send', 'latest', 'numbers']], ['I think we should move the meeting.', ['think', 'move', 'meeting']], ['The budget is higher than last year.', ['budget', 'higher', 'last', 'year']], ['Let\'s talk about it tomorrow.', ['talk', 'tomorrow']], ['We didn\'t get the approval.', ['didn\'t', 'approval']], ['Could you share your screen?', ['share', 'screen']], ['The client wants a new proposal.', ['client', 'wants', 'new', 'proposal']]];
 
+  // Palabras que se tocan y se escuchan dentro de la explicación (Flor, 30/12).
+  const oir = (w, t) => `<u class="oir-w" role="button" tabindex="0" data-w="${w.toLowerCase()}" data-v="us">${t || w}</u>`;
+  const oirs = (ws) => ws.split(' ').map((w) => oir(w)).join(', ');
+  // Sustantivo y verbo: grabaciones americanas de Wikimedia Commons (Dvortygirl), donde está claro cuál es cuál.
+  const NV = [['increase', 'IN-crease', 'aumento', 'in-CREASE', 'aumentar', 'a/a2', 'e/e1'], ['record', 'REC-ord', 'registro', 're-CORD', 'grabar', 'f/f3', 'b/bd'], ['object', 'OB-ject', 'objeto', 'ob-JECT', 'oponerse', '0/03', '6/66']];
+  const nvUrl = (w, k, d) => `https://upload.wikimedia.org/wikipedia/commons/transcoded/${d}/En-us-${w}-${k}.ogg/En-us-${w}-${k}.ogg.mp3`;
+  const nvBtn = (w, k, d, txt) => `<span class="pw"><b>${txt}</b><button type="button" class="pa-url" data-u="${nvUrl(w, k, d)}" aria-label="Escuchar ${w}, ${k === 'noun' ? 'sustantivo' : 'verbo'}">▶</button></span>`;
+  const fila = (t, x) => `<li><b>${t}</b><span>${x}</span></li>`;
   const M = {
     vibra: { grupo: 'La palabra', titulo: '¿Vibra o no vibra?', sub: 'Sonidos sonoros y sordos', ej: 'love · laugh',
       teoria: `<p>Pon la mano en la garganta y di una s larga: no vibra. Ahora una z larga: vibra. Esa es la diferencia entre un sonido <b>sordo</b> y uno <b>sonoro</b>.</p>
@@ -171,17 +179,57 @@
       teoria: `<p>Los finales de palabra en inglés casi nunca suenan como se escriben, y casi nunca llevan la fuerza. Eso es lo que más delata el español.</p><p>-tion /ʃən/ · -sion /ʒən/ o /ʃən/ · -ture /tʃər/ · -sure /ʒər/ · -age /ɪdʒ/ · -ous /əs/ · -ible /əbl/ · -cial y -tial /ʃəl/ · -al /əl/ · -ism /ɪzəm/</p>`,
       items: () => mezclar(SUF).map(([w, s, ok, mal, exp]) => { const op = mezclar([ok, mal]); return { txt: `<b>${esc(w)}</b> <span class="muted small">(${esc(s)})</span>`, oir: { ox: w }, op, ok: op.indexOf(ok), exp }; }), preg: '¿Cómo suena el final?' },
     mudas: { grupo: 'La palabra', titulo: 'Letras mudas', sub: 'Se escriben, no suenan', ej: 'doubt · listen',
-      teoria: `<p>Muchas palabras tienen letras que se escriben pero no se pronuncian: la b de <i>doubt</i>, la t de <i>listen</i>, la k de <i>know</i>, la l de <i>talk</i>. Si las pronuncias, la palabra se vuelve difícil de reconocer.</p>`,
+      teoria: `<p>Muchas palabras tienen letras que se escriben y no se dicen. Si las pronuncias, cuesta reconocer la palabra. Algunas siguen una regla y las puedes identificar. Otras no tienen regla: son pocas, y se aprenden de memoria.</p>
+<h3>Con regla: así las reconoces</h3><p class="small muted">Toca cada palabra subrayada para escucharla, y repítela.</p><ul class="dates">
+${fila('MB al final', 'La B no suena: ' + oirs('climb comb thumb') + '. Ojo: en ' + oir('number') + ' sí suena, porque la M y la B están en sílabas distintas.')}
+${fila('BT', 'La B no suena delante de T: ' + oirs('debt doubt subtle') + '.')}
+${fila('SC + E o I', 'La C no suena: ' + oirs('science scene') + '.')}
+${fila('GN', 'La G no suena, al principio ni al final: ' + oirs('design sign foreign campaign') + '.')}
+${fila('GH', 'No suena después de vocal: ' + oirs('right thought though') + '. Ojo: en ' + oirs('enough rough tough') + ' suena como una F.')}
+${fila('KN al principio', 'La K no suena: ' + oirs('know knew knowledge') + '.')}
+${fila('AL + K, F o M', 'La L no suena: ' + oirs('talk walk half calm') + '.')}
+${fila('MN al final', 'La N no suena: ' + oirs('column autumn') + '.')}
+${fila('PS al principio', 'La P no suena: ' + oirs('psychology') + '.')}
+${fila('STEN y STLE', 'La T no suena: ' + oirs('listen castle') + '. En ' + oir('often') + ', las dos formas están bien.')}
+${fila('GU + vocal', 'La U no suena: ' + oirs('guess guide') + '.')}
+${fila('WR al principio', 'La W no suena: ' + oirs('write wrong') + '.')}
+${fila('WHO', 'La W no suena y la H sí: ' + oirs('who whole') + '.')}</ul>
+<h3>Sin regla: apréndelas de memoria</h3><ul class="dates">
+${fila('H', oirs('hour honest honor') + '. Por eso llevan AN: an hour. En casi todas las demás, la H sí suena.')}
+${fila('L', oirs('could would should'))}${fila('D', oirs('Wednesday handsome') + '. Wednesday tiene dos sílabas.')}${fila('P', oirs('receipt cupboard'))}${fila('T', oirs('mortgage Christmas'))}${fila('W', oirs('two answer'))}${fila('U', oirs('building'))}${fila('C', oirs('muscle'))}</ul>
+<p><span class="k">El truco para todas:</span> busca la palabra en un diccionario con fonética y mira lo que está entre barras. Lo que no está ahí, no suena. Receipt: /rɪˈsiːt/. ¿Ves alguna p? Entonces no la dices.</p>
+<h3>Antes del video: qué significa lo que vas a oír</h3><ul class="dates">${fila('Silent letter', 'Letra muda.')}${fila('Rule y exception', 'Regla y excepción.')}${fila('Syllable', 'Sílaba.')}</ul>`,
       items: () => mezclar(MUDAS).map(([w, ok, op]) => { const o = mezclar(op); return { txt: `<b>${esc(w)}</b>`, oir: { ox: w }, op: o, ok: o.indexOf(ok), exp: `En ${w}, la ${ok} no suena.` }; }), preg: '¿Qué letra no suena?' },
     acento: { grupo: 'La palabra', titulo: 'Acento en las palabras', sub: 'Dónde va la fuerza', ej: 'de-VEL-op',
-      teoria: `<p>Puedes decir todos los sonidos bien y que igual no te entiendan si pones la fuerza en la sílaba equivocada. La sílaba fuerte es más larga y más clara; las otras se debilitan (muchas veces en schwa).</p><p><span class="k">Ojo con los pares:</span> muchas palabras son sustantivo con la fuerza adelante y verbo con la fuerza atrás: an IN-crease / to in-CREASE.</p>`,
+      teoria: `<p>Puedes decir bien todos los sonidos y que igual no te entiendan, si pones la fuerza en la sílaba equivocada. En cada palabra hay <b>una sola sílaba fuerte</b>: es más larga y más clara. Las otras son cortas y rápidas.</p>
+<h3>Los tres patrones</h3><ul class="dates">
+${fila('Fuerte al principio', oir('customer', 'CUS-to-mer') + ', ' + oir('manager', 'MAN-a-ger'))}
+${fila('Fuerte en el medio', oir('decision', 'de-CI-sion') + ', ' + oir('important', 'im-POR-tant'))}
+${fila('Fuerte al final', oir('understand', 'un-der-STAND') + ', ' + oir('engineer', 'en-gi-NEER'))}</ul>
+<h3>Sustantivo o verbo: escucha la diferencia</h3><p>Algunas palabras se escriben igual y cambian la fuerza. El sustantivo la lleva adelante. El verbo, atrás. Toca una y después la otra.</p>
+<ul class="dates">${NV.map(([w, n, nt, v, vt, dn, dv]) => fila(w, `${nvBtn(w, 'noun', dn, n)} sustantivo: ${nt} &nbsp; ${nvBtn(w, 'verb', dv, v)} verbo: ${vt}`)).join('')}</ul>
+<p>We saw an <b>IN</b>crease in sales. We need to in<b>CREASE</b> sales.</p>
+<h3>Palabras que engañan</h3><p>Las usamos todo el tiempo y no suenan como se leen. Primero dilas tú y después tócalas.</p><ul class="dates">
+${fila(oir('focus'), 'FOH-kəs')}${fila(oir('says'), 'sez, una sílaba')}${fila(oir('said'), 'sed, una sílaba')}${fila(oir('busy'), 'BIZ-ee')}${fila(oir('business'), 'BIZ-nis, dos sílabas')}${fila(oir('colleague'), 'KOL-eeg, con la fuerza al principio')}</ul>
+<h3>Antes del video: qué significa lo que vas a oír</h3><ul class="dates">
+${fila('Syllable', 'Sílaba.')}${fila('Stressed', 'Con fuerza: larga y más alta.')}${fila('Unstressed', 'Sin fuerza: corta, rápida y más baja.')}${fila('Stress pattern', 'El dibujo de la palabra. DA-da-da es fuerte al principio; da-DA-da, fuerte en el medio.')}</ul>
+<p class="small muted">Audio de increase, record y object: Dvortygirl, Wikimedia Commons, CC BY-SA 3.0 y dominio público.</p>`,
       items: () => mezclar(ACENTO).map(([w, ok]) => { const s = w.split('·'); return { txt: `<b>${esc(s.join(''))}</b>`, oir: { ox: s.join('') }, op: s.map((x, i) => s.map((y, j) => (i === j ? y.toUpperCase() : y)).join('-')), ok, exp: `La fuerza va en ${s[ok].toUpperCase()}.` }; }).concat(mezclar(VN).map(([f, w, op, ok, exp]) => ({ txt: esc(f), oir: { tts: f }, op, ok, exp }))), preg: '¿Dónde va la fuerza?' },
     connected: { grupo: 'La frase', titulo: 'Connected speech', sub: 'Cómo se unen las palabras', ej: 'turn it off', tipo: 'dictado',
       teoria: `<p>Cuando hablan rápido, las palabras no se dicen una por una: se unen. Por eso en una reunión entiendes cada palabra escrita, pero no cuando la escuchas.</p>
 <p><span class="k">Unión:</span> consonante + vocal se pegan: <i>turn it off</i> → tur-ni-toff.<br><span class="k">Formas débiles:</span> to, of, can, for, and se achican: <i>going to</i> → gonna, <i>a cup of</i> → a cuppa.<br><span class="k">Elisión:</span> un sonido desaparece: <i>next week</i> → nex week.<br><span class="k">Asimilación:</span> dos sonidos se mezclan: <i>did you</i> → didja.<br><span class="k">T suave (americano):</span> entre vocales suena casi como una d rápida: <i>a lot of</i> → a lodda.</p>
 <p class="small muted">Primero ves cómo se escribe y cómo suena, y lo escuchas en escenas reales. Después te pones a prueba: la dices rápido tú y comparas.</p>` },
-    frase: { grupo: 'La frase', titulo: 'Acento de frase', sub: 'Qué palabras llevan la fuerza', ej: 'We NEED to FINISH…', tipo: 'tap',
-      teoria: `<p>En una frase no todas las palabras pesan igual. Llevan la fuerza las palabras con contenido: sustantivos, verbos principales, adjetivos, adverbios y las negaciones. Las pequeñas (the, a, to, of, can, is, you) se dicen rápido y débiles.</p><p>Si le das la misma fuerza a todo, el mensaje se pierde. Si destacas las palabras clave, te entienden aunque tengas acento.</p>` }
+    frase: { grupo: 'La frase', titulo: 'Qué palabras van fuertes y cuáles no', sub: 'Content words y function words', ej: 'We NEED to FINISH…', tipo: 'tap',
+      teoria: `<p>En inglés, no todas las palabras de una frase suenan igual de fuerte. Unas llevan el mensaje y se dicen completas. Otras solo unen, y se dicen tan rápido que casi no se oyen. Por eso, a veces, sientes que se comieron palabras.</p>
+<h3>Content words: van fuertes</h3><p>Son las que tienen el significado. Si dijeras solo estas, te entenderían igual.</p><ul class="dates">
+${fila('Sustantivos', oirs('report client budget'))}${fila('Verbos principales', oirs('finish send need'))}${fila('Adjetivos y adverbios', oirs('new urgent important'))}${fila('Negaciones', 'not, don’t, can’t, won’t')}${fila('Palabras para preguntar', oirs('what when why'))}</ul>
+<h3>Function words: van débiles</h3><p>Son las que unen a las otras. Se dicen cortas, bajitas y rápidas.</p><ul class="dates">
+${fila('Artículos', 'a, an, the')}${fila('Preposiciones', 'to, of, for, at, with')}${fila('Auxiliares', 'is, are, was, have, can, will')}${fila('Pronombres', 'I, you, he, it, them')}${fila('Conectores', 'and, but, if')}</ul>
+<h3>Cómo las distingues</h3><p>Imagina que mandas la frase en un mensaje muy corto y solo puedes dejar lo indispensable. Lo que dejas son las content words.</p>
+<p>We <b>NEED</b> to <b>FINISH</b> the <b>REPORT</b> by <b>FRIDAY</b>. → Need, finish, report, Friday. ¿Se entiende? Esas llevan la fuerza.</p>
+<p><span class="k">Ojo con can y can’t:</span> can va débil, casi «kən». Can’t va fuerte. I can <b>SEND</b> it: puedo. I <b>CAN’T SEND</b> it: no puedo. Si dices can con fuerza, pueden entender lo contrario.</p>
+<h3>Antes del video: qué significa lo que vas a oír</h3><ul class="dates">
+${fila('Stressed', 'Con fuerza: suena más larga y más alta.')}${fila('Unstressed', 'Sin fuerza: suena corta y más baja.')}${fila('Pitch', 'El tono de la voz. High es alto y low es bajo.')}${fila('Reduced', 'Achicada: pierde un sonido o cambia la vocal. Can pasa a «kən».')}${fila('Auxiliary o helping verb', 'El verbo que ayuda al principal: can, have, is.')}</ul>` }
   };
 
   // ---------- Acentos ----------
@@ -333,6 +381,7 @@ ${SR ? `<div class="row"><button type="button" class="btn ghost sm" id="pz-mic">
     if (!window.__atwPracClick) {
       window.__atwPracClick = 1;
       document.addEventListener('click', (e) => {
+        const nv = e.target.closest('.pa-url'); if (nv) { try { if (rep) rep.pause(); } catch (x) {} const a = new Audio(nv.dataset.u); rep = a; const tocar = () => { if (rep === a) a.play().catch(() => {}); }; if (window.ATW_DESPIERTA) window.ATW_DESPIERTA().then(tocar); else tocar(); return; }
         const o = e.target.closest('.pa-ox'); if (o) return oxford(o.dataset.w);
         const s = e.target.closest('.esc-btn'); if (s) return abrirEscena(s);
       });
