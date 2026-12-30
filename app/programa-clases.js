@@ -298,8 +298,12 @@ ${repaso(id)}
     const z = d.querySelector('.pc-video'); if (!d.open) { z.innerHTML = ''; return; } // al cerrar, se corta el sonido
     d.parentElement.querySelectorAll('.pc-repaso[open]').forEach((x) => { if (x !== d) x.open = false; });
     const x = TEMAS[d.dataset.k]; if (!x) return;
-    if (x.yt) z.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?rel=0&cc_load_policy=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="small muted">${esc(x.de)}</p>`;
-    else if (x.v) traer().then((v) => { if (d.open && v[x.v]) z.innerHTML = marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>'; });
+    if (x.v) traer().then((v) => {
+      if (!d.open) return;
+      const u = (P.clarityLinks || {})[x.v.replace('cb-', '')];
+      z.innerHTML = v[x.v] ? marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>'
+        : u ? `<div class="row"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener" data-afuera="1">▶ Ver la clase de Flor</a></div>` : '';
+    });
   }, true);
   function montarVideo(id) {
     traer().then((v) => {
