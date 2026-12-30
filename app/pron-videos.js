@@ -66,7 +66,7 @@
 <li><b>K y N</b><span>${oir('know')}, ${oir('knew')}, ${oir('knowledge')}. ${oir('Column')} y ${oir('autumn')}.</span></li>
 <li><b>L</b><span>${oir('talk')}, ${oir('walk')}, ${oir('could')}, ${oir('would')}, ${oir('should')}, ${oir('half')}.</span></li>
 <li><b>P y T</b><span>${oir('receipt')}, ${oir('psychology')}, ${oir('cupboard')}. ${oir('Listen')}, ${oir('mortgage')}, ${oir('Christmas')}. En ${oir('often')}, las dos formas están bien.</span></li>
-<li><b>U y W</b><span>${oir('guess')}, ${oir('guidelines')}, ${oir('building')}. ${oir('Write')}, ${oir('wrong')}, ${oir('answer')}, ${oir('two')}. En ${oir('who')} y ${oir('whole')}, la h sí suena.</span></li></ul>
+<li><b>U y W</b><span>${oir('guess')}, guidelines, ${oir('building')}. ${oir('Write')}, ${oir('wrong')}, ${oir('answer')}, ${oir('two')}. En ${oir('who')} y ${oir('whole')}, la h sí suena.</span></li></ul>
 <p><span class="k">El truco para todas:</span> busca la palabra en un diccionario con fonética y mira lo que está entre barras. Lo que no está ahí, no suena. Receipt: /rɪˈsiːt/. ¿Ves alguna p? Entonces no la dices.</p>`
   };
   const ytb = (v) => `https://www.youtube-nocookie.com/embed/${v[2]}?start=${v[3]}&end=${v[4]}&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=1&cc_lang_pref=es`;
