@@ -292,7 +292,7 @@
         ['Vi todos los videos del onboarding, en orden', [['Ver los videos', 'curso']]],
         ['Entendí cómo se usa la app de AT WORK y todas sus secciones', [['Ir a Mi camino', '#camino']]],
         ['Me uní a la comunidad de WhatsApp y a todos sus canales, y me presenté: nombre, de dónde soy, a qué me dedico y una situación de mi trabajo en inglés que quiero mejorar', [['Unirme a la comunidad', COMUNIDAD]]],
-        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://drive.google.com/file/d/1sI7Ha_WP43pSZLkWeXOu8Deqce4sdoX6/view'], ['Abrir mi carpeta', 'carpeta']]],
+        ['Firmé mi Acuerdo de Trabajo y lo guardé en mi carpeta personal', [['Descargar el acuerdo', 'https://app.breakingbarriers.site/app/material/Acuerdo-de-Trabajo-AT-WORK-Lab.pdf'], ['Abrir mi carpeta', 'carpeta']]],
         ['Hice mi Starting Point (hoja + grabación espontánea, sin guion) y lo guardé en mi carpeta, con el nombre Starting Point - Audio inicial - Nombre y apellido', [['Ver la clase', ONB.LAB('40c09b47-9466-4954-bbdd-ad08354f52f3')], ['Abrir mi carpeta', 'carpeta']]],
         ['Guardé algo real de mi trabajo en mi carpeta personal (ideal: una reunión grabada)', [['Abrir mi carpeta', 'carpeta']]],
         'Reservé 2 o 3 bloques de 30 minutos por semana en mi calendario',
@@ -300,10 +300,10 @@
         ['Agendé mi 1:1 de arranque, anoté mi situación de trabajo y mis dudas, y le avisé a Flor que terminé el onboarding', [['Agendar', 'https://calendar.app.google/kxnVBHB5XJam7JG69'], ['Avisar a Flor', WHATSAPP + '?text=' + encodeURIComponent('¡Hola Flor! Terminé mi onboarding de AT WORK ✅ Ya tengo mi Starting Point hecho, agendé mi 1:1 de arranque y anoté mi situación de trabajo y mis dudas.'), 'boton']]]
       ],
       faq: faqComun.concat([
-        ['¿Qué pasa si no puedo ir a un lab?', 'Recibes la grabación, haces la práctica con tu propio caso y lo cuentas en tu Weekly Report. El lab no se recupera en otro horario ni en otro grupo.'],
+        ['¿Qué pasa si no puedo ir a un lab?', 'Recibes el Playbook del tema, haces la práctica con tu propio caso y lo cuentas en tu Weekly Report. El lab no se recupera en otro horario ni en otro grupo.'],
         ['¿Cómo funciona mi 1:1 del mes?', 'Son 45 minutos por mes, solo con Flor, que agendas con el link. Si avisas con 24 horas, lo reprogramas dentro del mismo mes. Si no lo agendas en el mes, no se acumula. El de diciembre se agenda antes del 19.'],
         ['¿Puedo compartir cosas de mi trabajo en el lab?', 'Sí, pero cambia antes nombres, cifras y datos internos: en el lab hay otras profesionales. Lo que se comparte en el grupo queda en el grupo.'],
-        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: recibes las grabaciones de los labs y avanzas a tu ritmo. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.']
+        ['¿Y si me voy de vacaciones o tengo una semana muy cargada?', 'Avísale a Flor antes. El programa sigue: recibes el Playbook de cada lab y avanzas a tu ritmo. Si te atrasas, retoman desde donde estás. Tus vacaciones no extienden los cinco meses.']
       ])
     },
     '1:1': {

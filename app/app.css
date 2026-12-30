@@ -791,3 +791,12 @@ nav.main details.masnav>a[href="#myday"],nav.main details.masnav>a[href="#wins"]
 #pc-aplica{display:contents}
 #pc-guardado>.card{margin-top:14px;box-shadow:none}
 .pc-entrena th:nth-child(2),.pc-entrena td:nth-child(2){display:none}
+.pc-ej{list-style:none;padding:0;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+.pc-ej li{display:flex;flex-direction:column;gap:2px}
+.pc-mal{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(180,83,62,.45)}
+.pc-bien{color:#4f6d3f;font-weight:600}
+.pc-buscar{display:flex;flex-direction:column;gap:6px}
+.pc-buscar input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--surface,#fffef9);color:inherit}
+.pc-repaso{scroll-margin-top:80px}
+.pc-repaso>summary b::before{content:"+ ";color:var(--brand)}
+.pc-repaso[open]>summary b::before{content:"– "}

@@ -68,7 +68,7 @@
   ORDEN.splice(0, ORDEN.length, ...PASOS, ...ORDEN.filter((x) => x !== '2.1'));
   const FMT = {
     '1:1': { nombre: 'Private', acuerdo: 'https://drive.google.com/file/d/1rOCZCPDaXaNVVcPjOHlC1Y8kTbFQ1s7e/view' },
-    LAB: { nombre: 'Lab', acuerdo: 'https://drive.google.com/file/d/1sI7Ha_WP43pSZLkWeXOu8Deqce4sdoX6/view' }
+    LAB: { nombre: 'Lab', acuerdo: 'https://app.breakingbarriers.site/app/material/Acuerdo-de-Trabajo-AT-WORK-Lab.pdf' }
   };
   // Qué tilde de Mi camino marca cada clase como hecha
   const HECHA = { onb1: '1.1', onb2: '1.2', onb4: '1.3', onb5: '1.1', onb6: '1.1' }, PRONHECHA = { ipa: 'm4ipa', vocales: 'm4voc', consonantes: 'm4con', palabra: 'm4pal', frase: 'm4fra' };
@@ -79,7 +79,11 @@
   const nombre = (t) => t.texto.replace(/^Ver la clase «(.+)»$/, '$1').replace(/^M\d(\.\d+)? · /, '').replace(/ \+ .*/, '');
   const academia = (t) => t.link || (P.onbLinks['1:1'] || {})[t.onb] || '';
 
-  const clavesCB = P.clarityClaves || {};
+  // Clarity Bank: temas por clave, y cada lección vieja de la academia → su tema acá adentro
+  const TEMAS = {}, CB_DE = {};
+  (P.clarity || []).forEach(([, , l]) => l.forEach((x) => { TEMAS[x.k] = x; CB_DE[x.k] = x.k; (x.cb || []).forEach((c) => (CB_DE[c] = x.k)); }));
+  const temaDeLink = (u) => CB_DE[(P.clarityClaves || {})[clave(u)]];
+  const tema = (x) => `<details class="pc-repaso" data-k="${x.k}"><summary><b>${esc(x.t)}</b></summary><p>${esc(x.r)}</p><ul class="pc-ej">${x.e.map(([m, b]) => `<li><span class="pc-mal">✗ ${esc(m)}</span><span class="pc-bien">✓ ${esc(b)}</span></li>`).join('')}</ul><div class="pc-video"></div>${(x.en || []).length ? `<p class="small muted">Lo trabajas a fondo en ${x.en.filter((i) => T[i]).map((i) => `<a href="#clase/${i}">${esc(nombre(T[i].t))}</a>`).join(' · ')}</p>` : ''}</details>`;
 
   // ---------- Videos ----------
   let videos = null, pidiendo = null;
@@ -137,7 +141,7 @@
       return `<details class="card pc-mod"${n === abierto ? ' open' : ''}><summary>${cab}<span class="small pc-cuenta">${ok ? (ok >= tot ? '✓ Completo' : ok + ' de ' + tot + ' hechas') : tot + (n ? ' clases' : ' pasos')}</span></summary>${n ? '' : selector()}<div class="pc-lista">${filas}</div></details>`;
     });
     return `<div class="pc-pag"><div class="head"><div><span class="eyebrow">Todo tu recorrido, en un solo lugar</span><h1>AT WORK</h1></div></div>
-<p class="muted intro">Aquí está el programa completo: tu onboarding y todas las clases, con su material y cómo llevarlas a tu trabajo. ¿No sabes qué te toca esta semana? Eso está en <a href="#camino">Mi camino</a>.</p>
+<p class="muted intro">Aquí está el programa completo: tu onboarding y todas las clases, con su material y cómo llevarlas a tu trabajo. Cuando dudes de una regla puntual, usa el <a href="#clarity">Clarity Bank</a>. ¿No sabes qué te toca esta semana? Eso está en <a href="#camino">Mi camino</a>.</p>
 ${prox ? `<section class="card feature"><span class="eyebrow">Sigue por aquí</span><h2>${esc(nombre(T[prox].t))}</h2><p>${esc(deQue(prox) || '')}</p><div class="row"><a class="btn" href="#clase/${prox}">Abrir</a></div></section>` : ''}
 ${secs.join('')}</div>`;
   }
@@ -146,7 +150,7 @@ ${secs.join('')}</div>`;
   function pasoOnb(id) {
     const f = formato(), O = P.onboardingPorFormato[f];
     const li = (l) => `<ul class="dates">${l.map(([a, b]) => `<li><b>${esc(a)}</b> · ${esc(b)}</li>`).join('')}</ul>`;
-    if (id === 'onb1') return `<section class="card"><span class="eyebrow">Antes de seguir</span><p>Ve los pasos en orden y aplica cada uno antes de pasar al siguiente. Entender cómo funciona todo lleva una o dos semanas, y es normal.</p>${O.nota ? `<p class="small muted">${esc(O.nota)}</p>` : ''}<p class="small muted">Cuando el video dice «debajo de este video tienes el link», todos tus links están en <a href="#empieza">Ayuda</a>.</p></section>`;
+    if (id === 'onb1') return `<section class="card"><span class="eyebrow">Antes de seguir</span><p>Ve los pasos en orden y aplica cada uno antes de pasar al siguiente. Entender cómo funciona todo lleva una o dos semanas, y es normal.</p><p class="small muted">Cuando el video dice «debajo de este video tienes el link», todos tus links están en <a href="#empieza">Ayuda</a>.</p></section>`;
     if (id === 'onb2') {
       const l = O.links.filter((x) => /^https/.test(x[2]) && !/WhatsApp|onboarding/i.test(x[0])), com = O.links.find((x) => /Comunidad/.test(x[0]));
       return `<section class="card"><span class="eyebrow">Así es tu semana</span>${li(O.semana)}${l.length ? `<div class="row">${l.filter((x, i) => l.findIndex((y) => y[2] === x[2]) === i).map((x) => `<a class="btn ghost" href="${esc(x[2])}" target="_blank" rel="noopener">${/meet\.google/.test(x[2]) ? 'Entrar a mi lab' : 'Agendar mi 1:1'}</a>`).join('')}</div>` : ''}</section>
@@ -187,6 +191,35 @@ ${com ? `<section class="card"><span class="eyebrow">Tu comunidad</span><p>Únet
     if (b.dataset.ir) { const z = document.getElementById(b.dataset.ir); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     traer().then((v) => { const z = document.getElementById('pc-skillvideo'); if (z) z.innerHTML = v.skills ? marco(v.skills, 'Cómo instalar tus skills en Claude') : '<p class="muted">No pudimos cargar el video. Usa la guía con imágenes.</p>'; });
   });
+  function repaso(id) {
+    const l = Object.values(TEMAS).filter((x) => (x.en || []).includes(id)); if (!l.length) return '';
+    return `<section class="card"><span class="eyebrow">Si necesitas repasar la teoría</span><p>Abre solo el tema que te haga dudar. Se ve aquí mismo.</p><div class="pc-lista">${l.map(tema).join('')}</div><p class="small"><a href="#clarity">Ver todo el Clarity Bank</a></p></section>`;
+  }
+  // ---------- Clarity Bank (#clarity y #clarity/tema) ----------
+  let patrones = [];
+  const paraElla = () => { const n = {}; patrones.forEach((p) => Object.values(TEMAS).forEach((x) => { if (x.p && x.p.test(p)) n[x.k] = (n[x.k] || 0) + 1; })); return Object.keys(n).sort((a, b) => n[b] - n[a]).slice(0, 4).map((k) => TEMAS[k]); };
+  function clarity() {
+    const mios = paraElla(), k = ruta()[1];
+    return `<div class="pc-pag"><div class="head"><div><span class="eyebrow">Tu banco de gramática</span><h1>Clarity Bank</h1></div></div>
+<p class="muted intro">Para cuando dudas de algo puntual: la idea en una línea, cómo se dice bien y un video corto. No es para verlo entero.</p>
+<label class="pc-buscar"><span class="small muted">¿Qué te hizo dudar?</span><input type="search" id="pc-q" placeholder="Ej.: since, must, reported…" autocomplete="off"></label>
+${mios.length ? `<section class="card feature" id="pc-mios"><span class="eyebrow">Para ti · por lo que Flor vio en tus prácticas</span><p>Empieza por aquí. Con uno por semana alcanza.</p><div class="row">${mios.map((x) => `<a class="btn" href="#clarity/${x.k}">${esc(x.t)}</a>`).join('')}</div></section>` : ''}
+${P.clarity.map(([g, d, l]) => `<details class="card pc-mod pc-grupo"${l.some((x) => x.k === k) ? ' open' : ''}><summary><h2>${esc(g)}</h2><span class="muted small">${esc(d)}</span><span class="small pc-cuenta">${l.length} temas</span></summary><div class="pc-lista">${l.map(tema).join('')}</div></details>`).join('')}
+<p class="muted" id="pc-nada" hidden>No encontré ese tema. Pregúntaselo a <a href="#flor">Flor AI</a>.</p></div>`;
+  }
+  const llano = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'pc-q') return;
+    const q = llano(e.target.value.trim()); let hay = 0;
+    document.querySelectorAll('.pc-grupo').forEach((g) => { let n = 0; g.querySelectorAll('.pc-repaso').forEach((d) => { const ok = !q || llano(d.textContent).includes(q); d.style.display = ok ? '' : 'none'; if (ok) n++; }); g.style.display = n ? '' : 'none'; g.open = !!q && !!n; hay += n; });
+    const m = document.getElementById('pc-mios'); if (m) m.style.display = q ? 'none' : ''; document.getElementById('pc-nada').hidden = !!hay;
+  });
+  function abrirTema() { const d = document.querySelector(`.pc-repaso[data-k="${ruta()[1]}"]`); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 50); } }
+  function traerPatrones() {
+    const tok = sesion(); if (!tok || !yo || yo.rol === 'admin') return Promise.resolve(false);
+    return fetch(BASE.replace(/clases_video.*/, 'patrones?select=patron,estado'), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
+      .then((r) => (r.ok ? r.json() : [])).then((l) => { const n = l.filter((x) => !/resuelto/i.test(x.estado || '')).map((x) => x.patron), c = String(n) !== String(patrones); patrones = n; return c; }).catch(() => false);
+  }
   function llevalo(id) {
     const gen = (APLICA[id] || [])[1]; if (!gen) return '';
     const todas = (deTodas || {})[id] || [];
@@ -203,7 +236,7 @@ ${t.ws ? `<section class="card"><span class="eyebrow">Tu material</span><p>Tenlo
 ${onb ? pasoOnb(id) : ''}${SKILL[id] ? skillDespues(id) : ''}
 <div id="pc-aplica">${llevalo(id)}</div>
 ${coach ? practica(id, coach) : ''}
-${(t.cb || []).length ? `<section class="card"><span class="eyebrow">Si necesitas repasar la teoría</span><p>Elige el tema y mira la clase aquí mismo. No hace falta que veas todas: solo la que te haga dudar.</p><div class="pc-lista">${t.cb.concat(t.cbMas || []).map((x) => { const k = 'cb-' + clavesCB[clave(x.u)]; return `<details class="pc-repaso" data-cb="${esc(k)}"><summary><b>▶ ${esc(x.t.replace(/^\d\.\d /, ''))}</b>${x.d ? ` <span class="small muted">· ${esc(x.d)}</span>` : ''}</summary><div class="pc-video"></div></details>`; }).join('')}</div></section>` : ''}
+${repaso(id)}
 <section class="card">${paso >= 0 ? `<div class="row"><a class="btn" href="#clase/${sig}">${paso < PASOS.length - 1 ? 'Siguiente paso' : 'Empezar el Módulo 1'}: ${esc(nombre(T[sig].t))}</a></div>` : `<p>¿Ya la viste? Márcala en Mi camino, así sabes siempre cuál sigue.</p><div class="row"><a class="btn" href="#camino">Ir a Mi camino</a>${sig ? `<a class="btn ghost" href="#clase/${sig}">Siguiente: ${esc(nombre(T[sig].t))}</a>` : ''}</div>`}</section></div>`;
   }
   // ---------- Practícalo con tu situación real: escribe su caso y la app le arma el mensaje para el coach ----------
@@ -264,15 +297,14 @@ ${(t.cb || []).length ? `<section class="card"><span class="eyebrow">Si necesita
     const d = e.target; if (!d.matches || !d.matches('.pc-repaso')) return;
     const z = d.querySelector('.pc-video'); if (!d.open) { z.innerHTML = ''; return; } // al cerrar, se corta el sonido
     d.parentElement.querySelectorAll('.pc-repaso[open]').forEach((x) => { if (x !== d) x.open = false; });
-    traer().then((v) => { if (d.open) z.innerHTML = marco(v[d.dataset.cb], d.querySelector('b').textContent); });
+    const x = TEMAS[d.dataset.k]; if (!x) return;
+    if (x.yt) z.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${x.yt}?rel=0&cc_load_policy=1" title="${esc(x.t)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="small muted">${esc(x.de)}</p>`;
+    else if (x.v) traer().then((v) => { if (d.open && v[x.v]) z.innerHTML = marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>'; });
   }, true);
   function montarVideo(id) {
     traer().then((v) => {
       const z = document.getElementById('pc-video'); if (!z || ruta()[1] !== id) return;
       const a = academia(T[id].t), k = v[id] || v[id + '-' + formato()];
-      // Un repaso sin video en la app no se muestra: no mandamos a nadie afuera.
-      document.querySelectorAll('.pc-repaso').forEach((d) => { if (!v[d.dataset.cb]) d.remove(); });
-      const rep = document.querySelector('.pc-lista:empty'); if (rep) rep.closest('section').remove();
       z.innerHTML = k ? marco(k, nombre(T[id].t))
         : a ? `<p>Esta clase la ves en la academia.</p><div class="row"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ver la clase</a></div>` : '<p class="muted">No pudimos cargar el video. Actualiza la página y prueba otra vez.</p>';
     });
@@ -280,39 +312,46 @@ ${(t.cb || []).length ? `<section class="card"><span class="eyebrow">Si necesita
 
   // ---------- Rutas: la app dibuja lo suyo y acá se reemplaza solo en estas dos direcciones ----------
   const ruta = () => location.hash.replace(/^#/, '').split('/');
-  const mia = () => { const [a, b] = ruta(); return a === 'programa' || (a === 'clase' && !!T[b]); };
+  const mia = () => { const [a, b] = ruta(); return a === 'programa' || a === 'clarity' || (a === 'clase' && !!T[b]); };
   let hash = '';
   function dibujar() {
     const v = document.querySelector('.view'), [a, b] = ruta(); if (!v || !mia()) return;
     if (a === 'clase' && T[b].onb && !formato()) { v.innerHTML = '<div class="pc-pag"><p class="muted">Cargando tu onboarding…</p></div>'; return; }
-    v.innerHTML = a === 'programa' ? lista() : clase(b);
+    v.innerHTML = a === 'programa' ? lista() : a === 'clarity' ? clarity() : clase(b);
+    if (a === 'clarity' && b) abrirTema();
     if (a === 'clase') montarVideo(b);
   }
   function pintar() {
-    const v = document.querySelector('.view'); if (!v || !mia()) return;
-    if (!v.querySelector('.pc-pag') || hash !== location.hash) {
+    const v = document.querySelector('.view'), [a, b] = ruta(); if (!v || !mia()) return;
+    if (v.querySelector('#pc-q') && hash !== location.hash && a === 'clarity' && b) { hash = location.hash; const g = document.querySelector(`.pc-repaso[data-k="${b}"]`); if (g) { g.closest('.pc-grupo').open = true; abrirTema(); } }
+    else if (!v.querySelector('.pc-pag') || hash !== location.hash) {
       hash = location.hash; dibujar(); window.scrollTo(0, 0);
       // Con su perfil al día: qué ya hizo y su formato. Solo se vuelve a dibujar si algo cambió.
       const antes = JSON.stringify(yo), h = hash;
       perfil().then((p) => {
         if (location.hash !== h) return;
         if (!p && T[ruta()[1]] && T[ruta()[1]].onb) { const z = document.querySelector('.view .pc-pag'); if (z) z.innerHTML = '<p class="muted">No pudimos cargar tu onboarding. Actualiza la página y prueba otra vez.</p>'; return; }
+        if (ruta()[0] === 'clarity') traerPatrones().then((c) => { if (c && location.hash === h && !(document.getElementById('pc-q') || {}).value) dibujar(); });
         if (ruta()[0] === 'clase') traerPropia().then((ok) => { const z = document.getElementById('pc-aplica'); if (ok && z && location.hash === h) z.innerHTML = llevalo(ruta()[1]); });
         if (JSON.stringify(p) !== antes && (ruta()[0] === 'programa' || PASOS.includes(ruta()[1]))) dibujar();
       });
     }
-    const tit = document.getElementById('tbt'); if (tit && tit.textContent !== 'AT WORK') tit.textContent = 'AT WORK';
+    const tit = document.getElementById('tbt'); if (tit && tit.textContent !== (a === 'clarity' ? 'Clarity Bank' : 'AT WORK')) tit.textContent = a === 'clarity' ? 'Clarity Bank' : 'AT WORK';
   }
   const ICONO = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg>';
+  const ICONO2 = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>';
   function menu() {
     document.querySelectorAll('nav.main a[data-v="camino"], nav.tabbar a[data-v="camino"]').forEach((c) => {
       const nav = c.parentElement;
-      if (!nav.querySelector('[data-pc]')) c.insertAdjacentHTML('afterend', `<a href="#programa" data-pc="1">${ICONO}<span>AT WORK</span></a>`);
-      const l = nav.querySelector('[data-pc]');
-      if (mia()) { nav.querySelectorAll('[aria-current]').forEach((x) => { if (x !== l) x.removeAttribute('aria-current'); }); if (!l.hasAttribute('aria-current')) l.setAttribute('aria-current', 'page'); }
-      else if (l.hasAttribute('aria-current')) l.removeAttribute('aria-current');
+      if (!nav.querySelector('[data-pc]')) c.insertAdjacentHTML('afterend', `<a href="#programa" data-pc="1">${ICONO}<span>AT WORK</span></a>${nav.matches('.tabbar') ? '' : `<a href="#clarity" data-pc="2">${ICONO2}<span>Clarity Bank</span></a>`}`);
+      const act = mia() ? nav.querySelector(`[data-pc="${ruta()[0] === 'clarity' ? 2 : 1}"]`) : null;
+      if (mia()) nav.querySelectorAll('[aria-current]').forEach((x) => { if (x !== act) x.removeAttribute('aria-current'); });
+      nav.querySelectorAll('[data-pc]').forEach((l) => { if (l === act) { if (!l.hasAttribute('aria-current')) l.setAttribute('aria-current', 'page'); } else if (l.hasAttribute('aria-current')) l.removeAttribute('aria-current'); });
     });
+    // En el celular, Clarity Bank está en Más, primero
+    const m = ruta()[0] === 'mas' && document.querySelector('.view a.accion'); if (m && !document.querySelector('.view a.accion[href="#clarity"]')) m.insertAdjacentHTML('beforebegin', '<a class="accion" href="#clarity"><b>Clarity Bank</b><span>Gramática en corto, para cuando dudas de algo.</span></a>');
   }
+
   // «Tus clases anteriores» → «Mis 1:1» (Flor, 30/12). En Lab también: su 1:1 es una vez por mes; los labs están en Mi lab.
   function misUnoAUno() {
     document.querySelectorAll('a[href="#clases"]').forEach((a) => a.querySelectorAll('span,b').forEach((x) => { if (x.textContent === 'Tus clases anteriores') x.textContent = 'Mis 1:1'; else if (x.textContent === 'El resumen y el material de cada clase.') x.textContent = 'El resumen, el material y las tareas de cada 1:1 con Flor.'; }));
@@ -365,6 +404,7 @@ ${(t.cb || []).length ? `<section class="card"><span class="eyebrow">Si necesita
   document.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     const a = e.target.closest && e.target.closest('a[href*="academy.breakingbarriers.site"]'); if (!a || a.dataset.afuera) return;
+    const cbk = temaDeLink(a.getAttribute('href')); if (cbk) { e.preventDefault(); e.stopPropagation(); location.hash = '#clarity/' + cbk; return; }
     const id = POR_LINK[clave(a.getAttribute('href'))]; if (!id || !T[id]) return;
     e.preventDefault(); e.stopPropagation(); location.hash = '#clase/' + id;
   }, true);
