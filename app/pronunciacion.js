@@ -2,7 +2,9 @@
 // Escuchar con audio nativo (Oxford, solo americano), entrenar el oído con pares,
 // decirlo y ver si se entiende (dictado del navegador) y grabarse. Sin servidor: todo en el navegador.
 (function () {
-  const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w}--_${v}_1.mp3`;
+  // En estas, la primera grabación de Oxford es la sigla deletreada (R.I.P., W.H.O.): la palabra es la segunda (Flor, 30/12).
+  const SIGLA = ['rip', 'who', 'pet', 'sin', 'cap'];
+  const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w}--_${v}_${SIGLA.includes(w) ? 2 : 1}.mp3`;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

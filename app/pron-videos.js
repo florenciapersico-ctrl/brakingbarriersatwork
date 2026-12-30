@@ -53,7 +53,7 @@
     v: '1rBe1f4ftd8M7lLlLPc7ZZzfT2TR9h89g', ae: '1PjGvrgOYsh8C36YiX73AravCIPILvrxz', oo: '1EpwrWdOiUOue4zjlRZMnzQIVJTQwyaCh',
     er: '17MTKERDDlCd8pfNDU5J_aXD_00kOKw9H', schwa: '1HmB4xsLcw-qarw8z3jI2hYadO0QDAKbC', u: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL', uu: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL'
   };
-  // Sin videos de profes o academias que compitan con Flor (30/12).
+  // El canal de cada video que no es Sounds American.
   const RE = 'Rachel\'s English', CANAL = { '2mS7w_np2Nw': RE, '08qBN29mIBs': RE, OtT3GIO0Tqg: RE, '3MHvhZI6S_Q': RE };
   const GUIA = {
     acento: 'Dos clips cortos. Fíjate en el contraste: una sílaba larga y las otras, cortas y rápidas.',

@@ -5,7 +5,8 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w.toLowerCase()}--_${v}_1.mp3`;
+  const SIGLA = ['rip', 'who', 'pet', 'sin', 'cap']; // la primera grabación es la sigla deletreada: va la segunda
+  const AUD = (w, v) => `https://ssl.gstatic.com/dictionary/static/sounds/oxford/${w.toLowerCase()}--_${v}_${SIGLA.includes(w.toLowerCase()) ? 2 : 1}.mp3`;
   const yg = (t) => `https://youglish.com/pronounce/${encodeURIComponent(t.replace(/[.?!,]/g, ''))}/english`;
   let rep = null;
   // Si el audio de un acento no está, prueba con el otro (US ↔ UK).
