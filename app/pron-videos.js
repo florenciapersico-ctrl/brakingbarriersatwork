@@ -41,7 +41,7 @@
     frase: [['Las palabras débiles', 'to, of, can', '2mS7w_np2Nw']]
   };
   // Las terminaciones, el acento y las letras mudas no llevan posición de boca. Canal de cada video que no es Sounds American.
-  const CANAL = { gftHWQ6CLu8: 'Rachel\'s English', OtT3GIO0Tqg: 'Rachel\'s English', '3MHvhZI6S_Q': 'Rachel\'s English', '08qBN29mIBs': 'Rachel\'s English', '2mS7w_np2Nw': 'Rachel\'s English' };
+  const CANAL = { gftHWQ6CLu8: 'Rachel\'s English', OtT3GIO0Tqg: 'Rachel\'s English', '3MHvhZI6S_Q': 'Rachel\'s English', '08qBN29mIBs': 'Rachel\'s English', '2mS7w_np2Nw': 'Rachel\'s English', piVzK2SXgqM: 'American English' };
   const canal = (id) => `Video del canal ${CANAL[id] || 'Sounds American'}.`;
   const PALABRA = ['es', 'ed', 'mudas', 'acento', 'frase', 'vibra'];
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
@@ -53,6 +53,7 @@
     bv: `<p>En español suenan igual. En inglés, no. Para la /v/ apoyas los dientes de arriba sobre el labio de abajo y dejas que vibre: vvvvery. Un truco: en la /v/, frente al espejo, se tienen que ver los dientes.</p>`,
     sh: `<p>En share el aire sigue, como cuando pides silencio. En chair se corta. Fíjate cuál es la tuya: ¿dices chare en vez de share?</p>`,
     j: `<p>La j de job no tiene nada que ver con nuestra jota. La y de yes es suave, casi una i. Fíjate cuál es la tuya: ¿dices yob en vez de job?</p>`,
+    acento: `<p><span class="k">Palabras que engañan:</span> las usamos todo el tiempo y no suenan como se leen. <i>Focus</i>: FOH-kəs. <i>Says</i>: sez. <i>Said</i>: sed. <i>Busy</i>: BIZ-ee. <i>Business</i>: BIZ-nis, dos sílabas. <i>Colleague</i>: KOL-eeg, con la fuerza al principio.</p>`,
     mudas: `<p>No confíes en la letra. Escucha la palabra antes de leerla.</p><ul class="dates">
 <li><b>B</b><span>doubt, debt, subtle, climb. En number y member sí suena.</span></li>
 <li><b>C y D</b><span>scenario, science, muscle. Wednesday y handsome. Wednesday tiene dos sílabas.</span></li>
