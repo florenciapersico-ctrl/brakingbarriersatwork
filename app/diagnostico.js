@@ -1,6 +1,6 @@
 // AT WORK · Entrena y descubre qué reforzar.
 // Un entrenamiento de opción múltiple con lo que enseña el programa. Cada vez salen preguntas distintas del banco
-// (2 por tema, al azar, con las opciones mezcladas). Al final: qué temas reforzar, su clase y más ejercicios.
+// (15 por ronda: no repite hasta agotar el tema, vuelve sobre lo que le costó y sube o baja la dificultad; Flor, 30/12). Al final: qué temas reforzar, su clase y más ejercicios.
 // Todo queda en el navegador de la alumna.
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -10,7 +10,9 @@
   const hist = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
   const guardar = (o) => { try { localStorage.setItem(LS, JSON.stringify(Object.assign(hist(), o))); } catch (e) {} };
   const mezclar = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-  const POR_RONDA = 2;
+  const TOTAL = 15;
+  // Temas más exigentes: aparecen más cuando le va bien, menos cuando recién arranca.
+  const EXIGENTES = ['condicionales', 'pasiva', 'reported', 'relativas', 'modales', 'conectores', 'wordfam'];
 
   // tema: [nombre, clase del programa, preguntas: [frase, opciones (la primera es la correcta), por qué]]
   let T = {
@@ -224,9 +226,28 @@
     T = PROPIO ? PROPIO.entrena : BASE.T; IDS = PROPIO ? Object.keys(T) : BASE.IDS;
   }
 
+  // Qué preguntas ya vio (número de ronda en que salió cada una), para no repetirlas.
+  const clave = (id, i) => (PROPIO ? 'p|' : '') + id + ':' + i;
   function armarRonda() {
-    const r = [];
-    IDS.forEach((id) => mezclar(T[id][2].map((q, i) => i)).slice(0, POR_RONDA).forEach((i) => r.push({ id, i })));
+    const h = hist(), ult = h.ultimo, vistas = Object.assign({}, h.vistas);
+    if (ult && !h.vistas) (ult.respuestas || []).forEach((x) => { vistas[clave(x.id, x.i)] = 1; });
+    const r = [], porTema = {};
+    // La siguiente de un tema: primero las que nunca vio; si ya vio todas, la que hace más que no ve.
+    const siguiente = (id) => mezclar(T[id][2].map((q, i) => i)).filter((i) => !r.some((x) => x.id === id && x.i === i))
+      .sort((p, q) => (vistas[clave(id, p)] || 0) - (vistas[clave(id, q)] || 0))[0];
+    const sumar = (id) => { const i = siguiente(id); if (i === undefined) return false; r.push({ id, i }); porTema[id] = (porTema[id] || 0) + 1; return true; };
+    // 1 · Hasta 5 de lo que le costó la última vez, con otras preguntas.
+    mezclar(((ult && ult.reforzar) || []).filter((id) => T[id])).slice(0, 5).forEach(sumar);
+    // 2 · El resto, según cómo le fue: 7 de cada 10 del nivel que le toca y las demás del otro.
+    const nota = ult && ult.total ? ult.bien / ult.total : 0;
+    const alto = nota >= 0.8, medio = nota >= 0.55 && !alto;
+    const resto = TOTAL - r.length, nExig = Math.round(resto * (alto ? 0.7 : medio ? 0.5 : 0.3));
+    const ultimaVez = (id) => Math.max(0, ...T[id][2].map((q, i) => vistas[clave(id, i)] || 0));
+    const cola = (exig) => mezclar(IDS.filter((id) => EXIGENTES.includes(id) === exig)).sort((p, q) => (porTema[p] || 0) - (porTema[q] || 0) || ultimaVez(p) - ultimaVez(q));
+    cola(true).slice(0, nExig).forEach(sumar);
+    cola(false).slice(0, TOTAL - r.length).forEach(sumar);
+    // 3 · Si faltan (bancos con pocos temas), completa con el tema que menos salió.
+    while (r.length < TOTAL) { if (!mezclar(IDS).sort((p, q) => (porTema[p] || 0) - (porTema[q] || 0)).some(sumar)) break; }
     return mezclar(r);
   }
 
@@ -234,8 +255,8 @@
     const h = hist(), ult = h.ultimo;
     const reforzar = ult ? ult.reforzar || [] : [];
     return `<div class="head"><div><span class="eyebrow">Tu práctica</span><h1>Entrena y descubre qué reforzar</h1></div></div>
-<p class="muted intro">${PROPIO ? esc(PROPIO.intro) + ' No es un examen ni una nota: es para que descubras qué te falta reforzar.' : 'Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez que lo haces salen preguntas distintas.'}</p>
-<section class="card feature"><span class="eyebrow">${IDS.length * POR_RONDA} preguntas · unos 12 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Después de cada respuesta ves la correcta y por qué, y al final, qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
+<p class="muted intro">${PROPIO ? esc(PROPIO.intro) + ' No es un examen ni una nota: es para que descubras qué te falta reforzar.' : 'Un entrenamiento con todo lo que vemos en el programa, con frases del trabajo. No es un examen ni una nota: es para que descubras qué te falta reforzar. Cada vez salen preguntas distintas: vuelve sobre lo que te costó y se ajusta a cómo te va.'}</p>
+<section class="card feature"><span class="eyebrow">${TOTAL} preguntas · unos 6 minutos · cambian cada vez</span><h2>${ult ? 'Entrena otra vez' : 'Empieza tu entrenamiento'}</h2><p class="muted">Responde sin buscar nada: lo que te sale en el momento es lo que te sale en una reunión. Después de cada respuesta ves la correcta y por qué, y al final, qué temas reforzar y cómo.</p><div class="row"><a class="btn" href="#entrena/ronda">Empezar</a></div></section>
 ${ult ? `<section class="card"><span class="eyebrow">Tu último entrenamiento · ${esc(new Date(ult.fecha).toLocaleDateString('es'))}</span><h3>${ult.bien} de ${ult.total}</h3>
 ${reforzar.length ? `<p>Para reforzar:</p>${listaReforzar(reforzar)}` : '<p>¡Te fue muy bien en todos los temas!</p>'}</section>` : ''}
 ${(h.historial || []).length > 1 ? `<section class="card"><span class="eyebrow">Tu progreso</span><ul class="dates">${h.historial.slice(-6).reverse().map((x) => `<li><b>${esc(new Date(x.fecha).toLocaleDateString('es'))}</b><span>${x.bien} de ${x.total}</span></li>`).join('')}</ul></section>` : ''}`;
@@ -285,10 +306,13 @@ ${e.si ? '' : `<p class="small muted">${esc(porque)} · Clase: <i>${esc(T[e.id][
       const bien = res.filter((x) => x.si).length, h = hist();
       const respuestas = res.map((x) => ({ id: x.id, i: x.i, si: x.si }));
       const ult = { fecha: new Date().toISOString(), bien, total: res.length, reforzar, respuestas };
-      guardar({ ultimo: ult, historial: (h.historial || []).concat([{ fecha: ult.fecha, bien, total: res.length }]).slice(-20) });
+      const vistas = Object.assign({}, h.vistas), n = (h.rondas || 1) + 1;
+      if (!h.vistas && h.ultimo) (h.ultimo.respuestas || []).forEach((x) => { vistas[clave(x.id, x.i)] = 1; });
+      res.forEach((x) => { vistas[clave(x.id, x.i)] = n; });
+      guardar({ vistas, rondas: n, ultimo: ult, historial: (h.historial || []).concat([{ fecha: ult.fecha, bien, total: res.length }]).slice(-20) });
       zona.innerHTML = `<h2>${bien} de ${res.length}</h2>
-<div class="tbl"><table><thead><tr><th>Tema</th><th>Resultado</th></tr></thead><tbody>${IDS.map((id) => `<tr><td>${esc(T[id][0])}</td><td><span class="pill ${por[id][0] === por[id][1] ? 'ok' : por[id][0] ? 'warn' : 'bad'}">${por[id][0]} de ${por[id][1]}</span></td></tr>`).join('')}</tbody></table></div>
-${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todos los temas. Vuelve a entrenar en unas semanas: las preguntas cambian.</p>'}<div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
+<div class="tbl"><table><thead><tr><th>Tema</th><th>Resultado</th></tr></thead><tbody>${IDS.filter((id) => por[id]).map((id) => `<tr><td>${esc(T[id][0])}</td><td><span class="pill ${por[id][0] === por[id][1] ? 'ok' : por[id][0] ? 'warn' : 'bad'}">${por[id][0]} de ${por[id][1]}</span></td></tr>`).join('')}</tbody></table></div>
+${reforzar.length ? `<h3>Lo que te conviene reforzar</h3>${listaReforzar(reforzar.slice(0, 4))}<p class="small muted">Cuéntale a Flor en tu weekly qué temas te salieron para reforzar.</p>` : '<p>¡Excelente! Respondiste bien todo. La próxima ronda trae preguntas distintas y un poco más exigentes.</p>'}<div class="row"><a class="btn ghost" href="#entrena">Volver</a></div>`;
       window.scrollTo(0, 0);
     });
   }
