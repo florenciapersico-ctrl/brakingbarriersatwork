@@ -38,7 +38,7 @@
   };
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
   const MAS = {
-    o: `<p>Se escribe con o, pero suena casi como una a. Está en palabras que dices todos los días: job, project, problem, office. Abre bien la boca, deja caer la mandíbula y no redondees los labios. Si los redondeas, suena a otra vocal.</p>`,
+    o: `<p>Está en palabras que dices todos los días: job, project, problem. Si redondeas los labios, como en la o del español, suena a otra vocal.</p>`,
     dip: `<p>En español también los tienes: en aire, en hoy, en auto. La primera vocal es fuerte y la segunda es suave. El que más nos cuesta es el de go, know y phone, porque lo decimos como una o cortita. Empieza con una o y termina con un poquito de trompita.</p><p>Y uno que cambia todo el mensaje: <i>I want to join</i> es quiero sumarme; <i>I won't join</i> es no me voy a sumar.</p>`,
     sz: `<p>Apoya los dedos en tu garganta y di ssss. Ahora zzzz. ¿Sentiste cómo vibra? La boca hace lo mismo; solo cambia si vibra o no. Y cambia la palabra: price es precio, prize es premio. En español casi no usamos la /z/, por eso se nos apaga al final de is, was o because.</p>`,
     th: `<p>En think y thanks no vibra. En this y the, sí. Si la lengua corta el aire, three se convierte en tree. Si se queda adentro, <i>I think</i> se convierte en <i>I sink</i>: me hundo. Hazlo lento y frente a un espejo. Al principio vas a exagerar, y está bien.</p>`,
