@@ -36,7 +36,9 @@
     w: [['/w/', 'way', 'nMB5mX_PGHQ', 153, 218], ['Compárala con la V', '', 'nMB5mX_PGHQ', 223, 257]],
     vibra: [['/s/', 'no vibra', '6hWPXaPXrnQ', 169, 209], ['/z/', 'vibra', 'ky7Jh9Bbjts', 220, 266]],
     es: [['-S y -ES', 'cats, dogs, horses', 'hde9Sg75Nn4', 95, 155]],
-    acento: [['¿Sustantivo o verbo?', 'project, present', 'piVzK2SXgqM', 0, 83]]
+    acento: [['¿Sustantivo o verbo?', 'project, present', 'piVzK2SXgqM', 0, 83]],
+    // Lo pidió Flor (30/12): es la explicación que más le gustó, aunque el canal venda cursos.
+    frase: [['Cuáles van fuertes y cuáles no', '', '2mS7w_np2Nw', 53, 104], ['Escucha el contraste', 'I can go tomorrow', '2mS7w_np2Nw', 199, 235]]
   };
   // Las reglas las explica Flor, con sus clases ya grabadas (30/12): [título, subtítulo, id del video en su Drive].
   const FLOR = {
@@ -51,8 +53,8 @@
     er: '17MTKERDDlCd8pfNDU5J_aXD_00kOKw9H', schwa: '1HmB4xsLcw-qarw8z3jI2hYadO0QDAKbC', u: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL', uu: '1R58Ka2WqXiaROECnYZUhZB_MNb5iwZrL'
   };
   // Sin videos de profes o academias que compitan con Flor (30/12).
-  const CANAL = { piVzK2SXgqM: 'American English' };
-  const PALABRA = ['es', 'acento'];
+  const CANAL = { piVzK2SXgqM: 'American English', '2mS7w_np2Nw': 'Rachel\'s English' };
+  const PALABRA = ['es', 'acento', 'frase'];
   const oir = (w) => `<u class="oir-w" role="button" tabindex="0" data-w="${w.toLowerCase()}" data-v="us">${w}</u>`;
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
   const MAS = {
@@ -85,7 +87,7 @@
       return `<section class="card pron-video"><span class="eyebrow">Te lo explica Flor</span>${f.length > 1 ? `<h3>Elige el final que quieres ver</h3><div class="row pv-ops" role="group" aria-label="Elige el video">${f.map((v, k) => `<button type="button" class="btn sm${k ? ' ghost' : ''} pv-op" aria-pressed="${!k}" data-id="${id}" data-k="${k}">${esc(v[0])}</button>`).join('')}</div>` : `<h3>${esc(f[0][0])}</h3>`}<div class="vid">${marco(drv(f[0]), f[0][0])}</div></section>`;
     }
     if (!vs) return '';
-    return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>${PALABRA.includes(id) ? 'Mira y repite' : 'Mira la boca y repite'}</h3><p class="muted small">${vs.length > 1 ? 'Clips cortos, uno por sonido. Míralos seguidos y nota qué cambia.' : 'Un clip corto. Mira, repite en voz alta y pasa a la práctica.'}</p>
+    return `<section class="card pron-video"><span class="eyebrow">Míralo</span><h3>${PALABRA.includes(id) ? 'Mira y repite' : 'Mira la boca y repite'}</h3><p class="muted small">${id === 'frase' ? 'Dos clips cortos. Fíjate en las palabras pequeñas: the, a, can. Casi no se oyen, y por eso las otras se destacan.' : vs.length > 1 ? 'Clips cortos, uno por sonido. Míralos seguidos y nota qué cambia.' : 'Un clip corto. Mira, repite en voz alta y pasa a la práctica.'}</p>
 <div class="pv-grid">${vs.map((v) => `<div class="pv-clip"><p><b>${esc(titulo(v))}</b></p><div class="vid">${marco(ytb(v), titulo(v))}</div><button type="button" class="linkbtn small pv-otra">↻ Verlo otra vez</button></div>`).join('')}</div><p class="small muted pv-canal">Fragmento del canal ${CANAL[vs[0][2]] || 'Sounds American'}, en YouTube.</p></section>${VOCAL[id] ? `
 <section class="card pron-video"><span class="eyebrow">Te lo explica Flor</span><h3>La explicación completa, en español</h3><p class="muted small">Para cuando quieras entenderlo más a fondo. Si en el video aparece también la versión británica, quédate con la americana: es la que practicas aquí.</p><div class="vid">${marco(drv([0, 0, VOCAL[id]]), 'Flor explica este sonido')}</div></section>` : ''}`;
   }
