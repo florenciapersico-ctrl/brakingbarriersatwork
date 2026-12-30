@@ -168,22 +168,28 @@
       ] }
     ] },
     { n: 4, titulo: 'Understand & Be Understood', logro: 'Entiendes más en reuniones y te entienden a la primera.', semanas: [
-      // Módulo 4 = criterio, no biblioteca (Flor, 30/12): 4 clases grabadas por ella. Los sonidos quedan en Pronunciación para consultar:
-      // cada alumna practica solo los 3 que le marca el test de oído o los que Flor le asigna.
-      { s: [13], titulo: 'Entender cómo suena el inglés de verdad', tareas: [
-        T('13.1', 'M4 · Clase 1 · How English Really Sounds', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }),
-        T('m4c2p', 'Haz el test de oído y practica solo los 3 sonidos que te marca', 'practica', 'Pronunciación', { ir: '#pronuncia/test' })
+      // Módulo 4 (Flor, 30/12): 5 clases explicadas por ella y, después de cada una, su práctica en la pestaña Pronunciación.
+      // Nadie tiene que hacer todos los sonidos: el test con 10 palabras de su industria le marca 3.
+      { s: [13], titulo: 'Los sonidos', tareas: [
+        T('m4c1', 'M4 · Clase 1 · Los sonidos que cambian el mensaje', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
+        T('m4ipa', 'Entender los sonidos y el IPA', 'practica', 'Pronunciación', { ir: '#pronuncia/ipa' }),
+        T('m4c2p', 'Haz el test con 10 palabras de tu industria: te marca tus 3 sonidos', 'practica', 'Pronunciación', { ir: '#pronuncia/test' }),
+        T('m4son', 'Practica tus 3 sonidos, vocales o consonantes: explicación, video y ejercicios', 'practica', 'Pronunciación', { ir: '#pronuncia' })
       ] },
-      { s: [14], titulo: 'Entender en tus reuniones', tareas: [
-        T('13.2', 'M4 · Clase 2 · Train Your Ear in Meetings', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }),
+      { s: [14], titulo: 'Las palabras y la frase', tareas: [
+        T('13.1', 'M4 · Clase 2 · How English Really Sounds', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }),
+        T('m4pal', 'Las palabras: letras mudas, finales y acento', 'practica', 'Pronunciación', { ir: '#pronuncia/palabra' }),
+        T('m4fra', 'La frase: qué palabras llevan la fuerza', 'practica', 'Pronunciación', { ir: '#pronuncia/frase' })
+      ] },
+      { s: [15], titulo: 'Entender a los demás', tareas: [
+        T('13.2', 'M4 · Clase 3 · Train Your Ear in Meetings', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }),
+        T('14.3', 'M4 · Clase 4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', { ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }),
         T('16.3', 'Escuchar una reunión real y anotar lo que no entendiste', 'practica', 'Tu trabajo')
       ] },
-      { s: [15], titulo: 'Entender a tu persona', tareas: [
-        T('14.3', 'M4 · Clase 3 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', { ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }),
-        T('16.4', 'Shadowing con frases de tu trabajo y la prueba del dictado', 'practica', 'Coaches', { coaches: true })
-      ] },
       { s: [16], titulo: 'Que te entiendan a la primera', tareas: [
-        T('14.2', 'M4 · Clase 4 · Entonación y velocidad', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
+        T('14.2', 'M4 · Clase 5 · Entonación y velocidad', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
+        T('16.4', 'Shadowing con frases de tu trabajo y la prueba del dictado', 'practica', 'Coaches', { coaches: true }),
+        T('m4re', 'Repite el test con tus 10 palabras y mira cuánto cambió', 'practica', 'Pronunciación', { ir: '#pronuncia/test' }),
         T('cierre4', 'Cierre del Módulo 4: tus wins y lo que aprendiste', 'cierre', 'Comunidad', { comunidad: true, nota: 'Ya terminaste las clases del Módulo 4. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.' })
       ] }
     ] },
