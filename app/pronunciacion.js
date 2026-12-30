@@ -207,6 +207,18 @@ ${TRAMPA[s.id] && SR ? `<section class="card" id="trampa"><span class="eyebrow">
 <section class="card"><span class="eyebrow">Ponlo en práctica</span><p>Haz primero el test de oído: te dice qué 3 sonidos practicar. Después entra a cada uno y, antes de tocar ▶, lee el símbolo y prueba cómo sonaría la palabra. Recién ahí escúchala. ¿Sonaba distinto a como la decías? Esa es la que vas a practicar.</p><div class="row"><a class="btn" href="#pronuncia/test">Hacer el test de oído</a></div></section>`;
   }
 
+  // Clases 2, 3 y 4: a donde lleva Mi camino (Flor, 30/12).
+  const CLASES = {
+    vocales: ['Clase 2', 'Las vocales', 'Vocales', 'Empieza por los sonidos que te marcó el test de oído. En cada uno: lee cómo se hace, mira el video, entrena el oído y grábate. Cuando te salga en la frase trampa, pasa al siguiente.'],
+    consonantes: ['Clase 3', 'Las consonantes', 'Consonantes', 'Si no sabes por dónde empezar, ve primero a la TH, a B y V, y a SH y CH. No hace falta hacerlas todas de una vez.'],
+    palabra: ['Clase 4', 'La palabra', null, 'Los finales, las letras que no suenan y dónde va la fuerza. Empieza por la -ED y la -S: las usas en todos tus updates.']
+  };
+  function clase(id) {
+    const [n, tit, gr, txt] = CLASES[id], g = guardado(), mis = g.mios || [];
+    return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">${n} · Módulo 4</span><h1>${tit}</h1></div></div><p class="muted intro">${txt}</p>
+${gr ? `<section class="card"><div class="sonidos">${SON.filter((s) => s.grupo === gr).map((s) => `<a class="sonido${mis.includes(s.id) ? ' mio' : ''}" href="#pronuncia/${s.id}"><span class="ipa">${esc(s.ipa)}</span><b>${esc(s.nombre)}</b><span class="small muted">${esc(s.ej)}</span></a>`).join('')}</div></section>` : window.ATW_PRAC ? window.ATW_PRAC.cards('La palabra') : ''}`;
+  }
+
   function test() {
     return `<div class="head"><div><p><a class="linkbtn small" href="#pronuncia">← Practica tu pronunciación</a></p><span class="eyebrow">Test de oído · ${TEST.length} sonidos</span><h1>¿Qué sonidos te cuestan?</h1></div></div>
 <section class="card" id="t-zona"><p class="muted">Usa auriculares si puedes. Toca «Escuchar» (las veces que quieras) y elige la palabra que oíste. No hay apuro.</p><div class="row"><button type="button" class="btn" id="t-empezar">Empezar</button></div></section>`;
@@ -399,7 +411,7 @@ ${SR ? '<div class="row"><button type="button" class="btn ghost sm" id="r-mic">�
   }
 
   window.ATW_PRON = {
-    html(id) { if (id === 'test') return test(); if (id === 'ipa') return ipa(); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
+    html(id) { if (id === 'test') return test(); if (id === 'ipa') return ipa(); if (CLASES[id]) return clase(id); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) return window.ATW_PRAC.html(id); return POR_ID[id] ? sonido(POR_ID[id]) : inicio(); },
     mount(id) { if (id === 'test') { montar(); return montarTest(); } montar(POR_ID[id]); if (window.ATW_PRAC && window.ATW_PRAC.tiene(id)) window.ATW_PRAC.mount(id); },
     palabras: () => [...new Set(SON.flatMap((s) => [s.ej].concat(s.pares.flat(), s.palabras)).concat(TEST.flatMap((t) => [t[1], t[2]])))]
   };

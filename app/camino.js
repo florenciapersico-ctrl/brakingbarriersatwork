@@ -168,28 +168,26 @@
       ] }
     ] },
     { n: 4, titulo: 'Understand & Be Understood', logro: 'Entiendes más en reuniones y te entienden a la primera.', semanas: [
+      // Módulo 4 en la app (Flor, 30/12): las clases 1 a 4 se ven y se practican en la pestaña Pronunciación; las 5 a 8 las graba Flor.
       { s: [13], titulo: 'Los sonidos: las vocales', tareas: [
-        T('m4c1', 'M4 · Clase 1 · Bienvenida y el alfabeto fonético', 'clase', 'Módulo 4', { link: M4('75f22103-eac4-4967-b4ca-141d000cdf1d', '54a6cda1-3653-4cfb-93c6-3b6d166c77ce') }),
-        T('m4c2', 'M4 · Clase 2 · Las vocales', 'clase', 'Módulo 4', { link: M4('51c56e66-f03a-4704-bd9b-9f91be61c8c4', 'd48d872f-9a9c-4538-a675-6e403860b91e') }),
-        T('m4c2p', 'Practica las vocales en la app: test de oído, pares y la frase trampa', 'practica', 'Pronunciación', { ir: '#pronuncia' })
+        T('m4c1', 'M4 · Clase 1 · Entender los sonidos y el IPA', 'clase', 'Módulo 4', { ir: '#pronuncia/ipa' }),
+        T('m4c2p', 'Haz el test de oído: te dice qué 3 sonidos practicar primero', 'practica', 'Pronunciación', { ir: '#pronuncia/test' }),
+        T('m4c2', 'M4 · Clase 2 · Las vocales', 'clase', 'Módulo 4', { ir: '#pronuncia/vocales' })
       ] },
       { s: [14], titulo: 'Los sonidos: las consonantes', tareas: [
-        T('m4c3', 'M4 · Clase 3 · Las consonantes', 'clase', 'Módulo 4', { link: M4('aa21118c-0d65-4676-afce-0ae079b57894', '649532aa-88a3-4c82-9c81-1966a9bc6857') }),
-        T('m4c3p', 'Practica las consonantes en la app: ¿vibra o no vibra? y los sonidos uno por uno', 'practica', 'Pronunciación', { ir: '#pronuncia/vibra' })
+        T('m4c3p', 'Practica: ¿vibra o no vibra?', 'practica', 'Pronunciación', { ir: '#pronuncia/vibra' }),
+        T('m4c3', 'M4 · Clase 3 · Las consonantes', 'clase', 'Módulo 4', { ir: '#pronuncia/consonantes' })
       ] },
       { s: [15], titulo: 'La palabra', tareas: [
-        T('m4c4', 'M4 · Clase 4 · La palabra: la -ED y la -S', 'clase', 'Módulo 4', { link: M4('88d39d66-7908-4968-b944-1a72f01aede6', 'de9c60a9-cfd4-49d9-bf55-836fb8dbb68a') }),
-        T('m4c4p', 'Practica la -ED en la app (y la -S)', 'practica', 'Pronunciación', { ir: '#pronuncia/ed' }),
-        T('m4c5', 'M4 · Clase 5 · Los sufijos', 'clase', 'Módulo 4', { link: M4('9487b1b1-e41b-477f-a1d0-c0ec705ee056', 'dee5e3f7-4d6f-4679-8fc5-e30e501a84de') }),
-        T('m4c5p', 'Practica los sufijos en la app', 'practica', 'Pronunciación', { ir: '#pronuncia/sufijos' })
+        T('m4c4', 'M4 · Clase 4 · La palabra: la -ED, la -S, los sufijos, las letras mudas y el acento', 'clase', 'Módulo 4', { ir: '#pronuncia/palabra' }),
+        T('m4c4p', 'Practica la -ED y la -S con los verbos de tu último update', 'practica', 'Pronunciación', { ir: '#pronuncia/ed' })
       ] },
       { s: [16], titulo: 'Llevarlo a tus reuniones', tareas: [
-        T('m4c6', 'M4 · Clase 6 · Letras mudas y sílaba fuerte', 'clase', 'Módulo 4', { pronto: true }),
-        T('13.1', 'M4 · How English Really Sounds', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }),
-        T('13.2', 'M4 · Train Your Ear in Meetings', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }),
-        T('14.1', 'M4 · Pronunciation for Intelligibility · Parte 1', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
-        T('14.2', 'M4 · Pronunciation for Intelligibility · Parte 2', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
-        T('14.3', 'M4 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', { ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }),
+        T('13.1', 'M4 · Clase 5 · How English Really Sounds', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1B7A505LQ1lfcAzRtQDCOMb3qwQHoOfU0HNCfDMO1XaU/copy', pronto: true }),
+        T('13.1p', 'Practica: qué palabras llevan la fuerza en la frase', 'practica', 'Pronunciación', { ir: '#pronuncia/frase' }),
+        T('13.2', 'M4 · Clase 6 · Train Your Ear in Meetings', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1UhGzY92DltHI687NShb2y1EJHl5sBxLp_hKPSrV4o94/copy', pronto: true }),
+        T('14.3', 'M4 · Clase 7 · Your Key Speaker: entrena tu oído con la persona que más te cuesta', 'clase playbook', 'Módulo 4', { ws: 'https://docs.google.com/document/d/10kMrZyWnF_A1QKkUwxMAYVjRaojCzomlZ3rWFgBLAtw/copy', sube: 'playbook', pronto: true }),
+        T('14.2', 'M4 · Clase 8 · Entonación y velocidad', 'clase', 'Módulo 4', { ws: 'https://docs.google.com/document/d/1Q2vPfoPKRtG4NBlZ5HYdfYRVD1cHwnBG50bJj0GiBRw/copy', pronto: true }),
         T('16.3', 'Escuchar una reunión real y anotar lo que no entendiste', 'practica', 'Tu trabajo'),
         T('16.4', 'Shadowing con frases de tu trabajo y la prueba del dictado', 'practica', 'Coaches', { coaches: true }),
         T('cierre4', 'Cierre del Módulo 4: tus wins y lo que aprendiste', 'cierre', 'Comunidad', { comunidad: true, nota: 'Ya terminaste las clases del Módulo 4. Tómate 10 minutos y responde: ¿qué aprendiste?, ¿qué puedes hacer ahora que antes no podías?, ¿qué sientes que todavía necesita más práctica? Reconoce tus wins y compártelos en la comunidad y en tu Weekly Report.' })

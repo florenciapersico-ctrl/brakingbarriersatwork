@@ -35,13 +35,13 @@
     w: [['/w/', 'way', 'nMB5mX_PGHQ']],
     vibra: [['/s/', 'no vibra', '6hWPXaPXrnQ'], ['/z/', 'vibra', 'ky7Jh9Bbjts']],
     es: [['-s', 'reports, plans', 'hde9Sg75Nn4']],
-    ed: [['-ed', 'worked, called, needed', 'gftHWQ6CLu8']],
-    mudas: [['Parte 1', 'B, C, D…', 'OtT3GIO0Tqg'], ['Parte 2', 'L, W…', '3MHvhZI6S_Q']],
-    acento: [['¿Sustantivo o verbo?', 'project, present', 'piVzK2SXgqM'], ['Tres sílabas', 'dónde va la fuerza', '08qBN29mIBs']],
-    frase: [['Las palabras débiles', 'to, of, can', '2mS7w_np2Nw']]
+    ed: [['-ed', 'worked, called, needed', 'LmVFfeA7F-w']],
+    acento: [['La sílaba fuerte', 'dónde va', 'fa4LhuVM_3U'], ['¿Sustantivo o verbo?', 'project, present', 'piVzK2SXgqM']],
+    frase: [['Las palabras fuertes', 'dónde está el mensaje', 'z0w-fqPE1_I']]
   };
   // Las terminaciones, el acento y las letras mudas no llevan posición de boca. Canal de cada video que no es Sounds American.
-  const CANAL = { gftHWQ6CLu8: 'Rachel\'s English', OtT3GIO0Tqg: 'Rachel\'s English', '3MHvhZI6S_Q': 'Rachel\'s English', '08qBN29mIBs': 'Rachel\'s English', '2mS7w_np2Nw': 'Rachel\'s English', piVzK2SXgqM: 'American English' };
+  // Sin videos de profes o academias que compitan con Flor (30/12): Sounds American, VOA y American English (Departamento de Estado).
+  const CANAL = { 'LmVFfeA7F-w': 'VOA Learning English', fa4LhuVM_3U: 'VOA Learning English', 'z0w-fqPE1_I': 'VOA Learning English', piVzK2SXgqM: 'American English' };
   const canal = (id) => `Video del canal ${CANAL[id] || 'Sounds American'}.`;
   const PALABRA = ['es', 'ed', 'mudas', 'acento', 'frase', 'vibra'];
   // La explicación de Flor, más completa, para los sonidos que no tienen clase grabada.
