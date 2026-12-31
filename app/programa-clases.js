@@ -82,7 +82,7 @@
   const TEMAS = {}, CB_DE = {};
   (P.clarity || []).forEach(([, , l]) => l.forEach((x) => { TEMAS[x.k] = x; CB_DE[x.k] = x.k; (x.cb || []).forEach((c) => (CB_DE[c] = x.k)); }));
   const temaDeLink = (u) => CB_DE[(P.clarityClaves || {})[clave(u)]];
-  const tema = (x) => `<details class="pc-repaso" data-k="${x.k}"><summary><b>${esc(x.t)}</b></summary><p>${esc(x.r)}</p><ul class="pc-ej">${x.e.map(([m, b]) => `<li><span class="pc-mal">✗ ${esc(m)}</span><span class="pc-bien">✓ ${esc(b)}</span></li>`).join('')}</ul><div class="pc-video"></div>${(x.en || []).length ? `<p class="small muted">Lo trabajas a fondo en ${x.en.filter((i) => T[i]).map((i) => `<a href="#clase/${i}">${esc(nombre(T[i].t))}</a>`).join(' · ')}</p>` : ''}</details>`;
+  const tema = (x) => `<details class="pc-repaso" data-k="${x.k}"><summary><b>${esc(x.t)}</b></summary><p>${esc(x.r)}</p><ul class="pc-ej">${x.e.map(([m, b]) => `<li><span class="pc-mal">✗ ${esc(m)}</span><span class="pc-bien">✓ ${esc(b)}</span></li>`).join('')}</ul><div class="pc-video"></div>${(x.w || []).length ? `<div class="row">${x.w.map(([n, l]) => `<a class="btn ghost sm" href="${esc(l)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>` : ''}${(x.en || []).length ? `<p class="small muted">Lo trabajas a fondo en ${x.en.filter((i) => T[i]).map((i) => `<a href="#clase/${i}">${esc(nombre(T[i].t))}</a>`).join(' · ')}</p>` : ''}</details>`;
 
   // ---------- Videos ----------
   let videos = null, pidiendo = null;
