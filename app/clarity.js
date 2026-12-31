@@ -2,7 +2,7 @@
 // Sale de los errores reales de las alumnas (tabla patrones). Solo datos: lo dibuja programa-clases.js en #clarity y debajo de cada clase.
 // Cada tema: k (clave), t (título), r (la idea en una línea), e ([lo que se escapa, cómo va]), video de Flor (v: clave en clases_video)
 // en (clases del programa que lo trabajan). SOLO videos de Flor, nunca de otras personas (Flor, 30/12): si falta uno, se le avisa y lo graba ella.
-// Si su video todavía no está en clases_video, se abre su clase en la academia.
+// Todo se ve dentro de la app: si su video todavía no está en clases_video, queda solo la explicación.
 // p (con qué patrones se lo recomendamos). Para sumar un tema: copiar una línea. Flor AI lo aprende solo al publicar.
 (function () {
   const P = window.PROGRAMA;

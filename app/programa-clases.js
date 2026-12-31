@@ -220,11 +220,23 @@ ${P.clarity.map(([g, d, l]) => `<details class="card pc-mod pc-grupo"${l.some((x
     return fetch(BASE.replace(/clases_video.*/, 'patrones?select=patron,estado'), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
       .then((r) => (r.ok ? r.json() : [])).then((l) => { const n = l.filter((x) => !/resuelto/i.test(x.estado || '')).map((x) => x.patron), c = String(n) !== String(patrones); patrones = n; return c; }).catch(() => false);
   }
-  function llevalo(id) {
-    const gen = (APLICA[id] || [])[1]; if (!gen) return '';
-    const todas = (deTodas || {})[id] || [];
-    return `<section class="card feature"><span class="eyebrow">Llévalo a tu trabajo esta semana${propia[id] ? ' · pensado para ti' : ''}</span><p>${esc(propia[id] || gen)}</p></section>${todas.length ? `<section class="card"><details><summary>Solo lo ves tú, Flor: qué le decimos a cada una en esta clase (${todas.length})</summary><ul class="dates">${todas.map(([n, t, v]) => `<li><b>${esc(n)}</b>${v ? '' : ' (oculto)'} · ${esc(t)}</li>`).join('')}</ul><p class="small muted">Las demás ven la versión general.</p></details></section>` : ''}`;
+  // Prompt listo para pegar en su coach: su trabajo (fila «_rol» de practica_clase) + la práctica de esta clase.
+  function prompt(id, rol, texto) {
+    const [de, gen, coach] = APLICA[id] || []; if (!coach) return '';
+    return `${coach}\n\n${rol ? 'Mi trabajo: ' + rol : 'Usa mi My Professional Context para saber en qué trabajo y con quién hablo.'}\n\nAcabo de ver la clase «${nombre(T[id].t)}» de AT WORK. ${de}\n\nEsto es lo que quiero practicar hoy:\n${texto || gen}\n\n${coach === 'Role Play' ? 'Arma la escena con mi trabajo: que las personas y los temas se parezcan a los míos. ' + ((PREG[id] || [])[2] ? PREG[id][2] + ' ' : '') : 'Primero pídeme que te escriba mi texto, sin ayudarme. '}${PIDE[coach][2]}`;
   }
+  const verPrompt = (x) => `<details class="pc-prompt"><summary class="small">Ver el prompt</summary><p class="small" style="white-space:pre-wrap">${esc(x)}</p></details>`;
+  function llevalo(id) {
+    const gen = (APLICA[id] || [])[1], coach = (APLICA[id] || [])[2]; if (!gen) return '';
+    const todas = (deTodas || {})[id] || [], roles = Object.fromEntries((deTodas || {})._rol || []), mio = prompt(id, propia._rol, propia[id]);
+    return `<section class="card feature"><span class="eyebrow">Llévalo a tu trabajo esta semana${propia[id] ? ' · pensado para ti' : ''}</span><p>${esc(propia[id] || gen)}</p>${mio ? `<div class="row"><button type="button" class="btn" data-prompt="${esc(id)}">Copiar mi prompt para ${esc(coach)}</button></div><p class="small" role="status"></p><p class="small muted">Ya tiene tu trabajo y esta práctica. En tu Claude, abre un chat nuevo, escribe <b>/</b>, elige ${esc(coach)} y pégalo.${SKILL[id] ? '' : ' ¿Todavía no instalaste tus coaches? <a href="#coaches">Hazlo aquí</a>.'}</p>${verPrompt(mio)}` : ''}</section>${todas.length ? `<section class="card"><details><summary>Solo lo ves tú, Flor: qué le decimos a cada una en esta clase (${todas.length})</summary><ul class="dates">${todas.map(([n, t, v]) => `<li><b>${esc(n)}</b><div>${v ? '' : '(oculto) '}${esc(t)}${coach ? verPrompt(prompt(id, roles[n], t)) : ''}</div></li>`).join('')}</ul><p class="small muted">Las demás ven la versión general, con su propio trabajo en el prompt.</p></details></section>` : ''}`;
+  }
+  document.addEventListener('click', async (e) => {
+    const b = e.target.closest && e.target.closest('[data-prompt]'); if (!b) return;
+    const ok = b.closest('section').querySelector('[role=status]'), d = b.closest('section').querySelector('.pc-prompt');
+    try { await navigator.clipboard.writeText(prompt(b.dataset.prompt, propia._rol, propia[b.dataset.prompt])); ok.innerHTML = '✓ <b>Copiado.</b> Pégalo en un chat nuevo de tu Claude.'; }
+    catch (x) { d.open = true; ok.textContent = 'Copia el prompt de aquí abajo y pégalo en tu Claude.'; }
+  });
   function clase(id) {
     const { t, onb } = T[id], [, aplica, coach] = APLICA[id] || [], de = deQue(id), paso = PASOS.indexOf(id), i = ORDEN.indexOf(id), sig = ORDEN[i + 1];
     const mod = /Módulo \d/.exec(t.donde), que = t.wsNombre || (/playbook/.test(t.tipo) || t.sube === 'playbook' ? 'tu playbook' : 'tu worksheet');
@@ -243,7 +255,7 @@ ${repaso(id)}
   const LS = 'atw-casos-v1';
   const casos = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
   const PIDE = {
-    'Role Play': ['¿Qué situación tienes esta semana? ¿Con quién hablas y qué quieres lograr?', 'Ej.: el jueves le cuento a mi jefa por qué se atrasó un proyecto y necesito que apruebe una semana más.', 'Haz de la otra persona. Empieza la escena, hazme una pregunta por vez e interrúmpeme alguna vez, como en una reunión de verdad. No me corrijas durante la escena. Al final dime qué me salió bien y una sola cosa para mejorar, y hagamos un segundo intento.'],
+    'Role Play': ['¿Qué situación tienes esta semana? ¿Con quién hablas y qué quieres lograr?', 'Ej.: el jueves le cuento a mi jefa por qué se atrasó un proyecto y necesito que apruebe una semana más.', 'Haz de la otra persona. Empieza la escena, hazme una pregunta por vez e interrúmpeme alguna vez, como en una conversación de verdad. No me corrijas durante la escena. Al final dime qué me salió bien y una sola cosa para mejorar, y hagamos un segundo intento.'],
     'Narrative Flow': ['Pega aquí algo que hayas escrito o dicho en inglés esta semana.', 'Ej.: un mail, un mensaje, o cómo contarías un avance de tu proyecto.', 'Muéstrame dónde están mis errores, sobre todo los que tienen que ver con esta clase, para que los corrija yo. Después dime cuáles son los 2 que más me conviene entrenar.'],
     'Color Method': ['Pega aquí algo que vayas a decir o escribir en inglés esta semana.', 'Ej.: la apertura de tu presentación o un mail para un cliente.', 'Ayúdame a que suene más profesional sin dejar de sonar a mí. Quiero quedarme con 3 expresiones que pueda usar esta misma semana.']
   };
@@ -256,7 +268,7 @@ ${repaso(id)}
     '7.1': ['¿Qué números tienes que contar esta semana?', 'Ej.: los costos subieron de 2 a 2,5 millones. Puedes cambiar las cifras.', 'Pregúntame por mis números: cuánto es, cuánto cambió y por qué. Pídeme que repita uno.'],
     '7.2': ['¿Qué presentación tienes, para quién, y qué quieres que decidan?', 'Ej.: los resultados del trimestre, a dos directores, para que aprueben el presupuesto.', 'Haz de mi audiencia. Escucha mi apertura y dime si te quedó claro de qué voy a hablar y qué quiero de ti.'],
     '7.3': ['¿Qué presentas, y qué 3 preguntas te preocupa que te hagan?', 'Ej.: presento el avance del proyecto. Me preocupa que pregunten por qué costó más.', 'Hazme esas tres preguntas y otras dos que no me espere, de a una. Interrúmpeme una vez mientras presento.'],
-    '8.2': ['¿Con quién vas a conversar un rato antes de una reunión o en un evento?', 'Ej.: con un cliente de Estados Unidos, dos minutos antes de empezar la llamada.', 'Conversa conmigo de algo que no sea trabajo. Si no te pregunto nada de vuelta, deja que la conversación se apague.'],
+    '8.2': ['¿Con quién vas a conversar un rato antes de una reunión o en un evento?', 'Ej.: con un cliente de Estados Unidos, dos minutos antes de empezar la llamada.', 'Haz de alguien con quien me cruzo por mi trabajo, unos minutos antes de una reunión o en un evento. Empieza con small talk. Si no te pregunto nada de vuelta, deja que la conversación se apague.'],
     '9.2': ['Escribe 3 frases de tu trabajo: algo que haces siempre, algo que estás haciendo hoy y algo que ya terminaste.', 'Ej.: I send the report every Monday…'],
     '9.6': ['Cuenta un proyecto tuyo: cómo empezó, en qué está hoy y qué ya lograste.', 'Ej.: We started in May. Now we are testing…'],
     '9.3': ['Cuenta tu semana: una reunión ya agendada, un plan, algo que decides ahora y una fecha límite.', 'Ej.: I\'m meeting the client on Thursday…'],
@@ -272,12 +284,12 @@ ${repaso(id)}
   };
   function practica(id, coach) {
     const [preg, ej] = PREG[id] || PIDE[coach];
-    return `<section class="card"><span class="eyebrow">Practícalo con tu situación real</span><p><label for="pc-caso"><b>${esc(preg)}</b></label></p>
+    return `<section class="card"><details><summary><b>¿Tienes otra situación esta semana? Practica con esa</b></summary><p><label for="pc-caso"><b>${esc(preg)}</b></label></p>
 <textarea id="pc-caso" rows="4" placeholder="${esc(ej)}">${esc(casos()[id] || '')}</textarea>
 <p class="small muted">Si es confidencial, cambia nombres y cifras. Lo que escribes queda en tu dispositivo.</p>
 <div class="row"><button type="button" class="btn" id="pc-copiar" data-id="${esc(id)}">Copiar para mi coach ${esc(coach)}</button></div>
 <p class="small" id="pc-ok" role="status"></p>
-<p class="small muted">En tu Claude, abre un chat nuevo, escribe <b>/</b>, elige ${esc(coach)} y pega el mensaje. Con 10 minutos alcanza.${SKILL[id] ? '' : ' ¿Todavía no instalaste tus coaches? <a href="#coaches">Hazlo aquí</a>.'}</p></section>`;
+<p class="small muted">En tu Claude, abre un chat nuevo, escribe <b>/</b>, elige ${esc(coach)} y pega el mensaje. Con 10 minutos alcanza.</p></details></section>`;
   }
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'pc-caso') return;
@@ -300,9 +312,7 @@ ${repaso(id)}
     const x = TEMAS[d.dataset.k]; if (!x) return;
     if (x.v) traer().then((v) => {
       if (!d.open) return;
-      const u = (P.clarityLinks || {})[x.v.replace('cb-', '')];
-      z.innerHTML = v[x.v] ? marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>'
-        : u ? `<div class="row"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener" data-afuera="1">▶ Ver la clase de Flor</a></div>` : '';
+      z.innerHTML = v[x.v] ? marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>' : ''; // nunca se manda a la academia
     });
   }, true);
   function montarVideo(id) {

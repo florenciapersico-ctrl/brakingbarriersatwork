@@ -87,7 +87,6 @@
     t11: L('Future Perfect Continuous', CBT('4fb68751-d897-4b2e-b431-9d66a3e18225'))
   };
   // id de la lección en la academia → su clave en la tabla clases_video («cb-» + clave), para verla dentro de la app
-  P.clarityLinks = Object.fromEntries(Object.entries(CB).map(([k, x]) => [k, x.u])); // para abrir la clase de Flor si su video aún no está en la app
   P.clarityClaves = Object.fromEntries(Object.entries(CB).map(([k, x]) => [x.u.split('/').pop(), k]));
   const cb = (...k) => k.map((x) => CB[x]);
   const D = (k, d) => ({ ...CB[k], d }); // lección del Clarity Bank con su para qué
