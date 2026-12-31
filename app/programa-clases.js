@@ -2,7 +2,7 @@
 // Un solo onboarding para todas: lo único que cambia según el formato (1:1 o Lab) es Start Here, cómo se ven con Flor y el acuerdo.
 // #programa = la lista · #clase/7.1 = una clase (el id es el de Mi camino).
 // Los links de los videos NO están acá: viven en la tabla clases_video y solo los lee una alumna activa con sesión.
-// Cualquier link a la academia de una clase que ya está en la app se abre acá adentro. Si no está, sigue yendo a la academia.
+// Cualquier link a la academia de una clase que ya está en la app se abre acá adentro. Nunca se manda a la academia a ver una clase.
 // Para sumar una clase: fila en clases_video (id de camino.js + id del archivo de Drive) y su línea en APLICA.
 (function () {
   const P = window.PROGRAMA; if (!P || !P.camino) return;
@@ -77,7 +77,6 @@
   const bajar = (u) => { let m = /drive\.google\.com\/file\/d\/([^/]+)/.exec(u); if (m) return 'https://drive.google.com/uc?export=download&id=' + m[1]; m = /docs\.google\.com\/document\/d\/([^/]+)/.exec(u); return m ? `https://docs.google.com/document/d/${m[1]}/export?format=docx` : u; };
 
   const nombre = (t) => t.texto.replace(/^Ver la clase «(.+)»$/, '$1').replace(/^M\d(\.\d+)? · /, '').replace(/ \+ .*/, '');
-  const academia = (t) => t.link || (P.onbLinks['1:1'] || {})[t.onb] || '';
 
   // Clarity Bank: temas por clave, y cada lección vieja de la academia → su tema acá adentro
   const TEMAS = {}, CB_DE = {};
@@ -87,31 +86,42 @@
 
   // ---------- Videos ----------
   let videos = null, pidiendo = null;
-  const sesion = () => { try { const x = JSON.parse(localStorage.getItem('sb-mcjjzpuvvorugqpjyxza-auth-token')); return x && x.access_token; } catch (e) { return ''; } };
+  // La sesión dura una hora y la app la renueva sola al abrir. Hay que esperar esa renovación: si no, el pedido falla (Flor, 30/12).
+  const guardada = () => { try { return JSON.parse(localStorage.getItem('sb-mcjjzpuvvorugqpjyxza-auth-token')) || {}; } catch (e) { return {}; } };
+  const pausa = (ms) => new Promise((k) => setTimeout(k, ms));
+  async function sesion() {
+    for (let i = 0; i < 40; i++) { const s = guardada(); if (!s.access_token) return null; if (!s.expires_at || s.expires_at * 1000 > Date.now() + 5000) return s; await pausa(250); }
+    return guardada();
+  }
+  async function pedir(url) {
+    for (let i = 0; i < 4; i++) {
+      const s = await sesion(); if (!s) throw new Error('sin sesión');
+      try { const q = await fetch(typeof url === 'function' ? url(s) : url, { headers: { apikey: LLAVE, Authorization: 'Bearer ' + s.access_token } }); if (q.ok) return await q.json(); } catch (e) {}
+      await pausa(700 * (i + 1));
+    }
+    throw new Error('no respondió');
+  }
+  // Devuelve los videos, o null si no se pudieron pedir (no es lo mismo que no tener video)
   function traer() {
     if (videos) return Promise.resolve(videos);
-    const tok = sesion(); if (!tok) return Promise.resolve({});
-    return pidiendo || (pidiendo = fetch(BASE, { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then((l) => { pidiendo = null; const o = {}; l.forEach((x) => (o[x.id] = x.drive_id)); if (l.length) videos = o; return o; })
-      .catch(() => { pidiendo = null; return {}; }));
+    return pidiendo || (pidiendo = pedir(BASE)
+      .then((l) => { pidiendo = null; if (!l.length) return null; videos = {}; l.forEach((x) => (videos[x.id] = x.drive_id)); return videos; })
+      .catch(() => { pidiendo = null; return null; }));
   }
 
   // Su perfil: formato (1:1 o LAB) y qué ya tildó. Flor (admin) puede ver los dos onboardings.
   let yo = null, verComo = '';
   function perfil() {
-    let s; try { s = JSON.parse(localStorage.getItem('sb-mcjjzpuvvorugqpjyxza-auth-token')); } catch (e) {}
-    if (!s || !s.access_token || !s.user) return Promise.resolve(yo);
-    return fetch(BASE.replace(/clases_video.*/, 'perfiles?select=rol,formato,camino_hecho&id=eq.' + s.user.id), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + s.access_token } })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => { if (l[0]) yo = l[0]; return yo; }).catch(() => yo);
+    if (!guardada().user) return Promise.resolve(yo);
+    return pedir((s) => BASE.replace(/clases_video.*/, 'perfiles?select=rol,formato,camino_hecho&id=eq.' + s.user.id)).then((l) => { if (l[0]) yo = l[0]; return yo; }).catch(() => yo);
   }
   // «Llévalo a tu trabajo» pensado para ella (tabla practica_clase). Flor ve la versión de todas.
   let propia = {}, deTodas = null;
   function traerPropia() {
-    const tok = sesion(); if (!tok || !yo) return Promise.resolve(false);
+    if (!guardada().access_token || !yo) return Promise.resolve(false);
     const adm = yo.rol === 'admin';
-    return fetch(BASE.replace(/clases_video.*/, 'practica_clase?select=clase,texto' + (adm ? ',visible,perfiles(apodo)&order=clase' : '')), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((l) => {
+    return pedir(BASE.replace(/clases_video.*/, 'practica_clase?select=clase,texto' + (adm ? ',visible,perfiles(apodo)&order=clase' : '')))
+      .then((l) => {
         if (adm) { deTodas = {}; l.forEach((x) => (deTodas[x.clase] = deTodas[x.clase] || []).push([(x.perfiles || {}).apodo || '', x.texto, x.visible])); }
         else { propia = {}; l.forEach((x) => (propia[x.clase] = x.texto)); }
         return true;
@@ -189,7 +199,7 @@ ${com ? `<section class="card"><span class="eyebrow">Tu comunidad</span><p>Únet
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-ir],#pc-verskill'); if (!b) return;
     if (b.dataset.ir) { const z = document.getElementById(b.dataset.ir); if (z) z.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    traer().then((v) => { const z = document.getElementById('pc-skillvideo'); if (z) z.innerHTML = v.skills ? marco(v.skills, 'Cómo instalar tus skills en Claude') : '<p class="muted">No pudimos cargar el video. Usa la guía con imágenes.</p>'; });
+    traer().then((v) => { const z = document.getElementById('pc-skillvideo'); if (z) z.innerHTML = v && v.skills ? marco(v.skills, 'Cómo instalar tus skills en Claude') : '<p class="muted">No pudimos cargar el video. Usa la guía con imágenes.</p>'; });
   });
   function repaso(id) {
     const l = Object.values(TEMAS).filter((x) => (x.en || []).includes(id)); if (!l.length) return '';
@@ -216,9 +226,9 @@ ${P.clarity.map(([g, d, l]) => `<details class="card pc-mod pc-grupo"${l.some((x
   });
   function abrirTema() { const d = document.querySelector(`.pc-repaso[data-k="${ruta()[1]}"]`); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 50); } }
   function traerPatrones() {
-    const tok = sesion(); if (!tok || !yo || yo.rol === 'admin') return Promise.resolve(false);
-    return fetch(BASE.replace(/clases_video.*/, 'patrones?select=patron,estado'), { headers: { apikey: LLAVE, Authorization: 'Bearer ' + tok } })
-      .then((r) => (r.ok ? r.json() : [])).then((l) => { const n = l.filter((x) => !/resuelto/i.test(x.estado || '')).map((x) => x.patron), c = String(n) !== String(patrones); patrones = n; return c; }).catch(() => false);
+    if (!guardada().access_token || !yo || yo.rol === 'admin') return Promise.resolve(false);
+    return pedir(BASE.replace(/clases_video.*/, 'patrones?select=patron,estado'))
+      .then((l) => { const n = l.filter((x) => !/resuelto/i.test(x.estado || '')).map((x) => x.patron), c = String(n) !== String(patrones); patrones = n; return c; }).catch(() => false);
   }
   // Prompt listo para pegar en su coach: su trabajo (fila «_rol» de practica_clase) + la práctica de esta clase.
   function prompt(id, rol, texto) {
@@ -312,15 +322,21 @@ ${repaso(id)}
     const x = TEMAS[d.dataset.k]; if (!x) return;
     if (x.v) traer().then((v) => {
       if (!d.open) return;
-      z.innerHTML = v[x.v] ? marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>' : ''; // nunca se manda a la academia
+      z.innerHTML = !v ? OTRA : v[x.v] ? marco(v[x.v], x.t) + '<p class="small muted">Con Flor</p>' : ''; // nunca se manda a la academia
     });
   }, true);
+  const OTRA = '<p>El video no cargó.</p><div class="row"><button type="button" class="btn" data-otravez="1">Probar otra vez</button></div>';
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-otravez]'); if (!b) return;
+    const d = b.closest('.pc-repaso'); if (d) { d.open = false; setTimeout(() => { d.open = true; }, 50); return; }
+    b.disabled = true; b.textContent = 'Cargando…'; montarVideo(ruta()[1]);
+  });
   function montarVideo(id) {
     traer().then((v) => {
       const z = document.getElementById('pc-video'); if (!z || ruta()[1] !== id) return;
-      const a = academia(T[id].t), k = v[id] || v[id + '-' + formato()];
-      z.innerHTML = k ? marco(k, nombre(T[id].t))
-        : a ? `<p>Esta clase la ves en la academia.</p><div class="row"><a class="btn" href="${esc(a)}" target="_blank" rel="noopener" data-afuera="1">Ver la clase</a></div>` : '<p class="muted">No pudimos cargar el video. Actualiza la página y prueba otra vez.</p>';
+      const k = v && (v[id] || v[id + '-' + formato()]);
+      // Nunca se manda a la academia: o se ve acá, o se puede volver a pedir
+      z.innerHTML = k ? marco(k, nombre(T[id].t)) : v ? '<p class="muted">El video de esta clase llega muy pronto. Mientras tanto, puedes trabajar con el material de abajo.</p>' : OTRA;
     });
   }
 
