@@ -800,3 +800,24 @@ nav.main details.masnav>a[href="#myday"],nav.main details.masnav>a[href="#wins"]
 .pc-repaso{scroll-margin-top:80px}
 .pc-repaso>summary b::before{content:"+ ";color:var(--brand)}
 .pc-repaso[open]>summary b::before{content:"– "}
+
+/* Versión de prueba: Mi semana en tres pasos (solo con ?demo&nuevo) */
+body.nuevo nav.main>*:not(.sn),body.nuevo nav.tabbar>*:not(.sn){display:none!important}
+.sn-barra{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.sn-barra i{height:8px;border-radius:99px;background:var(--surface-2)}
+.sn-barra i.on{background:var(--ok)}
+.sn-paso{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+.sn-paso.act{border:2px solid var(--brand)}
+.sn-paso .sn-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--brand);font:600 22px var(--display)}
+.sn-paso.act .sn-n{background:var(--brand);color:var(--on-brand)}
+.sn-paso.ok .sn-n{background:var(--ok);color:#fff}
+.sn-c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sn-c h2 span{font-family:var(--body);font-weight:400}
+.sn-c textarea{width:100%;min-height:84px;font-size:16px}
+.sn-mas ul{margin:8px 0 0;padding-left:20px}
+.sn-pie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sn-lista{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sn-tambien{border-top:1px solid var(--line);padding:14px 4px 4px;display:flex;flex-direction:column;gap:6px}
+@media (max-width:720px){.sn-pie,.sn-lista{grid-template-columns:1fr}.sn-paso{grid-template-columns:34px minmax(0,1fr);gap:12px}.sn-paso .sn-n{width:34px;height:34px;font-size:18px}}
+body.nuevo nav.tabbar a{flex:1;min-width:0}
+.sn-tema{border-left:3px solid var(--accent);padding-left:14px}

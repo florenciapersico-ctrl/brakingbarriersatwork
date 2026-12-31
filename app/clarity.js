@@ -56,7 +56,7 @@
       { k: 'cM', t: 'Mixed: algo del pasado que hoy se nota', r: 'If + had + participio, would + verbo ahora.', e: [['If we had hired her, we would have been ready now.', 'If we had hired her, we would be ready now.']], v: 'cb-cM', en: ['12.2'] }
     ]],
     ['Palabras que confunden', 'Para dejar de traducir palabra por palabra.', [
-      { k: 'articulos', t: 'A, an, the, y las palabras sin plural', r: 'Un sustantivo en singular casi nunca va solo: a report, the report. Information, feedback, news y equipment no tienen plural.', e: [['She is project manager.', 'She\'s a project manager.'], ['I have a news.', 'I have some news.'], ['Three informations.', 'Three pieces of information.']], en: ['11.1'], p: /artículo|incontable|a\/an|one of \+ plural/i },
+      { k: 'articulos', t: 'A, an, the, y las palabras sin plural', r: 'Un sustantivo en singular casi nunca va solo: a report, the report. Information, feedback, news y equipment no tienen plural.', v: 'cb-articulos', e: [['She is project manager.', 'She\'s a project manager.'], ['I have a news.', 'I have some news.'], ['Three informations.', 'Three pieces of information.']], en: ['11.1'], p: /artículo|incontable|a\/an|one of \+ plural/i },
       { k: 'inonat', t: 'In, on, at', r: 'In: meses, años, ciudades. On: días y fechas. At: horas y lugares puntuales.', e: [['The meeting is in Monday.', 'The meeting is on Monday.'], ['I arrived to Mexico.', 'I arrived in Mexico.']], p: /\bin con\b|on, no in|preposiciones|fecha límite/i },
       { k: 'prepfijas', t: 'Verbos y palabras con su preposición', r: 'Se aprenden de a pares, como una sola palabra: depend on, focus on, related to, responsible for, according to, reach out to, an update on.', e: [['It depends of the client.', 'It depends on the client.'], ['This is related with the project.', 'This is related to the project.'], ['Let\'s discuss about the plan.', 'Let\'s discuss the plan.']], en: ['10.1', '10.2'], p: /related to|according to|update on|reach out|instead of|share with|sin about|trip to|preposiciones|go \+ to|sin to \(ask/i },
       { k: 'makedo', t: 'Make o do', r: 'Make: creas o decides algo (make a decision, make a mistake). Do: haces una tarea (do the report, do your homework).', e: [['We need to take a decision.', 'We need to make a decision.'], ['I did a mistake.', 'I made a mistake.']], p: /\bmake\b/i },
@@ -70,6 +70,6 @@
   ];
   // Temas nuevos que esperan el ok de Flor (30/12): no se ven en ningún lado. Para prenderlos, sacar su clave de esta lista.
   // intro, perfecto y articulos ya tienen video de Flor: falta abrir su permiso en Drive.
-  const ESPERA = ['sujeto', 'inonat', 'prepfijas', 'falsos', 'orden', 'makedo', 'eding', 'telefono', 'reuniones', 'familias', 'verbos', 'para', 'pedir', 'indirecta', 'intro', 'perfecto', 'articulos'];
+  const ESPERA = ['sujeto', 'inonat', 'prepfijas', 'falsos', 'orden', 'makedo', 'eding', 'telefono', 'reuniones', 'familias', 'verbos', 'para', 'pedir', 'indirecta', 'intro', 'perfecto'];
   P.clarity = P.clarity.map(([g, d, l]) => [g, d, l.filter((x) => !ESPERA.includes(x.k))]).filter(([, , l]) => l.length);
 })();

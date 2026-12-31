@@ -423,5 +423,5 @@ ${repaso(id)}
     e.preventDefault(); e.stopPropagation(); location.hash = '#clase/' + id;
   }, true);
 
-  window.ATW_CLASES = { ids: ORDEN, aplica: APLICA };
+  window.ATW_CLASES = { ids: ORDEN, aplica: APLICA, nombre: (id) => nombre(T[id].t), modulo: modDe, prompt };
 })();
