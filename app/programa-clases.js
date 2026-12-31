@@ -373,7 +373,7 @@ ${repaso(id)}
   function menu() {
     document.querySelectorAll('nav.main a[data-v="camino"], nav.tabbar a[data-v="camino"]').forEach((c) => {
       const nav = c.parentElement;
-      if (!nav.querySelector('[data-pc]')) c.insertAdjacentHTML('afterend', `<a href="#programa" data-pc="1">${ICONO}<span>AT WORK</span></a>${nav.matches('.tabbar') ? '' : `<a href="#clarity" data-pc="2">${ICONO2}<span>Clarity Bank</span></a>`}`);
+      if (!nav.querySelector('[data-pc]')) { c.insertAdjacentHTML('beforebegin', `<a href="#programa" data-pc="1">${ICONO}<span>AT WORK</span></a>`); if (!nav.matches('.tabbar')) c.insertAdjacentHTML('afterend', `<a href="#clarity" data-pc="2">${ICONO2}<span>Clarity Bank</span></a>`); }
       const act = mia() ? nav.querySelector(`[data-pc="${ruta()[0] === 'clarity' ? 2 : 1}"]`) : null;
       if (mia()) nav.querySelectorAll('[aria-current]').forEach((x) => { if (x !== act) x.removeAttribute('aria-current'); });
       nav.querySelectorAll('[data-pc]').forEach((l) => { if (l === act) { if (!l.hasAttribute('aria-current')) l.setAttribute('aria-current', 'page'); } else if (l.hasAttribute('aria-current')) l.removeAttribute('aria-current'); });
@@ -425,7 +425,23 @@ ${repaso(id)}
     const g = document.getElementById('pc-guardado'); [check, video].forEach((x) => { if (x) g.append(x); });
   }
   const renombrarAyuda = () => document.querySelectorAll('a[href="#empieza"]').forEach((a) => a.querySelectorAll('span,b').forEach((x) => { if (x.textContent === 'Cómo funciona') x.textContent = 'Ayuda'; }));
-  const todo = () => { menu(); misUnoAUno(); miProgreso(); ayuda(); renombrarAyuda(); pintar(); };
+  // ---------- Mi camino: lo que ya hizo, lo que entregó y qué le devolvió Flor (Flor, 30/12) ----------
+  const TIPO = { tarea: 'Worksheet', playbook: 'Playbook', audio: 'Audio', reunion: 'Reunión', presentacion: 'Presentación', mail: 'Mail', otro: 'Entrega' };
+  const dia = (s) => new Date(s).toLocaleDateString('es', { day: 'numeric', month: 'long' });
+  let entregas = null, pidio = false;
+  function camino() {
+    if (ruta()[0] !== 'camino') { pidio = false; return; }
+    const v = document.querySelector('.view'), st = v && v.querySelector('.stepper'); if (!st || !window.DB) return;
+    v.querySelectorAll('ol.pasos li').forEach((l) => { if (/en la academia/.test(l.textContent)) l.innerHTML = '<b>Ver clase</b> abre la clase aquí mismo.'; });
+    if (!pidio) { pidio = true; window.DB.pedidos().then((l) => { entregas = l; const x = document.getElementById('pc-hecho'); if (x) x.remove(); camino(); }).catch(() => {}); }
+    if (document.getElementById('pc-hecho') || !entregas) return;
+    const n = v.querySelectorAll('input[data-cam]:checked').length, esp = entregas.filter((x) => x.estado === 'pendiente').length;
+    const li = (x) => `<li><span><b>${esc(x.titulo || TIPO[x.tipo] || 'Entrega')}</b><br><span class="small muted">${esc(TIPO[x.tipo] || 'Entrega')} · ${dia(x.creado)}</span></span>${x.estado === 'respondido' ? '<a class="pc-est ok" href="#feedback">✓ Ver el feedback</a>' : '<span class="pc-est">Esperando feedback</span>'}</li>`;
+    st.closest('section').insertAdjacentHTML('afterend', `<section class="card" id="pc-hecho"><h3>Lo que ya hiciste</h3><p class="muted">${n} ${n === 1 ? 'paso completo' : 'pasos completos'} · ${entregas.length} ${entregas.length === 1 ? 'entrega' : 'entregas'}${esp ? ` · ${esp} esperando feedback` : ''}</p>${entregas.length ? `<ul class="pc-ent">${entregas.slice(0, 4).map(li).join('')}</ul>${entregas.length > 4 ? `<details><summary class="small">Ver las otras ${entregas.length - 4}</summary><ul class="pc-ent">${entregas.slice(4).map(li).join('')}</ul></details>` : ''}` : '<p class="small">Cuando subas tu primer worksheet, lo ves aquí con la respuesta de Flor.</p>'}</section>`);
+  }
+  document.addEventListener('change', (e) => { if (e.target.matches && e.target.matches('input[data-cam]')) setTimeout(() => { const x = document.getElementById('pc-hecho'); if (x) { x.remove(); camino(); } }, 300); });
+
+  const todo = () => { menu(); camino(); misUnoAUno(); miProgreso(); ayuda(); renombrarAyuda(); pintar(); };
   window.addEventListener('hashchange', () => { if (!mia()) hash = ''; todo(); });
   const raiz = document.getElementById('root'); if (raiz) new MutationObserver(todo).observe(raiz, { childList: true, subtree: true });
   todo();
